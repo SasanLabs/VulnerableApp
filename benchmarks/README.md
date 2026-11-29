@@ -20,12 +20,20 @@ reported that don't line up with any ground-truth row), and writes a JSON report
  
 ## sqlmap
 
-The [sqlmap integration](sqlmap/README.md) scans the deployed Java SQL-injection
-families through the Docker facade with the newest version-numbered sqlmap tag.
+The [sqlmap integration](sqlmap/README.md) scans every URL in the facade sitemap
+through the Docker facade with the newest version-numbered sqlmap tag.
 It discovers URLs from the sitemap, converts confirmed native JSON results,
 and submits them to the comparator. Its workflow retains raw
 evidence and treats failed or incomplete scans separately from completed
 negatives.
+
+### Latest results
+
+| Scanner | Results file                                                          |
+|---------|-----------------------------------------------------------------------|
+| sqlmap  | [`benchmarks/sqlmap/sqlmap-results.json`](sqlmap/sqlmap-results.json) |
+
+Results are auto-updated on `master` every week and on every manual workflow run.
 
 ## ZAP By Checkmarx
  

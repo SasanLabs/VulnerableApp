@@ -79,6 +79,11 @@ whose parameters it has already tested, so `targets.txt` must list each path
 once. A missing target, an extra report entry, or a repeated path stops the run
 before submission.
 
+On `master`, after a successful submission, the workflow commits the benchmark
+response to `benchmarks/sqlmap/sqlmap-results.json` and the converted findings to
+`benchmarks/sqlmap/findings/sqlmap-findings.json`. The commit is skipped when both
+files are unchanged. Runs on other branches commit nothing.
+
 Artifacts retain the sitemap, bulk input, native report, session files, console
 log, scanner version and revision, workflow revision, container image IDs and
 digests, stack logs, converted findings, ground truth, and benchmark response.
