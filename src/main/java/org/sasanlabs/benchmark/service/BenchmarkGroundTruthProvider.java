@@ -20,7 +20,6 @@ import org.sasanlabs.internal.utility.Protocol;
 import org.sasanlabs.vulnerability.types.VulnerabilityType;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 /** Reads standalone or facade ground truth without changing the scanner-facing endpoints. */
@@ -100,8 +99,8 @@ public class BenchmarkGroundTruthProvider {
         final JsonNode body;
         try {
             body = restTemplate.getForObject(url, JsonNode.class);
-        } catch (RestClientException | IllegalArgumentException failure) {
-            // RestTemplate rejects an invalid URL with IllegalArgumentException.
+        } catch (RuntimeException failure) {
+            // A bad URL, header or redirect can throw more than RestClientException.
             throw new IOException("Failed to fetch " + type + " ground truth from " + url, failure);
         }
         if (body == null || (!body.isArray() && !body.isObject())) {

@@ -260,9 +260,27 @@ class MergedGroundTruthTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"facade/scanner/sast", "http://facade/{app}", "http:///scanner/sast"})
+    @ValueSource(
+            strings = {
+                "facade/scanner/sast",
+                "http://facade/{app}",
+                "http:///scanner/sast",
+                "http://facade:port/scanner/sast",
+                "file:///scanner/sast"
+            })
     void invalidSastUrlFallsBackToConfiguredCsvProvider(String url) throws Exception {
         assertThat(withUrls(new RestTemplate(), url).loadSast().fallback).isTrue();
+    }
+
+    @Test
+    void sastFallsBackWhenTheFetchThrowsAnUncheckedException() throws Exception {
+        server.expect(requestTo(SAST_URL))
+                .andRespond(
+                        request -> {
+                            throw new RuntimeException("fetch failed");
+                        });
+        assertThat(provider.loadSast().fallback).isTrue();
+        server.verify();
     }
 
     private static BenchmarkGroundTruthProvider withUrls(RestTemplate rest, String url) {
