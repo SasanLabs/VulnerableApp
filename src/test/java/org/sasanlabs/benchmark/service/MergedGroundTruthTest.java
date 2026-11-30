@@ -253,6 +253,24 @@ class MergedGroundTruthTest {
     }
 
     @Test
+    void invalidDastUrlFallsBackToLocalDast() throws Exception {
+        respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION"));
+        assertThat(withUrls(rest, "http://facade/{app}").loadDast().fallback).isTrue();
+        server.verify();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"facade/scanner/sast", "http://facade/{app}", "http:///scanner/sast"})
+    void invalidSastUrlFallsBackToConfiguredCsvProvider(String url) throws Exception {
+        assertThat(withUrls(new RestTemplate(), url).loadSast().fallback).isTrue();
+    }
+
+    private static BenchmarkGroundTruthProvider withUrls(RestTemplate rest, String url) {
+        return new BenchmarkGroundTruthProvider(
+                rest, () -> Collections.emptyList(), url, LOCAL_URL, url, "VulnerableApp");
+    }
+
+    @Test
     void standaloneSastHttpArrayIsSupported() throws Exception {
         respond(SAST_URL, sastRows("Local.java", 10));
         BenchmarkResult result =

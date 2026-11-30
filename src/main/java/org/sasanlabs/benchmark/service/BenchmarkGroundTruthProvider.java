@@ -100,7 +100,8 @@ public class BenchmarkGroundTruthProvider {
         final JsonNode body;
         try {
             body = restTemplate.getForObject(url, JsonNode.class);
-        } catch (RestClientException failure) {
+        } catch (RestClientException | IllegalArgumentException failure) {
+            // RestTemplate rejects an invalid URL with IllegalArgumentException.
             throw new IOException("Failed to fetch " + type + " ground truth from " + url, failure);
         }
         if (body == null || (!body.isArray() && !body.isObject())) {

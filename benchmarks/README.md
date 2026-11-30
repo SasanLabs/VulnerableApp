@@ -523,6 +523,9 @@ whole response, whereas a bad CSV `LineCount` skips only its row.
 A `/scanner/dast` row's `protocol` must be missing, `null`, `"HTTP"` or `"WS"`;
 any other value, such as `"ws"` or `1`, also triggers local fallback for the
 whole response.
+The comparator takes CWE and WASC IDs from `VulnerabilityType`, so a
+`/scanner/dast` row whose type is not in that enum, such as the PHP application's
+`MongoDB NoSQL Injection`, matches only findings with the same `type`.
 
 ```properties
 benchmark.dast.ground-truth.url=http://facade/scanner/dast
