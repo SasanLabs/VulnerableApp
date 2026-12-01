@@ -6,19 +6,25 @@
     "failed_requests": 0,
     "findings_count": 0,
     "incomplete": false,
-    "scan_duration_ms": 39,
+    "scan_duration_ms": 44,
     "target_summary": [
       {
         "findings_count": 0,
         "method": "GET",
         "status": "clean",
-        "target": "http://127.0.0.1:9090/VulnerableApp/XSSInImgTagAttribute/LEVEL_6?src=%2FVulnerableApp%2Fimages%2FOWASP.png"
+        "target": "http://127.0.0.1:19090/VulnerableApp/XSSInImgTagAttribute/LEVEL_6"
+      },
+      {
+        "findings_count": 0,
+        "method": "GET",
+        "status": "clean",
+        "target": "http://127.0.0.1:19090/VulnerableApp/XSSWithHtmlTagInjection/LEVEL_5"
       }
     ],
     "targets": [
-      "http://127.0.0.1:9090/VulnerableApp/XSSInImgTagAttribute/LEVEL_6?src=%2FVulnerableApp%2Fimages%2FOWASP.png"
+      "targets.txt"
     ],
     "targets_deduplicated": 0,
-    "total_requests": 17
+    "total_requests": 611
   }
 }
