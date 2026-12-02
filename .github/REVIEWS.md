@@ -45,4 +45,4 @@ After reviewing, provide a short summary containing:
 
 Do not claim that a test passed unless it was actually executed.
 
-For project-specific architecture, safety requirements and validation commands, refer to [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+For contribution guidelines, refer to [CONTRIBUTING.md](CONTRIBUTING.md).
