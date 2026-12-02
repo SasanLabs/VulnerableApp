@@ -58,4 +58,4 @@ Do not report a test as successful unless it has actually been executed.
 - Identify any limitations or areas that were not tested.
 - Consider possible effects on other repositories in the VulnerableApp ecosystem.
 
-For detailed project instructions, refer to [AGENTS.md](https://github.com/Deepika-2709/VulnerableApp/blob/master/.github/AGENTS.md) and [CONTRIBUTING.md](https://github.com/Deepika-2709/VulnerableApp/blob/master/.github/CONTRIBUTING.md).
+For detailed project instructions, refer to [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
