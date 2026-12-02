@@ -25,8 +25,8 @@ class ConvertTest(unittest.TestCase):
                 "tool": "Dalfox",
                 "scanType": "DAST",
                 "findings": [
-                    {"url": BASE + "/XSSWithHtmlTagInjection/LEVEL_1", "method": "GET", "cwe": "CWE-79"},
                     {"url": BASE + "/XSSInImgTagAttribute/LEVEL_1", "method": "GET", "cwe": "CWE-79"},
+                    {"url": BASE + "/XSSWithHtmlTagInjection/LEVEL_1", "method": "GET", "cwe": "CWE-79"},
                 ],
             },
         )
@@ -40,13 +40,30 @@ class ConvertTest(unittest.TestCase):
         raw["findings"].append(raw["findings"][0])
         self.assertEqual(
             [(f["method"], f["cwe"]) for f in convert(raw)["findings"]],
-            [("GET", "CWE-79"), ("POST", "CWE-83"), ("GET", "CWE-79")],
+            [("POST", "CWE-83"), ("GET", "CWE-79"), ("GET", "CWE-79")],
         )
+
+    def test_findings_are_sorted_so_dalfox_order_does_not_change_the_output(self):
+        raw = report("positive")
+        raw["findings"].insert(0, dict(raw["findings"][1], method="POST"))
+        expected = [
+            (BASE + "/XSSInImgTagAttribute/LEVEL_1", "GET"),
+            (BASE + "/XSSInImgTagAttribute/LEVEL_1", "POST"),
+            (BASE + "/XSSWithHtmlTagInjection/LEVEL_1", "GET"),
+        ]
+        for reverse in [False, True]:
+            findings = raw["findings"][::-1] if reverse else raw["findings"]
+            with self.subTest(reverse=reverse):
+                converted = convert(dict(raw, findings=findings))["findings"]
+                self.assertEqual([(f["url"], f["method"]) for f in converted], expected)
 
     def test_fragment_is_dropped_from_the_finding_url(self):
         raw = report("positive")
         raw["findings"][0]["data"] = BASE + "/XSSWithHtmlTagInjection/LEVEL_1?any=x#part"
-        self.assertEqual(convert(raw)["findings"][0]["url"], BASE + "/XSSWithHtmlTagInjection/LEVEL_1")
+        self.assertEqual(
+            [f["url"] for f in convert(raw)["findings"]],
+            [BASE + "/XSSInImgTagAttribute/LEVEL_1", BASE + "/XSSWithHtmlTagInjection/LEVEL_1"],
+        )
 
     def test_input_that_is_not_a_dalfox_report_fails(self):
         for raw in [None, [], {}, {"findings": None}, {"meta": report("negative")["meta"]}]:

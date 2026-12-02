@@ -45,7 +45,13 @@ jobs:
 
       - name: Start modern UI Docker stack
         run: |
+          mkdir -p benchmarks/Dalfox/artifacts
           docker compose -f docker-compose.without_llm.yml up -d
+          docker image inspect sasanlabs/owasp-vulnerableapp:latest \
+            sasanlabs/owasp-vulnerableapp-facade:latest \
+            sasanlabs/owasp-vulnerableapp-jsp:latest sasanlabs/owasp-vulnerableapp-php:latest \
+            --format '{{.Id}} {{json .RepoDigests}}' \
+            > benchmarks/Dalfox/artifacts/images.txt
           for attempt in {1..40}; do
             if curl --fail --silent --max-time 2 http://127.0.0.1/VulnerableApp/ > /dev/null; then
               exit 0
@@ -57,7 +63,6 @@ jobs:
 
       - name: Prepare sitemap input
         run: |
-          mkdir -p benchmarks/Dalfox/artifacts
           curl --fail --show-error --silent --max-time 30 http://127.0.0.1/sitemap.xml \
             -o benchmarks/Dalfox/artifacts/sitemap.xml
           # Dalfox has no sitemap input, so the sitemap URLs are passed as a URL list.
@@ -78,11 +83,12 @@ jobs:
         run: |
           dalfox --version | tee benchmarks/Dalfox/artifacts/dalfox-version.txt
           # The challenge pages render these responses as HTML, but Spring answers text/plain
-          # unless the request accepts HTML. Every URL is on the facade host, and Dalfox skips
-          # targets past 100 per host by default.
+          # unless the request accepts HTML. The */* fallback keeps levels that only answer
+          # JSON from refusing every request with 406. Every URL is on the facade host, and
+          # Dalfox skips targets past 100 per host by default.
           status=0
           dalfox scan -i file benchmarks/Dalfox/artifacts/targets.txt \
-            -H 'Accept: text/html' --only-poc v \
+            -H 'Accept: text/html,*/*;q=0.8' --only-poc v \
             --max-targets-per-host "$(grep -c . benchmarks/Dalfox/artifacts/targets.txt)" \
             --workers 10 --max-concurrent-targets 10 --no-color \
             -f json -o benchmarks/Dalfox/artifacts/dalfox-report.json \
@@ -90,6 +96,14 @@ jobs:
           # Dalfox exits with 0 without findings and 1 with findings; anything else is a failed scan.
           if [ "$status" -gt 1 ]; then
             echo "Dalfox failed with exit code $status"
+            exit 1
+          fi
+          # Dalfox can still exit with 0 or 1 after losing requests or skipping targets, so
+          # only a report that finished every target is converted.
+          if ! jq -e '.meta.incomplete == false
+              and all(.meta.target_summary[]; .status == "clean" or .status == "findings")' \
+              benchmarks/Dalfox/artifacts/dalfox-report.json > /dev/null; then
+            echo 'Dalfox did not finish the scan, see meta.incomplete and meta.target_summary in the report'
             exit 1
           fi
 

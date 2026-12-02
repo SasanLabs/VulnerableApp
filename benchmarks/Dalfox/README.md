@@ -11,8 +11,8 @@ The workflow runs weekly, manually, and on PRs changing this integration. It
 starts the modern UI Docker stack from `docker-compose.without_llm.yml` with the
 published images, scans, converts the Dalfox report, submits it to
 `/VulnerableApp/scanner/benchmark` and uploads the sitemap, target list, Dalfox
-version, native report, scan log, stack logs, converted findings, ground truth and
-benchmark response as artifacts.
+version, image IDs and digests, native report, scan log, stack logs, converted
+findings, ground truth and benchmark response as artifacts.
 On `master` it also commits the converted findings to
 `findings/dalfox-findings.json` and the benchmark response to
 `dalfox-results.json`. Runs on other branches commit nothing.
@@ -32,12 +32,18 @@ it with `-i file`. The sitemap URLs carry no query parameters. Dalfox finds the
 parameters itself with its parameter mining, for example `src` on the
 `XSSInImgTagAttribute` levels, so no parameter names or values are hardcoded.
 
+The sitemap does not say which method a level expects, and Dalfox only sends
+`GET` and `HEAD` requests to these URLs. Levels that only accept `POST` answer
+`405 Method Not Allowed` to every request, so Dalfox lists them as `clean`
+without having tested them.
+
 ## Scan settings
 
-- `-H 'Accept: text/html'`: the challenge pages insert these responses into the
-  page as HTML, but without an `Accept` header that asks for HTML Spring answers
-  `text/plain`, which Dalfox, like a browser, treats as inert. Without it Dalfox
-  finds nothing on the XSS levels.
+- `-H 'Accept: text/html,*/*;q=0.8'`: the challenge pages insert these responses
+  into the page as HTML, but without an `Accept` header that asks for HTML Spring
+  answers `text/plain`, which Dalfox, like a browser, treats as inert. Without it
+  Dalfox finds nothing on the XSS levels. The `*/*` fallback keeps levels that
+  only answer JSON from refusing every request with `406 Not Acceptable`.
 - `--only-poc v`: Dalfox reports only the findings it verified as exploitable
   (`V`). Reflection-only results (`R`), such as the escaped output of the secure
   `XSSWithHtmlTagInjection/LEVEL_4`, never reach the report.
@@ -47,7 +53,9 @@ parameters itself with its parameter mining, for example `src` on the
 
 Stored XSS mode (`--sxss`) and blind XSS callbacks are not used. Dalfox exits
 with 0 when it finds nothing and 1 when it finds XSS; any other exit code fails
-the workflow before conversion.
+the workflow before conversion. Dalfox can still exit with 0 or 1 after losing
+requests or skipping targets, so the workflow also fails when the report has
+`meta.incomplete` set or a target whose status is not `clean` or `findings`.
 
 ## Conversion
 
@@ -73,7 +81,7 @@ per line, as the workflow's "Prepare sitemap input" step does. Then run:
 
 ```bash
 dalfox scan -i file benchmarks/Dalfox/artifacts/targets.txt \
-  -H 'Accept: text/html' --only-poc v \
+  -H 'Accept: text/html,*/*;q=0.8' --only-poc v \
   --max-targets-per-host "$(grep -c . benchmarks/Dalfox/artifacts/targets.txt)" \
   --workers 10 --max-concurrent-targets 10 --no-color \
   -f json -o benchmarks/Dalfox/artifacts/dalfox-report.json
