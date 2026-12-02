@@ -85,13 +85,24 @@ dalfox scan -i file benchmarks/Dalfox/artifacts/targets.txt \
   --max-targets-per-host "$(grep -c . benchmarks/Dalfox/artifacts/targets.txt)" \
   --workers 10 --max-concurrent-targets 10 --no-color \
   -f json -o benchmarks/Dalfox/artifacts/dalfox-report.json
+```
+
+Dalfox exits with 1 when it finds XSS, so only an exit code above 1 means the
+scan failed. Check the exit code and the report as the workflow's "Run Dalfox
+CLI" step does, then convert the report and submit the findings:
+
+```bash
 python3 benchmarks/Dalfox/scripts/convert_dalfox_to_benchmark.py \
   --input benchmarks/Dalfox/artifacts/dalfox-report.json \
-  --output benchmarks/Dalfox/artifacts/dalfox-findings.json
+  --output benchmarks/Dalfox/artifacts/dalfox-findings.json &&
 curl --fail-with-body -X POST http://127.0.0.1/VulnerableApp/scanner/benchmark \
   -H 'Content-Type: application/json' \
   -d @benchmarks/Dalfox/artifacts/dalfox-findings.json
 ```
+
+If the scan or the conversion fails, inspect the report and Dalfox's output
+instead of submitting. The report and findings files may still be from a
+previous run.
 
 Stop the stack with `docker compose -f docker-compose.without_llm.yml down` when
 you are done. Run the converter tests with
