@@ -1,29 +1,26 @@
 package org.sasanlabs.configuration;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.mock.web.MockFilterChain;
-import org.springframework.mock.web.MockHttpServletRequest;
-import org.springframework.mock.web.MockHttpServletResponse;
-import org.springframework.web.filter.UrlHandlerFilter;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.web.servlet.MockMvc;
 
+/**
+ * Spring 5 matched /LEVEL_1/ to /LEVEL_1; scanners rely on that. Boots the whole app so the test
+ * also fails if the filter stops being registered, not only if it stops stripping the slash.
+ */
+@SpringBootTest
+@AutoConfigureMockMvc
 class TrailingSlashConfigurationTest {
 
-    // Spring 5 matched /LEVEL_1/ to /LEVEL_1; scanners rely on that, so the slash is stripped.
+    @Autowired private MockMvc mockMvc;
+
     @Test
-    void trailingSlashFilter_stripsTheSlashBeforeTheHandler() throws Exception {
-        UrlHandlerFilter filter =
-                new TrailingSlashConfiguration().trailingSlashFilter().getFilter();
-        MockHttpServletRequest request =
-                new MockHttpServletRequest("GET", "/VulnerableApp/CommandInjection/LEVEL_1/");
-        request.setContextPath("/VulnerableApp");
-        MockFilterChain chain = new MockFilterChain();
-
-        filter.doFilter(request, new MockHttpServletResponse(), chain);
-
-        assertThat(chain.getRequest()).isNotNull();
-        assertThat(((jakarta.servlet.http.HttpServletRequest) chain.getRequest()).getRequestURI())
-                .isEqualTo("/VulnerableApp/CommandInjection/LEVEL_1");
+    void levelUrlWithTrailingSlash_reachesTheHandler() throws Exception {
+        mockMvc.perform(get("/AuthenticationVulnerability/LEVEL_1/")).andExpect(status().isOk());
     }
 }
