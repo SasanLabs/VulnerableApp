@@ -32,8 +32,8 @@ it with `-i file`. The sitemap URLs carry no query parameters. Dalfox finds the
 parameters itself with its parameter mining, for example `src` on the
 `XSSInImgTagAttribute` levels, so no parameter names or values are hardcoded.
 
-The sitemap does not say which method a level expects, and Dalfox only sends
-`GET` and `HEAD` requests to these URLs. Levels that only accept `POST` answer
+The sitemap does not say which method a level expects, and Dalfox does not send
+`POST` requests to the levels that only accept `POST`. They answer
 `405 Method Not Allowed` to every request, so Dalfox lists them as `clean`
 without having tested them.
 
