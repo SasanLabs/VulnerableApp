@@ -1,0 +1,19 @@
+name: Spell Check
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  typos:
+    name: Spell Check with Typos
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run typos
+        uses: crate-ci/typos@v1.53.0
