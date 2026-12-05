@@ -1,0 +1,45 @@
+name: '🌐 Website enhancement'
+description: Suggest an improvement to the VulnerableApp website or its presentation
+title: '[Website]: '
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for website content, layout, navigation, accessibility, or documentation-site improvements.
+        Do not report intentionally vulnerable application behavior here; use the bug report form for other problems.
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion
+      description: Describe the problem and the website improvement you would like to see.
+      placeholder: |
+        As a visitor, I have trouble finding [...]
+        I suggest changing [...]
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or link
+      description: Add the affected page URL, documentation path, or related issue.
+      placeholder: https://sasanlabs.github.io/VulnerableApp/
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Screenshots and additional context
+      description: Add screenshots, browser or device details, and any alternative approaches you considered.
+    validations:
+      required: false
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to work on this improvement?
+      options:
+        - 'No, I am only suggesting it'
+        - 'Yes, I would like to contribute the change'
+    validations:
+      required: false
