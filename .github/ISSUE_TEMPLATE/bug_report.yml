@@ -1,9 +1,9 @@
 
-name: Bug report
-description: Create a report to help us improve
+name: "🐛 Bug report"
+description: Create a bug report for the website
 title: ''
 labels:
-  - Need-To-Look
+  - bug
 assignees: ''
 
 body:
@@ -19,7 +19,6 @@ body:
     attributes:
       label: Problem with this page
       description: The page URL you encounter issues on.
-      placeholder: Enter the URL of the affected page
     validations:
       required: true
 
@@ -28,7 +27,6 @@ body:
     attributes:
       label: Expected behavior
       description: Describe what you expected to happen.
-      placeholder: Explain what you expected to happen.
     validations:
       required: true
 
@@ -37,7 +35,6 @@ body:
     attributes:
       label: Actual behavior
       description: Describe what actually happened.
-      placeholder: Explain what actually happened.
     validations:
       required: true
 
@@ -46,7 +43,6 @@ body:
     attributes:
       label: Possible solution
       description: If you have suggestions on a fix for the bug, please describe it here.
-      placeholder: Suggest a possible solution (optional).
     validations:
       required: false
 
@@ -54,7 +50,6 @@ body:
     id: contributing-fix
     attributes:
       label: Are you interested in contributing a fix?
-      description: Indicate if you would like to work on this issue and how we can support you.
-      placeholder: Let us know if you would like to contribute.
+      description: Indicate if this is something you would like to work on, and how we can best support you in doing so. More details on contributing.
     validations:
       required: false
