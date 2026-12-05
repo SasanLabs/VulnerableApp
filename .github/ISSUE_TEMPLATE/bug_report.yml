@@ -1,0 +1,60 @@
+
+name: Bug report
+description: Create a report to help us improve
+title: ''
+labels:
+  - Need-To-Look
+assignees: ''
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!IMPORTANT]
+        > Before opening a bug report, please read our [Security Policy](https://github.com/SasanLabs/VulnerableApp/security/policy).
+        > VulnerableApp is deliberately vulnerable, so vulnerabilities in its vulnerable endpoints and levels are by design and should **not** be reported as bugs.
+
+  - type: input
+    id: problem
+    attributes:
+      label: Problem with this page
+      description: The page URL you encounter issues on.
+      placeholder: Enter the URL of the affected page
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: Describe what you expected to happen.
+      placeholder: Explain what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: Actual behavior
+      description: Describe what actually happened.
+      placeholder: Explain what actually happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: possible-solution
+    attributes:
+      label: Possible solution
+      description: If you have suggestions on a fix for the bug, please describe it here.
+      placeholder: Suggest a possible solution (optional).
+    validations:
+      required: false
+
+  - type: textarea
+    id: contributing-fix
+    attributes:
+      label: Are you interested in contributing a fix?
+      description: Indicate if you would like to work on this issue and how we can support you.
+      placeholder: Let us know if you would like to contribute.
+    validations:
+      required: false
