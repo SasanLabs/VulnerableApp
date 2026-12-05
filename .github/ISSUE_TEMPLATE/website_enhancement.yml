@@ -3,6 +3,7 @@ description: Suggest an improvement to the VulnerableApp website or its presenta
 title: '[Website]: '
 labels:
   - enhancement
+  - UI
 body:
   - type: markdown
     attributes:
