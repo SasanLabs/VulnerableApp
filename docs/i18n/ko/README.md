@@ -97,7 +97,7 @@ VulnerableApp-facade는 VulnerableApp을 위한 모던 UI를 제공합니다. �
    - Windows: `.\scripts\testWithModernUI.bat`
    - Linux/Mac: `./scripts/testWithModernUI.sh`
 
-이 스크립트는 로컬에서 변경한 내용을 Docker 이미지(`sasanlabs/owasp-vulnerableapp:unreleased`)로 빌드하고, `docker-compose.local.yml`을 사용해 facade, jsp, php 서비스를 포함한 전체 스택을 실행합니다.
+이 스크립트는 로컬에서 변경한 내용을 Docker 이미지(`sasanlabs/owasp-vulnerableapp:unreleased`)로 빌드하고, `docker/compose/docker-compose.local.yml`을 사용해 facade, jsp, php 서비스를 포함한 전체 스택을 실행합니다.
 
 3. **UI 접속**: 브라우저에서 `http://localhost`로 이동하면 변경된 내용이 반영된 모던 UI를 확인할 수 있습니다.
 

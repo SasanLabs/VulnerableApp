@@ -94,7 +94,7 @@ VulnerableApp-facade предоставляет современный поль�
    - В Windows: `.\scripts\testWithModernUI.bat`
    - В Linux/Mac: `./scripts/testWithModernUI.sh`
 
-Этот сценарий соберёт ваши локальные изменения в Docker-образ (`sasanlabs/owasp-vulnerableapp:unreleased`) и запустит полный стек (включая facade, jsp и php-сервисы) с использованием `docker-compose.local.yml`.
+Этот сценарий соберёт ваши локальные изменения в Docker-образ (`sasanlabs/owasp-vulnerableapp:unreleased`) и запустит полный стек (включая facade, jsp и php-сервисы) с использованием `docker/compose/docker-compose.local.yml`.
 
 3. **Откройте интерфейс**: перейдите по адресу `http://localhost`, чтобы увидеть современный интерфейс с вашими изменениями.
 
