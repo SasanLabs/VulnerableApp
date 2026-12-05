@@ -52,19 +52,19 @@ body:
       required: false
 
   - type: textarea
+    id: possible-solution
+    attributes:
+      label: Possible solution
+      description: If you have suggestions on a fix for the bug, please describe it here.
+    validations:
+      required: false
+
+  - type: textarea
     id: additional-context
     attributes:
       label: Additional context
       description: Add any other context about the problem here.
       placeholder: Add screenshots, links, or other relevant information.
-    validations:
-      required: false
-
-  - type: textarea
-    id: possible-solution
-    attributes:
-      label: Possible solution
-      description: If you have suggestions on a fix for the bug, please describe it here.
     validations:
       required: false
 
