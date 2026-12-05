@@ -42,7 +42,7 @@ services:
         - mailpit
       image: sasanlabs/owasp-vulnerableapp-facade:latest
       volumes:
-       - ./templates:/etc/nginx/templates
+       - ../../templates:/etc/nginx/templates
       ports:
        - "80:80"
       environment:

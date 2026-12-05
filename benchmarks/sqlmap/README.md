@@ -10,7 +10,7 @@ The [workflow](../../.github/workflows/sqlmap-benchmark.yml) runs the converter 
 sitemap fixture tests and checks pipeline exit status with a dummy process on PRs
 that change this integration. The full benchmark runs only on a weekly schedule
 or manual dispatch, after those tests pass. Like the other DAST workflows, it
-starts the modern UI Docker stack from `docker-compose.without_llm.yml` with the
+starts the modern UI Docker stack from `docker/compose/docker-compose.without_llm.yml` with the
 published images (Java, JSP, PHP, MongoDB, Mailpit, and the Nginx facade) and
 records the Java, JSP, PHP and facade image IDs and digests. All scan requests
 go through the facade.
@@ -100,7 +100,7 @@ only that project's MongoDB and Mailpit volumes. The stack publishes ports 80,
 8025 and 27017, so stop anything else using them first.
 
 ```bash
-docker compose -p vulnerableapp-sqlmap -f docker-compose.without_llm.yml up -d
+docker compose -p vulnerableapp-sqlmap -f docker/compose/docker-compose.without_llm.yml up -d
 for attempt in {1..40}; do
   curl --fail --silent --max-time 2 http://127.0.0.1/VulnerableApp/ > /dev/null && break
   sleep 2
@@ -134,7 +134,7 @@ may still be from a previous run.
 Stop the local stack when you are done.
 
 ```bash
-docker compose -p vulnerableapp-sqlmap -f docker-compose.without_llm.yml down -v --remove-orphans
+docker compose -p vulnerableapp-sqlmap -f docker/compose/docker-compose.without_llm.yml down -v --remove-orphans
 ```
 
 Stop after a failed command and inspect the artifacts. Python's standard library

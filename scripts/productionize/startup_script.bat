@@ -27,4 +27,4 @@ echo APP_BASE_URL=%APP_BASE_URL%
 echo .env generated:
 type .env
 
-docker compose -f ../../docker-compose.prod.yml up -d
+docker compose -f ../../docker/compose/docker-compose.prod.yml up -d

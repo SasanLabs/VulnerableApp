@@ -32,7 +32,7 @@ jobs:
       # ------------------------------------------------------------------
       - name: Start VulnerableApp
         run: |
-          docker compose -f docker-compose.without_llm.yml up -d
+          docker compose -f docker/compose/docker-compose.without_llm.yml up -d
 
       # ------------------------------------------------------------------
       # 3. Wait for app to be ready
@@ -48,7 +48,7 @@ jobs:
             sleep 10
           done
           echo "App failed to start"
-          docker compose -f docker-compose.without_llm.yml logs
+          docker compose -f docker/compose/docker-compose.without_llm.yml logs
           exit 1
 
       # ------------------------------------------------------------------
@@ -56,7 +56,7 @@ jobs:
       # ------------------------------------------------------------------
       - name: Resolve Docker Network
         run: |
-          CONTAINER_ID=$(docker compose -f docker-compose.without_llm.yml ps -q | head -1)
+          CONTAINER_ID=$(docker compose -f docker/compose/docker-compose.without_llm.yml ps -q | head -1)
           NETWORK=$(docker inspect "$CONTAINER_ID" \
             --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
           echo "NETWORK=$NETWORK" >> $GITHUB_ENV

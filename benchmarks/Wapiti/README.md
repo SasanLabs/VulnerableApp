@@ -17,7 +17,7 @@ Results are updated daily via GitHub Actions.
 ### 1. Start VulnerableApp
 
 ```bash
-docker compose -f docker-compose.without_llm.yml up -d
+docker compose -f docker/compose/docker-compose.without_llm.yml up -d
 ```
 
 Verify that VulnerableApp is reachable at `http://localhost/`.

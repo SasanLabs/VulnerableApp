@@ -56,7 +56,7 @@ jobs:
       # ------------------------------------------------------------------
       - name: Start VulnerableApp
         run: |
-          docker compose -f docker-compose.without_llm.yml up -d
+          docker compose -f docker/compose/docker-compose.without_llm.yml up -d
 
       # ------------------------------------------------------------------
       # 4. Run SpotBugs with FindSecBugs via Gradle init script
@@ -163,7 +163,7 @@ jobs:
       - name: Save VulnerableApp logs
         if: always()
         run: |
-          docker compose -f docker-compose.without_llm.yml logs --no-color > vulnerableapp.log 2>&1 || true
+          docker compose -f docker/compose/docker-compose.without_llm.yml logs --no-color > vulnerableapp.log 2>&1 || true
 
       - name: Upload scan artifacts
         if: always()

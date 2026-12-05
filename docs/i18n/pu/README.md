@@ -97,7 +97,7 @@ VulnerableApp-facade, VulnerableApp ਲਈ ਇੱਕ ਆਧੁਨਿਕ UI ਪ�
    - Windows: `.\scripts\testWithModernUI.bat`
    - Linux/Mac: `./scripts/testWithModernUI.sh`
 
-ਇਹ ਸਕ੍ਰਿਪਟ ਤੁਹਾਡੇ ਲੋਕਲ ਬਦਲਾਵਾਂ ਨੂੰ Docker ਇਮੇਜ (`sasanlabs/owasp-vulnerableapp:unreleased`) ਵਿੱਚ ਬਣਾਏਗੀ ਅਤੇ `docker-compose.local.yml` ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਪੂਰਾ ਸਟੈਕ (facade, jsp ਅਤੇ php ਸੇਵਾਵਾਂ ਸਮੇਤ) ਸ਼ੁਰੂ ਕਰੇਗੀ।
+ਇਹ ਸਕ੍ਰਿਪਟ ਤੁਹਾਡੇ ਲੋਕਲ ਬਦਲਾਵਾਂ ਨੂੰ Docker ਇਮੇਜ (`sasanlabs/owasp-vulnerableapp:unreleased`) ਵਿੱਚ ਬਣਾਏਗੀ ਅਤੇ `docker/compose/docker-compose.local.yml` ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਪੂਰਾ ਸਟੈਕ (facade, jsp ਅਤੇ php ਸੇਵਾਵਾਂ ਸਮੇਤ) ਸ਼ੁਰੂ ਕਰੇਗੀ।
 
 3. **UI ਤੱਕ ਪਹੁੰਚ**: ਆਪਣੇ ਬਦਲਾਵਾਂ ਨਾਲ ਆਧੁਨਿਕ UI ਵੇਖਣ ਲਈ `http://localhost` 'ਤੇ ਜਾਓ।
 

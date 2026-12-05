@@ -5,7 +5,7 @@
 # benchmark.
 #
 # Usage:
-#     NETWORK=$(docker inspect $(docker compose -f docker-compose.without_llm.yml ps -q | head -1) \
+#     NETWORK=$(docker inspect $(docker compose -f docker/compose/docker-compose.without_llm.yml ps -q | head -1) \
 #       --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
 #     docker run --network "$NETWORK" \
 #       --shm-size=8g \

@@ -8,7 +8,7 @@ nav_order: 5
 ## Overview
 
 This guide covers how to run VulnerableApp securely on an EC2 instance using the provided
-`docker-compose.prod.yml` and startup scripts. The setup isolates backend services from the
+`docker/compose/docker-compose.prod.yml` and startup scripts. The setup isolates backend services from the
 internet and randomises credentials on every start.
 
 ---
@@ -42,7 +42,7 @@ sudo chmod +x /usr/local/bin/docker-compose
 
 ```
 VulnerableApp/
-├── docker-compose.prod.yml           # Production compose — facade + base only
+├── docker/compose/docker-compose.prod.yml           # Production compose — facade + base only
 ├── templates/                        # Nginx config templates (mounted read-only)
 │   └── default.conf.template
 └── scripts/
@@ -159,5 +159,5 @@ Avoid opening port 80 to `0.0.0.0/0` unless absolutely necessary.
 ## Stopping the App
 
 ```bash
-docker compose -f docker-compose.prod.yml down
+docker compose -f docker/compose/docker-compose.prod.yml down
 ```
