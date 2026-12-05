@@ -13,14 +13,13 @@ body:
         > Before opening a bug report, please read our [Security Policy](https://github.com/SasanLabs/VulnerableApp/security/policy).
         > VulnerableApp is deliberately vulnerable, so vulnerabilities in its vulnerable endpoints and levels are by design and should **not** be reported as bugs.
 
-  - type: input
-    id: problem
+  - type: textarea
+    id: expected-behaviour
     attributes:
-      label: Problem with this page
-      description: The page URL you encounter issues on. Leave blank if the issue is not related to a specific page.
-      placeholder: Enter the URL of the affected page (optional)
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
     validations:
-      required: false
+      required: true
 
   - type: textarea
     id: steps-to-reproduce
@@ -36,20 +35,21 @@ body:
       required: true
 
   - type: textarea
-    id: expected-behavior
-    attributes:
-      label: Expected behavior
-      description: Describe what you expected to happen.
-    validations:
-      required: true
-
-  - type: textarea
     id: actual-behavior
     attributes:
       label: Actual behavior
       description: Describe what actually happened.
     validations:
       required: true
+
+  - type: input
+    id: problem
+    attributes:
+      label: Problem with this page
+      description: The page URL you encounter issues on. Leave blank if the issue is not related to a specific page.
+      placeholder: Enter the URL of the affected page (optional)
+    validations:
+      required: false
 
   - type: textarea
     id: additional-context
