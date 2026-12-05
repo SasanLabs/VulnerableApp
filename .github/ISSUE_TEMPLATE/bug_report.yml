@@ -4,7 +4,6 @@ description: Create a bug report for the website
 labels:
   - Need-To-Look
   - bug
-assignees: ''
 
 body:
   - type: markdown
