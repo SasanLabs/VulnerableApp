@@ -17,9 +17,10 @@ body:
     id: problem
     attributes:
       label: Problem with this page
-      description: The page URL you encounter issues on.
+      description: The page URL you encounter issues on. Leave blank if the issue is not related to a specific page.
+      placeholder: Enter the URL of the affected page (optional)
     validations:
-      required: true
+      required: false
 
   - type: textarea
     id: expected-behavior
@@ -49,6 +50,8 @@ body:
     id: contributing-fix
     attributes:
       label: Are you interested in contributing a fix?
-      description: Indicate if this is something you would like to work on, and how we can best support you in doing so. More details on contributing.
+      description: |
+        Indicate if this is something you would like to work on, and how we can best support you in doing so.
+        More details on [contributing](https://github.com/SasanLabs/VulnerableApp/blob/master/.github/CONTRIBUTING.md).
     validations:
       required: false
