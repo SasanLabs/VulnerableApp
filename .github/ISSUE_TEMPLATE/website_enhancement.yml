@@ -9,6 +9,7 @@ body:
       value: |
         Use this form for website content, layout, navigation, accessibility, or documentation-site improvements.
         Do not report intentionally vulnerable application behavior here; use the bug report form for other problems.
+
   - type: textarea
     id: suggestion
     attributes:
@@ -19,6 +20,7 @@ body:
         I suggest changing [...]
     validations:
       required: true
+
   - type: input
     id: page
     attributes:
@@ -27,6 +29,7 @@ body:
       placeholder: https://sasanlabs.github.io/VulnerableApp/
     validations:
       required: false
+
   - type: textarea
     id: context
     attributes:
@@ -34,6 +37,7 @@ body:
       description: Add screenshots, browser or device details, and any alternative approaches you considered.
     validations:
       required: false
+
   - type: dropdown
     id: contribute
     attributes:
