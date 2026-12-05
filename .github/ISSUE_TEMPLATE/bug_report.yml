@@ -23,6 +23,19 @@ body:
       required: false
 
   - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
     id: expected-behavior
     attributes:
       label: Expected behavior
@@ -37,6 +50,15 @@ body:
       description: Describe what actually happened.
     validations:
       required: true
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Add any other context about the problem here.
+      placeholder: Add screenshots, links, or other relevant information.
+    validations:
+      required: false
 
   - type: textarea
     id: possible-solution
