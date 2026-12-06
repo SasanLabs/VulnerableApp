@@ -1,5 +1,5 @@
 name: '🌐 Website / UI enhancement'
-description: Suggest an improvement to the VulnerableApp website or its presentation
+description: Suggest an improvement to the VulnerableApp website or the VulnerableApp UI that runs locally
 title: '[Website]: '
 labels:
   - enhancement
