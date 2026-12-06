@@ -8,4 +8,4 @@ if %ERRORLEVEL% NEQ 0 (
 )
 
 echo Starting VulnerableApp with Modern UI (Facade)...
-docker-compose -f docker-compose.local.yml up
+docker-compose -f docker/compose/docker-compose.local.yml up

@@ -37,7 +37,7 @@ jobs:
 
       - name: Start VulnerableApp Stack
         run: |
-          docker compose -f docker-compose.without_llm.yml up -d
+          docker compose -f docker/compose/docker-compose.without_llm.yml up -d
 
       - name: Wait for VulnerableApp
         run: |
@@ -50,7 +50,7 @@ jobs:
             sleep 10
           done
           echo "App failed to start"
-          docker compose -f docker-compose.without_llm.yml logs
+          docker compose -f docker/compose/docker-compose.without_llm.yml logs
           exit 1
 
       - name: Run Wapiti Scan

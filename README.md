@@ -105,7 +105,7 @@ VulnerableApp-facade provides a modern UI for VulnerableApp. To test your local 
    - On Windows: `.\scripts\testWithModernUI.bat`
    - On Linux/Mac: `./scripts/testWithModernUI.sh`
 
-This script will build your local changes into a Docker image (`sasanlabs/owasp-vulnerableapp:unreleased`) and start the full stack (including facade, jsp, and php services) using `docker-compose.local.yml`.
+This script will build your local changes into a Docker image (`sasanlabs/owasp-vulnerableapp:unreleased`) and start the full stack (including facade, jsp, and php services) using `docker/compose/docker-compose.local.yml`.
 
 3. **Access the UI**: Navigate to `http://localhost` to see the modern UI with your changes.
 
