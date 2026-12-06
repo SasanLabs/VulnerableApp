@@ -37,7 +37,10 @@ body:
     id: page
     attributes:
       label: Page or link
-      description: Add the affected website URL or documentation path, or for the local UI the page or vulnerability level where you saw it (for example http://localhost:9090/VulnerableApp), or a related issue.
+      description: |
+        Website: the affected page URL or documentation path.
+        Local UI: the page or vulnerability level, plus which UI (modern at http://localhost, or legacy at http://localhost:9090/VulnerableApp).
+        You can also link a related issue.
       placeholder: https://sasanlabs.github.io/VulnerableApp/
     validations:
       required: false
