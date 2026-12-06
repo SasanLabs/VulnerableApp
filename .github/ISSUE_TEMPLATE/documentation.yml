@@ -1,6 +1,6 @@
 name: '📝 Documentation'
 description: Report missing, incorrect, unclear documentation or which could be improved
-labels: documentation
+labels: 'documentation'
 
 body:
   - type: textarea
