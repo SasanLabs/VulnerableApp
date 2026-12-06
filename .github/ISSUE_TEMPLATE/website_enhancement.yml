@@ -38,9 +38,9 @@ body:
     attributes:
       label: Page or link
       description: |
-        Website: the affected page URL or documentation path.
-        Local UI: the page or vulnerability level, plus which UI (modern at http://localhost, or legacy at http://localhost:9090/VulnerableApp).
-        You can also link a related issue.
+        - **Website:** the affected page URL or documentation path.
+        - **Local UI:** the page or vulnerability level, plus which UI (modern at http://localhost, or legacy at http://localhost:9090/VulnerableApp).
+        - You can also link a related issue.
       placeholder: https://sasanlabs.github.io/VulnerableApp/
     validations:
       required: false
