@@ -46,7 +46,7 @@ body:
     id: context
     attributes:
       label: Screenshots and additional context
-      description: Add screenshots, browser or device details, and alternative approaches you considered. For the local UI, also say how you ran it (Docker or Gradle) and which version or commit.
+      description: Add screenshots, browser or device details, and alternative approaches you considered. For the local UI, also say how you ran it (Docker Compose, Docker image, JAR, or IDE) and which version or commit.
     validations:
       required: false
 
