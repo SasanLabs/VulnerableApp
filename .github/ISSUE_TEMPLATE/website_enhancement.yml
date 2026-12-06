@@ -17,7 +17,7 @@ body:
       label: Where does this apply?
       options:
         - Website (sasanlabs.github.io/VulnerableApp)
-        - VulnerableApp UI running locally
+        - VulnerableApp UI running locally (modern or legacy)
         - Both
     validations:
       required: true
