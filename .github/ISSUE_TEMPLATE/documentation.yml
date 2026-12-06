@@ -1,5 +1,5 @@
 name: '📝 Documentation'
-description: Report missing, incorrect, or unclear documentation
+description: Report missing, incorrect, unclear documentation or which could be improved
 labels: documentation
 
 body:
