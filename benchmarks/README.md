@@ -231,6 +231,22 @@ CWE definitions.
 
 See [`benchmarks/Wapiti/README.md`](Wapiti/README.md) for local scan and reproduction instructions.
 
+## Dalfox
+
+Dalfox is benchmarked in **DAST** mode with its latest release against every URL
+in the facade sitemap of the modern UI Docker stack. Dalfox discovers the
+parameters itself and reports only the XSS it verified (`--only-poc v`). See
+[`benchmarks/Dalfox/README.md`](Dalfox/README.md) for the scan setup, the
+conversion script, and local reproduction.
+
+### Latest results
+
+| Scanner | Results file                                                          |
+|---------|-----------------------------------------------------------------------|
+| Dalfox  | [`benchmarks/Dalfox/dalfox-results.json`](Dalfox/dalfox-results.json) |
+
+Results are auto-updated on `master` every week and on every manual workflow run.
+
 ---
 
 ## Choosing a scan type
