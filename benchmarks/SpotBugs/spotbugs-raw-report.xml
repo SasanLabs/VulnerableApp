@@ -1,174 +1,177 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<BugCollection version="4.10.5" sequence="0" timestamp="1796470974212" analysisTimestamp="1796470974245" release="unspecified">
+<BugCollection version="4.10.5" sequence="0" timestamp="1796557194716" analysisTimestamp="1796557194762" release="unspecified">
   <Project projectName="VulnerableApp (spotbugsMain)">
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/controller/exception/ControllerException.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/controller/exception/ControllerExceptionHandler.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/controller/EmailTestController.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/controller/VulnerableAppRestController.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/controller/BenchmarkController.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/BenchmarkConfiguration.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/model/Finding.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/model/ScanType.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/model/ScannerFindings.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/model/BenchmarkResult.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/model/ExpectedIssue.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/BenchmarkStrategy.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/DastBenchmarkStrategy.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/IExpectedIssuesProvider.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/SastBenchmarkStrategy.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/BenchmarkService.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/CsvExpectedIssuesProvider.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/BenchmarkResultWriter.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/BenchmarkService$1.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/controller/exception/ControllerExceptionHandler.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/controller/exception/ControllerException.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/controller/EmailTestController.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/vulnerability/utils/Constants.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/vulnerability/types/VulnerabilityType.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/PasswordResetReferrerPolicyFilter.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/EmbeddedLDAPConfig.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/VulnerableAppProperties.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/EmailConfiguration.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/ModuleSeeder.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/model/BenchmarkResult.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/model/ExpectedIssue.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/model/ScannerFindings.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/model/ScanType.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/model/Finding.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/controller/BenchmarkController.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/BenchmarkConfiguration.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/SastBenchmarkStrategy.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/CsvExpectedIssuesProvider.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/BenchmarkResultWriter.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/IExpectedIssuesProvider.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/BenchmarkService$1.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/DastBenchmarkStrategy.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/BenchmarkStrategy.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/BenchmarkService.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/Application.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/BlindSSRFConfiguration.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/VulnerableAppConfiguration.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/VulnerableAppWebSocketConfiguration.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/UnrestrictedFileUploadWebConfiguration.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/H2ConsoleJdbcUrlFilter.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/EmbeddedLDAPConfig.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/DatabaseSeeder.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/VulnerableAppWebSocketConfiguration.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/VulnerableAppConfiguration.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/EmailConfiguration.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/H2ConsoleJdbcUrlFilter.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/VulnerableAppProperties.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/ModuleSeeder.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/PasswordResetReferrerPolicyFilter.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/AttackVectorResponseBean.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/ChallengeCardResponseBean$HintResponseBean.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/ChallengeCardResponseBean.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/ScannerMetaResponseBean.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/AllEndPointsResponseBean.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/ChallengeCardResponseBean$PayloadResponseBean.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/AllEndPointsResponseBean.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/ScannerResponseBean.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/LevelResponseBean.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/AttackVectorResponseBean.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/ChallengeCardResponseBean.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/ScannerMetaResponseBean.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/exception/ServiceApplicationException.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/exception/ExceptionStatusCodeEnum.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginController.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginDetails.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/User.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginService$AuthRecord.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginService.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/bean/GenericVulnerabilityResponseBean.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cachePoisoning/CachedResponse.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementService$FailedLoginAttempt.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionUser.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementService.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionLoginRequest.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionUserRepository.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresVaultRepository.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cryptographicFailures/repo/VaultEntity.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/impl/EndPointsInformationProvider.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/IEndPointsInformationProvider.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetService$ResetAttempt.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetToken.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetUserRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetTokenRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetUser.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetSeeder.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetService.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetRequest.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresSeeder.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/fileupload/PreflightController.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPUser.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPUserSeeder.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPUserRepository.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPResult.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPRepository.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPEntity.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPService.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sqlInjection/CarInformation.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sqlInjection/CarInformationRepository.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xss/persistent/PostRepository.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xss/persistent/Post.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/UserPreferences.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/InsecureDeserializationVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/AuditLogGadget.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/VisitedSection.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/Role.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/DeserializationUtils.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/InsecureDeserializationCookieController.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/openRedirect/ClientSideInjection.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/openRedirect/RefreshHeaderBasedInjection.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/openRedirect/MetaTagBasedInjection.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection$1.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/bean/Book.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/bean/ObjectFactory.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/dao/BookEntityRepository.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/dao/BookEntity.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/TimeoutInputStream.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cryptographicFailures/repo/VaultEntity.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresVaultRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/WebhookRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/MetaDataServiceMock$MetaDataEndpointResponseBean.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/Webhook.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/MetaDataServiceMock.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/TimingXMLFilter.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthLoginService$AuthResult.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthUserRepository.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthUserAlgorithm.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthLoginService$1.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthUser.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/bean/JWTUtils.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/bean/ObjectFactory.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/bean/Book.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/TimeoutInputStream.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/dao/BookEntityRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/dao/BookEntity.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cachePoisoning/CachedResponse.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/bean/GenericVulnerabilityResponseBean.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/IJWTTokenGenerator.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/impl/LibBasedJWTGenerator.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/impl/JWTValidator.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/bean/JWTUtils.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/keys/SymmetricAlgorithmKey.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/keys/JWTAlgorithmKMS.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/keys/JWTAlgorithmKMS$1.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/keys/SymmetricAlgorithmKey.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/keys/KeyStrength.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/jwt/IJWTValidator.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/User.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginService.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginController.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginDetails.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginService$AuthRecord.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xss/persistent/Post.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xss/persistent/PostRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthUser.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthLoginService$1.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthLoginService$AuthResult.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthUserAlgorithm.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/authentication/AuthUserRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/Role.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/AuditLogGadget.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/InsecureDeserializationVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/UserPreferences.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/DeserializationUtils.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/VisitedSection.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/InsecureDeserializationCookieController.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sqlInjection/CarInformationRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sqlInjection/CarInformation.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPUserSeeder.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPEntity.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPUserRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPUser.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPResult.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/otp/OTPService.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionLoginRequest.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementService.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionUser.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionUserRepository.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementService$FailedLoginAttempt.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetTokenRepository.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetService$ResetAttempt.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetService.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetToken.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetRequest.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetUser.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetSeeder.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetUserRepository.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/MetaDataServiceMock$MetaDataEndpointResponseBean.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/MetaDataServiceMock.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/impl/EndPointsInformationProvider.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/IEndPointsInformationProvider.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/openRedirect/ClientSideInjection.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/openRedirect/MetaTagBasedInjection.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection$1.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/openRedirect/RefreshHeaderBasedInjection.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/fileupload/PreflightController.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/email/EmailServiceImpl.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/email/EmailService.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/EnvUtils.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/FrameworkConstants.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/exception/EncryptionException.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/exception/DeserializationException.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/EncodingUtils.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/MessageBundle.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/ChallengeCard$Payload.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/ChallengeCard.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/AttackVector.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/VulnerableAppRestController.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/ChallengeCard$ChallengeCards.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/VulnerableAppWebSocketController.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/ChallengeCard$Hint.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/ResponseType.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/AttackVector$AttackVectors.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/RequestParameterLocation.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/VulnerableAppRequestMapping.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/VulnerableAppWebSocketMapping.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/Variant.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/Protocol.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/PasswordHashingUtils.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/LevelConstants.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/GenericUtils.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/exception/EncryptionException.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/EncryptionUtils.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/VulnerableAppRestController.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/AttackVector.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/ChallengeCard.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/ChallengeCard$Payload.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/ChallengeCard$Hint.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/RequestParameterLocation.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/AttackVector$AttackVectors.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/VulnerableAppRequestMapping.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/VulnerableAppWebSocketController.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/VulnerableAppWebSocketMapping.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/ChallengeCard$ChallengeCards.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/annotations/ResponseType.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/LevelConstants.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/MessageBundle.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/PasswordHashingUtils.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/GenericUtils.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/EnvUtils.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/JSONSerializationUtils.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/websocket/VulnerableAppWebSocketHandshakeInterceptor.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/EncodingUtils.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/Protocol.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/PasswordHashingUtils$HashAlgorithm.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/FrameworkConstants.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/Variant.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/websocket/VulnerableAppWebSocketHandler.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/websocket/WebSocketHandlingException.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/PasswordHashingUtils$HashAlgorithm.class</Jar>
-    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/Application.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/internal/utility/websocket/VulnerableAppWebSocketHandshakeInterceptor.class</Jar>
     <AuxClasspathEntry>/home/runner/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot-starter-websocket/2.7.18/ba984d0abaa8b0313b84b988a99f3074df61a279/spring-boot-starter-websocket-2.7.18.jar</AuxClasspathEntry>
     <AuxClasspathEntry>/home/runner/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot-starter-web/2.7.18/dd62ea85098187b4604e78dc15a7ff87dba173d/spring-boot-starter-web-2.7.18.jar</AuxClasspathEntry>
     <AuxClasspathEntry>/home/runner/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot-starter-mail/2.7.18/7a406a5cc3c83f174e9977cae2cb716016ba3a46/spring-boot-starter-mail-2.7.18.jar</AuxClasspathEntry>
@@ -1387,13 +1390,13 @@
     <ShortMessage>Potential JDBC Injection (Spring JDBC)</ShortMessage>
     <LongMessage>This use of org/springframework/jdbc/core/JdbcTemplate.execute(Ljava/lang/String;)V can be vulnerable to SQL injection (with Spring JDBC)</LongMessage>
     <Class classname="org.sasanlabs.configuration.VulnerableAppConfiguration" primary="true" classAnnotationNames="org.springframework.context.annotation.Configuration">
-      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration" start="43" end="207" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java">
-        <Message>At VulnerableAppConfiguration.java:[lines 43-207]</Message>
+      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration" start="43" end="208" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java">
+        <Message>At VulnerableAppConfiguration.java:[lines 43-208]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.configuration.VulnerableAppConfiguration</Message>
     </Class>
     <Method classname="org.sasanlabs.configuration.VulnerableAppConfiguration" name="adminDataSourceInitializer" signature="(Ljavax/sql/DataSource;Ljava/lang/String;)Lorg/springframework/jdbc/datasource/init/DataSourceInitializer;" isStatic="false" primary="true" classAnnotationNames="org.springframework.context.annotation.Bean">
-      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration" start="128" end="150" startBytecode="0" endBytecode="414" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java"/>
+      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration" start="128" end="151" startBytecode="0" endBytecode="431" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java"/>
       <Message>In method org.sasanlabs.configuration.VulnerableAppConfiguration.adminDataSourceInitializer(DataSource, String)</Message>
     </Method>
     <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration" primary="true" start="130" end="130" startBytecode="33" endBytecode="33" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java">
@@ -1419,13 +1422,13 @@
     <ShortMessage>Could be refactored into a named static inner class</ShortMessage>
     <LongMessage>The class org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter could be refactored into a named _static_ inner class</LongMessage>
     <Class classname="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" primary="true">
-      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" start="193" end="203" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java">
-        <Message>At VulnerableAppConfiguration.java:[lines 193-203]</Message>
+      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" start="194" end="204" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java">
+        <Message>At VulnerableAppConfiguration.java:[lines 194-204]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter</Message>
     </Class>
-    <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" start="193" end="203" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java" synthetic="true">
-      <Message>At VulnerableAppConfiguration.java:[lines 193-203]</Message>
+    <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" start="194" end="204" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java" synthetic="true">
+      <Message>At VulnerableAppConfiguration.java:[lines 194-204]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="137d2d103ece6f998790f244f435626e" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
@@ -2620,7 +2623,7 @@
       <Message>At CachePoisoningVulnerability.java:[lines 480-482]</Message>
     </SourceLine>
   </BugInstance>
-  <BugInstance type="COMMAND_INJECTION" priority="1" rank="10" abbrev="SECCI" category="SECURITY" instanceHash="7c0bc3f19c4c1ce8f8c254d275bd2627" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="78">
+  <BugInstance type="COMMAND_INJECTION" priority="1" rank="10" abbrev="SECCI" category="SECURITY" instanceHash="8fd603cef8248bc3b412cf554cd7bd6c" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="78">
     <ShortMessage>Potential Command Injection</ShortMessage>
     <LongMessage>This usage of java/lang/ProcessBuilder.&lt;init&gt;(Ljava/util/List;)V can be vulnerable to Command Injection</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.commandInjection.CommandInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
@@ -2645,11 +2648,11 @@
     <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getResponseFromPingCommandWithoutShell(Ljava/lang/String;Z)Ljava/lang/StringBuilder; parameter 1" role="Unknown source">
       <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getResponseFromPingCommandWithoutShell(Ljava/lang/String;Z)Ljava/lang/StringBuilder; parameter 1</Message>
     </String>
-    <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0" role="Unknown source">
-      <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0</Message>
-    </String>
     <String value="java/util/Arrays.asList([Ljava/lang/Object;)Ljava/util/List;" role="Unknown source">
       <Message>Unknown source java/util/Arrays.asList([Ljava/lang/Object;)Ljava/util/List;</Message>
+    </String>
+    <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0" role="Unknown source">
+      <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0</Message>
     </String>
     <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List;" role="Unknown source">
       <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List;</Message>
@@ -5765,55 +5768,89 @@
     <ShortMessage>Reliance on default encoding</ShortMessage>
     <LongMessage>Found reliance on default encoding in org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL): new java.io.InputStreamReader(InputStream)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="40" end="216" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 40-216]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="58" end="474" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 58-474]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getResponseForURLConnection" signature="(Ljava/net/URL;)Ljava/lang/String;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="91" end="92" startBytecode="0" endBytecode="236" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="139" end="140" startBytecode="0" endBytecode="236" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL)</Message>
     </Method>
     <Method classname="java.io.InputStreamReader" name="&lt;init&gt;" signature="(Ljava/io/InputStream;)V" isStatic="false" role="METHOD_CALLED">
       <SourceLine classname="java.io.InputStreamReader" start="76" end="79" startBytecode="0" endBytecode="85" sourcefile="InputStreamReader.java" sourcepath="java/io/InputStreamReader.java"/>
       <Message>Called method new java.io.InputStreamReader(InputStream)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="93" end="93" startBytecode="17" endBytecode="17" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 93]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="141" end="141" startBytecode="17" endBytecode="17" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 141]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="IMPROPER_UNICODE" priority="3" rank="15" abbrev="SECUNI" category="SECURITY" instanceHash="215394d9c61be4679e614c64c89fe9f2" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="176">
     <ShortMessage>Improper handling of Unicode transformations</ShortMessage>
     <LongMessage>Improper handling of Unicode transformations such as case mapping and normalization.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="40" end="216" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 40-216]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="58" end="474" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 58-474]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getVulnerablePayloadLevel5" signature="(Ljava/lang/String;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="213" end="216" startBytecode="0" endBytecode="90" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="336" end="339" startBytecode="0" endBytecode="90" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getVulnerablePayloadLevel5(String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="213" end="213" startBytecode="5" endBytecode="5" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 213]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="336" end="336" startBytecode="5" endBytecode="5" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 336]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="ada99d192578d54a7b94e059aa06a3a6" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="58" end="474" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 58-474]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
+    </Class>
+    <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getWebhookUrl" signature="(Ljava/lang/String;Ljavax/servlet/http/HttpSession;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.GetMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="436" end="444" startBytecode="0" endBytecode="180" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getWebhookUrl(String, HttpSession)</Message>
+    </Method>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="436" end="444" startBytecode="0" endBytecode="180" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" synthetic="true">
+      <Message>At SSRFVulnerability.java:[lines 436-444]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="9c17c2b82b6d1c650d3c96c67a672206" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="58" end="474" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 58-474]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
+    </Class>
+    <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="saveWebhookUrl" signature="(Ljava/lang/String;Ljava/lang/String;Ljavax/servlet/http/HttpSession;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="460" end="474" startBytecode="0" endBytecode="265" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.saveWebhookUrl(String, String, HttpSession)</Message>
+    </Method>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="460" end="474" startBytecode="0" endBytecode="265" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" synthetic="true">
+      <Message>At SSRFVulnerability.java:[lines 460-474]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="URLCONNECTION_SSRF_FD" priority="1" rank="10" abbrev="SECSSSRFUC" category="SECURITY" instanceHash="5778a199f51112aa76c8d8b7458f33f1" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="918">
     <ShortMessage>URLConnection Server-Side Request Forgery (SSRF) and File Disclosure</ShortMessage>
     <LongMessage>This web server request could be used by an attacker to expose internal services and filesystem.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="40" end="216" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 40-216]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="58" end="474" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 58-474]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getResponseForURLConnection" signature="(Ljava/net/URL;)Ljava/lang/String;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="91" end="92" startBytecode="0" endBytecode="236" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="139" end="140" startBytecode="0" endBytecode="236" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="91" end="91" startBytecode="1" endBytecode="1" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 91]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="139" end="139" startBytecode="1" endBytecode="1" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 139]</Message>
     </SourceLine>
     <String value="java/net/URL.openConnection()Ljava/net/URLConnection;" role="Sink method">
       <Message>Sink method java/net/URL.openConnection()Ljava/net/URLConnection;</Message>
@@ -5827,11 +5864,11 @@
     <String value="with tainted arguments detected" role="Method usage">
       <Message>Method usage with tainted arguments detected</Message>
     </String>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="73" end="73" startBytecode="13" endBytecode="13" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 73]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="121" end="121" startBytecode="13" endBytecode="13" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 121]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="82" end="82" startBytecode="57" endBytecode="57" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 82]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="130" end="130" startBytecode="57" endBytecode="57" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 130]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="CRLF_INJECTION_LOGS" priority="3" rank="15" abbrev="SECCRLFLOG" category="SECURITY" instanceHash="6636e7e806fac9e513beba5fbd1a2d5b" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="117">
@@ -7729,7 +7766,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <Description>Servlet Parameter</Description>
   </BugCode>
   <Errors errors="0" missingClasses="0"></Errors>
-  <FindBugsSummary timestamp="Sat, 5 Dec 2026 11:42:54 +0000" total_classes="167" referenced_classes="706" total_bugs="279" total_size="7329" num_packages="46" java_version="17.0.21.1" vm_version="17.0.21.1+2" cpu_seconds="27.40" clock_seconds="8.09" peak_mbytes="464.07" alloc_mbytes="3926.00" gc_seconds="0.21" priority_3="128" priority_2="111" priority_1="40">
+  <FindBugsSummary timestamp="Sun, 6 Dec 2026 11:39:54 +0000" total_classes="170" referenced_classes="724" total_bugs="281" total_size="7474" num_packages="46" java_version="17.0.21.1" vm_version="17.0.21.1+2" cpu_seconds="34.39" clock_seconds="10.40" peak_mbytes="608.56" alloc_mbytes="3996.00" gc_seconds="0.22" priority_3="130" priority_2="111" priority_1="40">
     <FileStats path="org/sasanlabs/Application.java" bugCount="0" size="6"/>
     <FileStats path="org/sasanlabs/beans/AllEndPointsResponseBean.java" bugCount="4" size="28" bugHash="1d64f120f73c55eb47790864e3637b23"/>
     <FileStats path="org/sasanlabs/beans/AttackVectorResponseBean.java" bugCount="2" size="16" bugHash="9547051a1b6809c9de4629cf44458827"/>
@@ -7751,6 +7788,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/benchmark/service/DastBenchmarkStrategy.java" bugCount="2" size="179" bugHash="d2a75ed6c23d708cac6e5b9ad0f3d1c0"/>
     <FileStats path="org/sasanlabs/benchmark/service/IExpectedIssuesProvider.java" bugCount="0" size="2"/>
     <FileStats path="org/sasanlabs/benchmark/service/SastBenchmarkStrategy.java" bugCount="0" size="119"/>
+    <FileStats path="org/sasanlabs/configuration/BlindSSRFConfiguration.java" bugCount="0" size="11"/>
     <FileStats path="org/sasanlabs/configuration/DatabaseSeeder.java" bugCount="1" size="28" bugHash="4e536b2a4f7311ef70c3298913a28310"/>
     <FileStats path="org/sasanlabs/configuration/EmailConfiguration.java" bugCount="0" size="19"/>
     <FileStats path="org/sasanlabs/configuration/EmbeddedLDAPConfig.java" bugCount="3" size="29" bugHash="c2343a40ecabde8a9b618ebd4085834f"/>
@@ -7758,7 +7796,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/configuration/ModuleSeeder.java" bugCount="1" size="5" bugHash="3064f0755a279d8332650adf7771f270"/>
     <FileStats path="org/sasanlabs/configuration/PasswordResetReferrerPolicyFilter.java" bugCount="1" size="20" bugHash="09e4f543ca055893a90260cb943090d4"/>
     <FileStats path="org/sasanlabs/configuration/UnrestrictedFileUploadWebConfiguration.java" bugCount="0" size="8"/>
-    <FileStats path="org/sasanlabs/configuration/VulnerableAppConfiguration.java" bugCount="2" size="80" bugHash="1c352819392c7eb33d890d32ee479352"/>
+    <FileStats path="org/sasanlabs/configuration/VulnerableAppConfiguration.java" bugCount="2" size="81" bugHash="5ae9afd8ef0212d79ababcfc644b6182"/>
     <FileStats path="org/sasanlabs/configuration/VulnerableAppProperties.java" bugCount="1" size="8" bugHash="d79723ee956107428da40275d5a10d24"/>
     <FileStats path="org/sasanlabs/configuration/VulnerableAppWebSocketConfiguration.java" bugCount="0" size="33"/>
     <FileStats path="org/sasanlabs/controller/EmailTestController.java" bugCount="1" size="20" bugHash="93dc966e2aee9f84bd3c02d91112fd4f"/>
@@ -7804,7 +7842,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java" bugCount="4" size="173" bugHash="19675de7fef7365e35bca30d441ba4ca"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cachePoisoning/CachedResponse.java" bugCount="0" size="22"/>
     <FileStats path="org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java" bugCount="0" size="39"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java" bugCount="7" size="137" bugHash="4288da612fcaf838814a0bec080bce5c"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java" bugCount="7" size="137" bugHash="d8ce85e874ca833f3f5d6e787b38c5c9"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java" bugCount="5" size="107" bugHash="cacc896590f80ea0f68fb0384ff9ab46"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresSeeder.java" bugCount="1" size="66" bugHash="5c91121d11b341778c4ff4b35a508bc8"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresVaultRepository.java" bugCount="0" size="8"/>
@@ -7865,7 +7903,9 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java" bugCount="7" size="189" bugHash="250e7a1a54c1ee5acfe100dc136d6d9e"/>
     <FileStats path="org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java" bugCount="6" size="69" bugHash="5e0f6064ee9df358c8d71806d851645e"/>
     <FileStats path="org/sasanlabs/service/vulnerability/ssrf/MetaDataServiceMock.java" bugCount="0" size="73"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" bugCount="3" size="61" bugHash="24ebd3feaa4a5af473326b2e5f1042d7"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" bugCount="5" size="168" bugHash="6cea5aacd3553017a54b2baddd0dfeef"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/ssrf/Webhook.java" bugCount="0" size="24"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/ssrf/WebhookRepository.java" bugCount="0" size="2"/>
     <FileStats path="org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java" bugCount="0" size="101"/>
     <FileStats path="org/sasanlabs/service/vulnerability/xss/persistent/Post.java" bugCount="0" size="21"/>
     <FileStats path="org/sasanlabs/service/vulnerability/xss/persistent/PostRepository.java" bugCount="0" size="2"/>
@@ -7916,7 +7956,8 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.benchmark.service.IExpectedIssuesProvider" sourceFile="IExpectedIssuesProvider.java" interface="true" size="2" bugs="0"/>
       <ClassStats class="org.sasanlabs.benchmark.service.SastBenchmarkStrategy" sourceFile="SastBenchmarkStrategy.java" interface="false" size="119" bugs="0"/>
     </PackageStats>
-    <PackageStats package="org.sasanlabs.configuration" total_bugs="12" total_types="11" total_size="253" priority_3="6" priority_2="5" priority_1="1">
+    <PackageStats package="org.sasanlabs.configuration" total_bugs="12" total_types="12" total_size="265" priority_3="6" priority_2="5" priority_1="1">
+      <ClassStats class="org.sasanlabs.configuration.BlindSSRFConfiguration" sourceFile="BlindSSRFConfiguration.java" interface="false" size="11" bugs="0"/>
       <ClassStats class="org.sasanlabs.configuration.DatabaseSeeder" sourceFile="DatabaseSeeder.java" interface="false" size="28" bugs="1" priority_2="1"/>
       <ClassStats class="org.sasanlabs.configuration.EmailConfiguration" sourceFile="EmailConfiguration.java" interface="false" size="19" bugs="0"/>
       <ClassStats class="org.sasanlabs.configuration.EmbeddedLDAPConfig" sourceFile="EmbeddedLDAPConfig.java" interface="false" size="29" bugs="3" priority_3="1" priority_2="1" priority_1="1"/>
@@ -7924,7 +7965,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.configuration.ModuleSeeder" sourceFile="ModuleSeeder.java" interface="true" size="5" bugs="1" priority_3="1"/>
       <ClassStats class="org.sasanlabs.configuration.PasswordResetReferrerPolicyFilter" sourceFile="PasswordResetReferrerPolicyFilter.java" interface="false" size="20" bugs="1" priority_3="1"/>
       <ClassStats class="org.sasanlabs.configuration.UnrestrictedFileUploadWebConfiguration" sourceFile="UnrestrictedFileUploadWebConfiguration.java" interface="false" size="8" bugs="0"/>
-      <ClassStats class="org.sasanlabs.configuration.VulnerableAppConfiguration" sourceFile="VulnerableAppConfiguration.java" interface="false" size="69" bugs="1" priority_2="1"/>
+      <ClassStats class="org.sasanlabs.configuration.VulnerableAppConfiguration" sourceFile="VulnerableAppConfiguration.java" interface="false" size="70" bugs="1" priority_2="1"/>
       <ClassStats class="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" sourceFile="VulnerableAppConfiguration.java" interface="false" size="11" bugs="1" priority_3="1"/>
       <ClassStats class="org.sasanlabs.configuration.VulnerableAppProperties" sourceFile="VulnerableAppProperties.java" interface="false" size="8" bugs="1" priority_2="1"/>
       <ClassStats class="org.sasanlabs.configuration.VulnerableAppWebSocketConfiguration" sourceFile="VulnerableAppWebSocketConfiguration.java" interface="false" size="33" bugs="0"/>
@@ -8106,10 +8147,12 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.service.vulnerability.sqlInjection.ErrorBasedSQLInjectionVulnerability" sourceFile="ErrorBasedSQLInjectionVulnerability.java" interface="false" size="189" bugs="7" priority_2="6" priority_1="1"/>
       <ClassStats class="org.sasanlabs.service.vulnerability.sqlInjection.UnionBasedSQLInjectionVulnerability" sourceFile="UnionBasedSQLInjectionVulnerability.java" interface="false" size="69" bugs="6" priority_2="6"/>
     </PackageStats>
-    <PackageStats package="org.sasanlabs.service.vulnerability.ssrf" total_bugs="3" total_types="3" total_size="134" priority_3="1" priority_1="2">
+    <PackageStats package="org.sasanlabs.service.vulnerability.ssrf" total_bugs="5" total_types="5" total_size="267" priority_3="3" priority_1="2">
       <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.MetaDataServiceMock" sourceFile="MetaDataServiceMock.java" interface="false" size="63" bugs="0"/>
       <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.MetaDataServiceMock$MetaDataEndpointResponseBean" sourceFile="MetaDataServiceMock.java" interface="false" size="10" bugs="0"/>
-      <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" sourceFile="SSRFVulnerability.java" interface="false" size="61" bugs="3" priority_3="1" priority_1="2"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" sourceFile="SSRFVulnerability.java" interface="false" size="168" bugs="5" priority_3="3" priority_1="2"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.Webhook" sourceFile="Webhook.java" interface="false" size="24" bugs="0"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.WebhookRepository" sourceFile="WebhookRepository.java" interface="true" size="2" bugs="0"/>
     </PackageStats>
     <PackageStats package="org.sasanlabs.service.vulnerability.xss.persistent" total_bugs="0" total_types="3" total_size="124">
       <ClassStats class="org.sasanlabs.service.vulnerability.xss.persistent.PersistentXSSInHTMLTagVulnerability" sourceFile="PersistentXSSInHTMLTagVulnerability.java" interface="false" size="101" bugs="0"/>
@@ -8140,82 +8183,74 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.vulnerability.utils.Constants" sourceFile="Constants.java" interface="true" size="9" bugs="0"/>
     </PackageStats>
     <FindBugsProfile>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="647" invocations="3074" avgMicrosecondsPerInvocation="210" maxMicrosecondsPerInvocation="21032" standardDeviationMicrosecondsPerInvocation="622"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="267" invocations="706" avgMicrosecondsPerInvocation="378" maxMicrosecondsPerInvocation="15237" standardDeviationMicrosecondsPerInvocation="997"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="250" invocations="706" avgMicrosecondsPerInvocation="355" maxMicrosecondsPerInvocation="18358" standardDeviationMicrosecondsPerInvocation="955"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="241" invocations="3089" avgMicrosecondsPerInvocation="78" maxMicrosecondsPerInvocation="1835" standardDeviationMicrosecondsPerInvocation="127"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" totalMilliseconds="231" invocations="1180" avgMicrosecondsPerInvocation="196" maxMicrosecondsPerInvocation="12656" standardDeviationMicrosecondsPerInvocation="590"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="226" invocations="1178" avgMicrosecondsPerInvocation="192" maxMicrosecondsPerInvocation="7059" standardDeviationMicrosecondsPerInvocation="398"/>
-      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="218" invocations="2081" avgMicrosecondsPerInvocation="104" maxMicrosecondsPerInvocation="14122" standardDeviationMicrosecondsPerInvocation="441"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="207" invocations="1180" avgMicrosecondsPerInvocation="176" maxMicrosecondsPerInvocation="4348" standardDeviationMicrosecondsPerInvocation="345"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="189" invocations="1271" avgMicrosecondsPerInvocation="148" maxMicrosecondsPerInvocation="8130" standardDeviationMicrosecondsPerInvocation="338"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="171" invocations="1272" avgMicrosecondsPerInvocation="135" maxMicrosecondsPerInvocation="12015" standardDeviationMicrosecondsPerInvocation="453"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="167" invocations="1180" avgMicrosecondsPerInvocation="142" maxMicrosecondsPerInvocation="4728" standardDeviationMicrosecondsPerInvocation="325"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="135" invocations="1079" avgMicrosecondsPerInvocation="125" maxMicrosecondsPerInvocation="15109" standardDeviationMicrosecondsPerInvocation="514"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="130" invocations="1276" avgMicrosecondsPerInvocation="102" maxMicrosecondsPerInvocation="6662" standardDeviationMicrosecondsPerInvocation="235"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="112" invocations="875" avgMicrosecondsPerInvocation="129" maxMicrosecondsPerInvocation="3404" standardDeviationMicrosecondsPerInvocation="238"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="107" invocations="706" avgMicrosecondsPerInvocation="152" maxMicrosecondsPerInvocation="24617" standardDeviationMicrosecondsPerInvocation="1241"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="99" invocations="706" avgMicrosecondsPerInvocation="141" maxMicrosecondsPerInvocation="7662" standardDeviationMicrosecondsPerInvocation="391"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" totalMilliseconds="71" invocations="706" avgMicrosecondsPerInvocation="100" maxMicrosecondsPerInvocation="19266" standardDeviationMicrosecondsPerInvocation="939"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="70" invocations="706" avgMicrosecondsPerInvocation="100" maxMicrosecondsPerInvocation="8439" standardDeviationMicrosecondsPerInvocation="405"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="70" invocations="1282" avgMicrosecondsPerInvocation="54" maxMicrosecondsPerInvocation="16216" standardDeviationMicrosecondsPerInvocation="464"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="68" invocations="706" avgMicrosecondsPerInvocation="97" maxMicrosecondsPerInvocation="3522" standardDeviationMicrosecondsPerInvocation="243"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="67" invocations="706" avgMicrosecondsPerInvocation="96" maxMicrosecondsPerInvocation="8972" standardDeviationMicrosecondsPerInvocation="391"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindReturnRef" totalMilliseconds="67" invocations="167" avgMicrosecondsPerInvocation="405" maxMicrosecondsPerInvocation="5589" standardDeviationMicrosecondsPerInvocation="657"/>
-      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="67" invocations="2982" avgMicrosecondsPerInvocation="22" maxMicrosecondsPerInvocation="771" standardDeviationMicrosecondsPerInvocation="46"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ConstructorThrow" totalMilliseconds="60" invocations="167" avgMicrosecondsPerInvocation="360" maxMicrosecondsPerInvocation="4168" standardDeviationMicrosecondsPerInvocation="597"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="58" invocations="706" avgMicrosecondsPerInvocation="82" maxMicrosecondsPerInvocation="9968" standardDeviationMicrosecondsPerInvocation="397"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindImproperSynchronization" totalMilliseconds="57" invocations="167" avgMicrosecondsPerInvocation="345" maxMicrosecondsPerInvocation="5851" standardDeviationMicrosecondsPerInvocation="584"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantDataflowFactory" totalMilliseconds="50" invocations="1180" avgMicrosecondsPerInvocation="42" maxMicrosecondsPerInvocation="2728" standardDeviationMicrosecondsPerInvocation="119"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildAccessMethodsDatabase" totalMilliseconds="48" invocations="706" avgMicrosecondsPerInvocation="69" maxMicrosecondsPerInvocation="3380" standardDeviationMicrosecondsPerInvocation="204"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ResourceInMultipleThreadsDetector" totalMilliseconds="47" invocations="167" avgMicrosecondsPerInvocation="282" maxMicrosecondsPerInvocation="2713" standardDeviationMicrosecondsPerInvocation="412"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="45" invocations="706" avgMicrosecondsPerInvocation="64" maxMicrosecondsPerInvocation="2355" standardDeviationMicrosecondsPerInvocation="172"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.UnreadFields" totalMilliseconds="44" invocations="167" avgMicrosecondsPerInvocation="267" maxMicrosecondsPerInvocation="2052" standardDeviationMicrosecondsPerInvocation="268"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.TypeQualifierNullnessAnnotationDatabase" totalMilliseconds="40" invocations="24786" avgMicrosecondsPerInvocation="1" maxMicrosecondsPerInvocation="636" standardDeviationMicrosecondsPerInvocation="8"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.LoadOfKnownNullValue" totalMilliseconds="39" invocations="167" avgMicrosecondsPerInvocation="238" maxMicrosecondsPerInvocation="2993" standardDeviationMicrosecondsPerInvocation="372"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.password.ConstantPasswordDetector" totalMilliseconds="38" invocations="167" avgMicrosecondsPerInvocation="229" maxMicrosecondsPerInvocation="7879" standardDeviationMicrosecondsPerInvocation="691"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.CheckRelaxingNullnessAnnotation" totalMilliseconds="37" invocations="167" avgMicrosecondsPerInvocation="226" maxMicrosecondsPerInvocation="5126" standardDeviationMicrosecondsPerInvocation="464"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.DumbMethods" totalMilliseconds="37" invocations="167" avgMicrosecondsPerInvocation="226" maxMicrosecondsPerInvocation="1943" standardDeviationMicrosecondsPerInvocation="315"/>
-      <ClassProfile name="edu.umd.cs.findbugs.DetectorToDetector2Adapter" totalMilliseconds="35" invocations="45872" avgMicrosecondsPerInvocation="0" maxMicrosecondsPerInvocation="778" standardDeviationMicrosecondsPerInvocation="3"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.android.BroadcastDetector" totalMilliseconds="34" invocations="167" avgMicrosecondsPerInvocation="207" maxMicrosecondsPerInvocation="24399" standardDeviationMicrosecondsPerInvocation="1879"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ThrowingExceptions" totalMilliseconds="34" invocations="167" avgMicrosecondsPerInvocation="205" maxMicrosecondsPerInvocation="13614" standardDeviationMicrosecondsPerInvocation="1160"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.jsp.JspIncludeDetector" totalMilliseconds="34" invocations="167" avgMicrosecondsPerInvocation="204" maxMicrosecondsPerInvocation="19492" standardDeviationMicrosecondsPerInvocation="1502"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.Naming" totalMilliseconds="33" invocations="167" avgMicrosecondsPerInvocation="201" maxMicrosecondsPerInvocation="16599" standardDeviationMicrosecondsPerInvocation="1296"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="33" invocations="167" avgMicrosecondsPerInvocation="197" maxMicrosecondsPerInvocation="5668" standardDeviationMicrosecondsPerInvocation="695"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.RepeatedConditionals" totalMilliseconds="32" invocations="167" avgMicrosecondsPerInvocation="195" maxMicrosecondsPerInvocation="16598" standardDeviationMicrosecondsPerInvocation="1281"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindInconsistentSync2" totalMilliseconds="32" invocations="167" avgMicrosecondsPerInvocation="191" maxMicrosecondsPerInvocation="2314" standardDeviationMicrosecondsPerInvocation="290"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" totalMilliseconds="31" invocations="1241" avgMicrosecondsPerInvocation="25" maxMicrosecondsPerInvocation="6422" standardDeviationMicrosecondsPerInvocation="228"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.obl.ObligationAnalysis" totalMilliseconds="30" invocations="262" avgMicrosecondsPerInvocation="116" maxMicrosecondsPerInvocation="819" standardDeviationMicrosecondsPerInvocation="118"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.SharedVariableAtomicityDetector" totalMilliseconds="30" invocations="167" avgMicrosecondsPerInvocation="182" maxMicrosecondsPerInvocation="6735" standardDeviationMicrosecondsPerInvocation="691"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref$CheckCallSitesAndReturnInstructions" totalMilliseconds="28" invocations="1178" avgMicrosecondsPerInvocation="24" maxMicrosecondsPerInvocation="2338" standardDeviationMicrosecondsPerInvocation="84"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison" totalMilliseconds="28" invocations="167" avgMicrosecondsPerInvocation="170" maxMicrosecondsPerInvocation="3861" standardDeviationMicrosecondsPerInvocation="352"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindHEmismatch" totalMilliseconds="27" invocations="167" avgMicrosecondsPerInvocation="166" maxMicrosecondsPerInvocation="3161" standardDeviationMicrosecondsPerInvocation="304"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUselessObjects" totalMilliseconds="27" invocations="167" avgMicrosecondsPerInvocation="165" maxMicrosecondsPerInvocation="1578" standardDeviationMicrosecondsPerInvocation="267"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.LiveLocalStoreDataflowFactory" totalMilliseconds="26" invocations="1073" avgMicrosecondsPerInvocation="25" maxMicrosecondsPerInvocation="956" standardDeviationMicrosecondsPerInvocation="47"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.serial.ObjectDeserializationDetector" totalMilliseconds="26" invocations="167" avgMicrosecondsPerInvocation="158" maxMicrosecondsPerInvocation="16981" standardDeviationMicrosecondsPerInvocation="1307"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.MethodReturnCheck" totalMilliseconds="26" invocations="167" avgMicrosecondsPerInvocation="157" maxMicrosecondsPerInvocation="1899" standardDeviationMicrosecondsPerInvocation="248"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref" totalMilliseconds="26" invocations="167" avgMicrosecondsPerInvocation="156" maxMicrosecondsPerInvocation="3484" standardDeviationMicrosecondsPerInvocation="309"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindDeadLocalStores" totalMilliseconds="25" invocations="167" avgMicrosecondsPerInvocation="153" maxMicrosecondsPerInvocation="2122" standardDeviationMicrosecondsPerInvocation="271"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteSuppressedWarnings" totalMilliseconds="24" invocations="706" avgMicrosecondsPerInvocation="35" maxMicrosecondsPerInvocation="1664" standardDeviationMicrosecondsPerInvocation="93"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.DefaultEncodingDetector" totalMilliseconds="24" invocations="167" avgMicrosecondsPerInvocation="147" maxMicrosecondsPerInvocation="1945" standardDeviationMicrosecondsPerInvocation="289"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.RuntimeExceptionCapture" totalMilliseconds="23" invocations="167" avgMicrosecondsPerInvocation="140" maxMicrosecondsPerInvocation="1782" standardDeviationMicrosecondsPerInvocation="252"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPublicAttributes" totalMilliseconds="23" invocations="167" avgMicrosecondsPerInvocation="140" maxMicrosecondsPerInvocation="2022" standardDeviationMicrosecondsPerInvocation="241"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.SwitchFallthrough" totalMilliseconds="23" invocations="167" avgMicrosecondsPerInvocation="138" maxMicrosecondsPerInvocation="2772" standardDeviationMicrosecondsPerInvocation="265"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.file.PathTraversalDetector" totalMilliseconds="22" invocations="167" avgMicrosecondsPerInvocation="133" maxMicrosecondsPerInvocation="1166" standardDeviationMicrosecondsPerInvocation="180"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.scala.ScalaSensitiveDataExposureDetector" totalMilliseconds="21" invocations="167" avgMicrosecondsPerInvocation="128" maxMicrosecondsPerInvocation="11708" standardDeviationMicrosecondsPerInvocation="903"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOverridableMethodCall" totalMilliseconds="20" invocations="167" avgMicrosecondsPerInvocation="125" maxMicrosecondsPerInvocation="1360" standardDeviationMicrosecondsPerInvocation="207"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindBadCast2" totalMilliseconds="20" invocations="167" avgMicrosecondsPerInvocation="123" maxMicrosecondsPerInvocation="1880" standardDeviationMicrosecondsPerInvocation="283"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.MultipleInstantiationsOfSingletons" totalMilliseconds="19" invocations="167" avgMicrosecondsPerInvocation="118" maxMicrosecondsPerInvocation="1068" standardDeviationMicrosecondsPerInvocation="150"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="19" invocations="706" avgMicrosecondsPerInvocation="27" maxMicrosecondsPerInvocation="3505" standardDeviationMicrosecondsPerInvocation="201"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.PredictableRandomDetector" totalMilliseconds="19" invocations="167" avgMicrosecondsPerInvocation="113" maxMicrosecondsPerInvocation="1090" standardDeviationMicrosecondsPerInvocation="153"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPuzzlers" totalMilliseconds="18" invocations="167" avgMicrosecondsPerInvocation="111" maxMicrosecondsPerInvocation="1033" standardDeviationMicrosecondsPerInvocation="151"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.WeakFilenameUtilsMethodDetector" totalMilliseconds="18" invocations="167" avgMicrosecondsPerInvocation="111" maxMicrosecondsPerInvocation="971" standardDeviationMicrosecondsPerInvocation="143"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ReadReturnShouldBeChecked" totalMilliseconds="18" invocations="167" avgMicrosecondsPerInvocation="110" maxMicrosecondsPerInvocation="1118" standardDeviationMicrosecondsPerInvocation="153"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.InfiniteLoop" totalMilliseconds="18" invocations="167" avgMicrosecondsPerInvocation="108" maxMicrosecondsPerInvocation="1699" standardDeviationMicrosecondsPerInvocation="201"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUncalledPrivateMethods" totalMilliseconds="17" invocations="167" avgMicrosecondsPerInvocation="106" maxMicrosecondsPerInvocation="814" standardDeviationMicrosecondsPerInvocation="121"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindSelfComparison" totalMilliseconds="17" invocations="167" avgMicrosecondsPerInvocation="105" maxMicrosecondsPerInvocation="1108" standardDeviationMicrosecondsPerInvocation="157"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNonShortCircuit" totalMilliseconds="17" invocations="167" avgMicrosecondsPerInvocation="105" maxMicrosecondsPerInvocation="4405" standardDeviationMicrosecondsPerInvocation="349"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.asm.ClassReaderAnalysisEngine" totalMilliseconds="17" invocations="3148" avgMicrosecondsPerInvocation="5" maxMicrosecondsPerInvocation="2968" standardDeviationMicrosecondsPerInvocation="53"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="779" invocations="3128" avgMicrosecondsPerInvocation="249" maxMicrosecondsPerInvocation="25022" standardDeviationMicrosecondsPerInvocation="753"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="674" invocations="3143" avgMicrosecondsPerInvocation="214" maxMicrosecondsPerInvocation="56236" standardDeviationMicrosecondsPerInvocation="1782"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="397" invocations="724" avgMicrosecondsPerInvocation="549" maxMicrosecondsPerInvocation="19127" standardDeviationMicrosecondsPerInvocation="1386"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="370" invocations="724" avgMicrosecondsPerInvocation="511" maxMicrosecondsPerInvocation="15552" standardDeviationMicrosecondsPerInvocation="1163"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="298" invocations="1201" avgMicrosecondsPerInvocation="248" maxMicrosecondsPerInvocation="16413" standardDeviationMicrosecondsPerInvocation="664"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="291" invocations="2104" avgMicrosecondsPerInvocation="138" maxMicrosecondsPerInvocation="17694" standardDeviationMicrosecondsPerInvocation="528"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="255" invocations="1203" avgMicrosecondsPerInvocation="212" maxMicrosecondsPerInvocation="14563" standardDeviationMicrosecondsPerInvocation="565"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" totalMilliseconds="251" invocations="1203" avgMicrosecondsPerInvocation="209" maxMicrosecondsPerInvocation="13475" standardDeviationMicrosecondsPerInvocation="628"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="216" invocations="1297" avgMicrosecondsPerInvocation="166" maxMicrosecondsPerInvocation="9563" standardDeviationMicrosecondsPerInvocation="383"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="212" invocations="1106" avgMicrosecondsPerInvocation="192" maxMicrosecondsPerInvocation="29143" standardDeviationMicrosecondsPerInvocation="1184"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="203" invocations="1203" avgMicrosecondsPerInvocation="169" maxMicrosecondsPerInvocation="5209" standardDeviationMicrosecondsPerInvocation="362"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="198" invocations="1298" avgMicrosecondsPerInvocation="152" maxMicrosecondsPerInvocation="9506" standardDeviationMicrosecondsPerInvocation="424"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="161" invocations="724" avgMicrosecondsPerInvocation="223" maxMicrosecondsPerInvocation="16666" standardDeviationMicrosecondsPerInvocation="780"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="146" invocations="1300" avgMicrosecondsPerInvocation="112" maxMicrosecondsPerInvocation="6979" standardDeviationMicrosecondsPerInvocation="249"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="140" invocations="891" avgMicrosecondsPerInvocation="157" maxMicrosecondsPerInvocation="3047" standardDeviationMicrosecondsPerInvocation="272"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="121" invocations="724" avgMicrosecondsPerInvocation="167" maxMicrosecondsPerInvocation="21801" standardDeviationMicrosecondsPerInvocation="908"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="113" invocations="724" avgMicrosecondsPerInvocation="157" maxMicrosecondsPerInvocation="11967" standardDeviationMicrosecondsPerInvocation="674"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="101" invocations="724" avgMicrosecondsPerInvocation="140" maxMicrosecondsPerInvocation="4563" standardDeviationMicrosecondsPerInvocation="338"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindImproperSynchronization" totalMilliseconds="99" invocations="170" avgMicrosecondsPerInvocation="583" maxMicrosecondsPerInvocation="15843" standardDeviationMicrosecondsPerInvocation="1678"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="94" invocations="724" avgMicrosecondsPerInvocation="130" maxMicrosecondsPerInvocation="6224" standardDeviationMicrosecondsPerInvocation="341"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindReturnRef" totalMilliseconds="84" invocations="170" avgMicrosecondsPerInvocation="499" maxMicrosecondsPerInvocation="12889" standardDeviationMicrosecondsPerInvocation="1099"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="84" invocations="1306" avgMicrosecondsPerInvocation="64" maxMicrosecondsPerInvocation="19361" standardDeviationMicrosecondsPerInvocation="556"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="81" invocations="724" avgMicrosecondsPerInvocation="113" maxMicrosecondsPerInvocation="11235" standardDeviationMicrosecondsPerInvocation="459"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="78" invocations="3034" avgMicrosecondsPerInvocation="25" maxMicrosecondsPerInvocation="798" standardDeviationMicrosecondsPerInvocation="49"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildAccessMethodsDatabase" totalMilliseconds="74" invocations="724" avgMicrosecondsPerInvocation="103" maxMicrosecondsPerInvocation="3465" standardDeviationMicrosecondsPerInvocation="283"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ConstructorThrow" totalMilliseconds="74" invocations="170" avgMicrosecondsPerInvocation="439" maxMicrosecondsPerInvocation="4616" standardDeviationMicrosecondsPerInvocation="682"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" totalMilliseconds="74" invocations="724" avgMicrosecondsPerInvocation="103" maxMicrosecondsPerInvocation="21281" standardDeviationMicrosecondsPerInvocation="810"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="67" invocations="724" avgMicrosecondsPerInvocation="93" maxMicrosecondsPerInvocation="2666" standardDeviationMicrosecondsPerInvocation="238"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantDataflowFactory" totalMilliseconds="62" invocations="1203" avgMicrosecondsPerInvocation="52" maxMicrosecondsPerInvocation="2045" standardDeviationMicrosecondsPerInvocation="118"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ResourceInMultipleThreadsDetector" totalMilliseconds="61" invocations="170" avgMicrosecondsPerInvocation="362" maxMicrosecondsPerInvocation="3618" standardDeviationMicrosecondsPerInvocation="528"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.UnreadFields" totalMilliseconds="51" invocations="170" avgMicrosecondsPerInvocation="300" maxMicrosecondsPerInvocation="1899" standardDeviationMicrosecondsPerInvocation="279"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.LoadOfKnownNullValue" totalMilliseconds="50" invocations="170" avgMicrosecondsPerInvocation="299" maxMicrosecondsPerInvocation="4053" standardDeviationMicrosecondsPerInvocation="442"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.TypeQualifierNullnessAnnotationDatabase" totalMilliseconds="47" invocations="25282" avgMicrosecondsPerInvocation="1" maxMicrosecondsPerInvocation="1072" standardDeviationMicrosecondsPerInvocation="11"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.DumbMethods" totalMilliseconds="47" invocations="170" avgMicrosecondsPerInvocation="276" maxMicrosecondsPerInvocation="2577" standardDeviationMicrosecondsPerInvocation="422"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="44" invocations="170" avgMicrosecondsPerInvocation="261" maxMicrosecondsPerInvocation="7643" standardDeviationMicrosecondsPerInvocation="899"/>
+      <ClassProfile name="edu.umd.cs.findbugs.DetectorToDetector2Adapter" totalMilliseconds="43" invocations="46712" avgMicrosecondsPerInvocation="0" maxMicrosecondsPerInvocation="3021" standardDeviationMicrosecondsPerInvocation="14"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.SharedVariableAtomicityDetector" totalMilliseconds="43" invocations="170" avgMicrosecondsPerInvocation="253" maxMicrosecondsPerInvocation="12865" standardDeviationMicrosecondsPerInvocation="1123"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.obl.ObligationAnalysis" totalMilliseconds="42" invocations="275" avgMicrosecondsPerInvocation="155" maxMicrosecondsPerInvocation="3267" standardDeviationMicrosecondsPerInvocation="286"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUselessObjects" totalMilliseconds="38" invocations="170" avgMicrosecondsPerInvocation="228" maxMicrosecondsPerInvocation="4425" standardDeviationMicrosecondsPerInvocation="460"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" totalMilliseconds="38" invocations="1265" avgMicrosecondsPerInvocation="30" maxMicrosecondsPerInvocation="6555" standardDeviationMicrosecondsPerInvocation="238"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindInconsistentSync2" totalMilliseconds="37" invocations="170" avgMicrosecondsPerInvocation="220" maxMicrosecondsPerInvocation="2115" standardDeviationMicrosecondsPerInvocation="275"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.password.ConstantPasswordDetector" totalMilliseconds="37" invocations="170" avgMicrosecondsPerInvocation="217" maxMicrosecondsPerInvocation="3971" standardDeviationMicrosecondsPerInvocation="440"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CheckRelaxingNullnessAnnotation" totalMilliseconds="35" invocations="170" avgMicrosecondsPerInvocation="211" maxMicrosecondsPerInvocation="5656" standardDeviationMicrosecondsPerInvocation="458"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteSuppressedWarnings" totalMilliseconds="35" invocations="724" avgMicrosecondsPerInvocation="49" maxMicrosecondsPerInvocation="4848" standardDeviationMicrosecondsPerInvocation="205"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPublicAttributes" totalMilliseconds="35" invocations="170" avgMicrosecondsPerInvocation="207" maxMicrosecondsPerInvocation="7589" standardDeviationMicrosecondsPerInvocation="639"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.LiveLocalStoreDataflowFactory" totalMilliseconds="34" invocations="1095" avgMicrosecondsPerInvocation="31" maxMicrosecondsPerInvocation="1401" standardDeviationMicrosecondsPerInvocation="78"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.SynchronizationOnSharedBuiltinConstant" totalMilliseconds="34" invocations="170" avgMicrosecondsPerInvocation="203" maxMicrosecondsPerInvocation="21217" standardDeviationMicrosecondsPerInvocation="1619"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ThrowingExceptions" totalMilliseconds="34" invocations="170" avgMicrosecondsPerInvocation="201" maxMicrosecondsPerInvocation="15117" standardDeviationMicrosecondsPerInvocation="1162"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindDeadLocalStores" totalMilliseconds="31" invocations="170" avgMicrosecondsPerInvocation="187" maxMicrosecondsPerInvocation="2459" standardDeviationMicrosecondsPerInvocation="338"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref$CheckCallSitesAndReturnInstructions" totalMilliseconds="31" invocations="1201" avgMicrosecondsPerInvocation="26" maxMicrosecondsPerInvocation="1269" standardDeviationMicrosecondsPerInvocation="63"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.MethodReturnCheck" totalMilliseconds="31" invocations="170" avgMicrosecondsPerInvocation="183" maxMicrosecondsPerInvocation="2486" standardDeviationMicrosecondsPerInvocation="304"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison" totalMilliseconds="31" invocations="170" avgMicrosecondsPerInvocation="182" maxMicrosecondsPerInvocation="1775" standardDeviationMicrosecondsPerInvocation="251"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="30" invocations="724" avgMicrosecondsPerInvocation="42" maxMicrosecondsPerInvocation="7331" standardDeviationMicrosecondsPerInvocation="349"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.DefaultEncodingDetector" totalMilliseconds="30" invocations="170" avgMicrosecondsPerInvocation="178" maxMicrosecondsPerInvocation="2274" standardDeviationMicrosecondsPerInvocation="349"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.injection.redirect.UnvalidatedRedirectDetector" totalMilliseconds="29" invocations="170" avgMicrosecondsPerInvocation="173" maxMicrosecondsPerInvocation="12997" standardDeviationMicrosecondsPerInvocation="1001"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.RuntimeExceptionCapture" totalMilliseconds="28" invocations="170" avgMicrosecondsPerInvocation="170" maxMicrosecondsPerInvocation="1777" standardDeviationMicrosecondsPerInvocation="290"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindHEmismatch" totalMilliseconds="28" invocations="170" avgMicrosecondsPerInvocation="166" maxMicrosecondsPerInvocation="1261" standardDeviationMicrosecondsPerInvocation="210"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindBadCast2" totalMilliseconds="27" invocations="170" avgMicrosecondsPerInvocation="163" maxMicrosecondsPerInvocation="2581" standardDeviationMicrosecondsPerInvocation="409"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.file.PathTraversalDetector" totalMilliseconds="27" invocations="170" avgMicrosecondsPerInvocation="163" maxMicrosecondsPerInvocation="2766" standardDeviationMicrosecondsPerInvocation="281"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref" totalMilliseconds="26" invocations="170" avgMicrosecondsPerInvocation="153" maxMicrosecondsPerInvocation="1410" standardDeviationMicrosecondsPerInvocation="179"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.MultipleInstantiationsOfSingletons" totalMilliseconds="25" invocations="170" avgMicrosecondsPerInvocation="150" maxMicrosecondsPerInvocation="1769" standardDeviationMicrosecondsPerInvocation="213"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindFieldSelfAssignment" totalMilliseconds="25" invocations="170" avgMicrosecondsPerInvocation="149" maxMicrosecondsPerInvocation="10169" standardDeviationMicrosecondsPerInvocation="783"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReadReturnShouldBeChecked" totalMilliseconds="25" invocations="170" avgMicrosecondsPerInvocation="148" maxMicrosecondsPerInvocation="4434" standardDeviationMicrosecondsPerInvocation="376"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOverridableMethodCall" totalMilliseconds="24" invocations="170" avgMicrosecondsPerInvocation="146" maxMicrosecondsPerInvocation="1487" standardDeviationMicrosecondsPerInvocation="231"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.PredictableRandomDetector" totalMilliseconds="24" invocations="170" avgMicrosecondsPerInvocation="145" maxMicrosecondsPerInvocation="1512" standardDeviationMicrosecondsPerInvocation="217"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.SwitchFallthrough" totalMilliseconds="24" invocations="170" avgMicrosecondsPerInvocation="144" maxMicrosecondsPerInvocation="1564" standardDeviationMicrosecondsPerInvocation="215"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.WeakFilenameUtilsMethodDetector" totalMilliseconds="24" invocations="170" avgMicrosecondsPerInvocation="142" maxMicrosecondsPerInvocation="1848" standardDeviationMicrosecondsPerInvocation="222"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.InfiniteLoop" totalMilliseconds="23" invocations="170" avgMicrosecondsPerInvocation="138" maxMicrosecondsPerInvocation="4172" standardDeviationMicrosecondsPerInvocation="351"/>
     </FindBugsProfile>
   </FindBugsSummary>
   <ClassFeatures></ClassFeatures>
