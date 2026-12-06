@@ -142,6 +142,7 @@ public class VulnerableAppConfiguration {
         populator.addScript(new ClassPathResource("scripts/SessionManagement/db/schema.sql"));
         populator.addScript(new ClassPathResource("scripts/SessionManagement/db/data.sql"));
         populator.addScript(new ClassPathResource("scripts/OTP/db/schema.sql"));
+        populator.addScript(new ClassPathResource("scripts/SSRF/db/schema.sql"));
         populator.setSeparator(";");
 
         DataSourceInitializer initializer = new DataSourceInitializer();
