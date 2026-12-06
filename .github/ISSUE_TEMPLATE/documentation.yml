@@ -29,7 +29,13 @@ body:
       label: Additional context
       description: Add any other context, examples, or screenshots about the documentation issue here.
 
-  - type: textarea
-    attributes:
-      label: Would you like to help fix this issue?
-      description: Just say if you'd like to try and help fix this issue. We'll provide any advice and guidance you need.
+- type: dropdown
+  id: contribute
+  attributes:
+    label: Would you like to help fix this issue?
+    description: We'll provide any advice and guidance you need.
+    options:
+      - 'No, I am only reporting it'
+      - 'Yes, I would like to try fixing it'
+  validations:
+    required: false
