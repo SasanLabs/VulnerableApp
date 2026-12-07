@@ -3,6 +3,9 @@ layout: default
 title: Chinese
 parent: Locale
 ---
+
+[英语](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [俄语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [简体中文](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [印地语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [旁遮普语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md) | [韩语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [葡萄牙语(巴西)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md)
+
 # ![OWASP VulnerableApp](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Coloured/iconColoured.png) OWASP VulnerableApp
 
 ![OWASP 孵化项目](https://img.shields.io/badge/owasp-incubator-blue.svg) ![](https://img.shields.io/github/v/release/SasanLabs/VulnerableApp?style=flat) [![许可证](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) ![使用 Gradle 的 Java CI](https://github.com/SasanLabs/VulnerableApp/workflows/Java%20CI%20with%20Gradle/badge.svg) [![欢迎 PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com) [![Docker 拉取次数](https://badgen.net/docker/pulls/sasanlabs/owasp-vulnerableapp?icon=docker&label=pulls)](https://hub.docker.com/r/sasanlabs/owasp-vulnerableapp/) [![codecov](https://codecov.io/gh/SasanLabs/VulnerableApp/graph/badge.svg?token=DTS3PA8WXZ)](https://codecov.io/gh/SasanLabs/VulnerableApp)
@@ -184,11 +187,3 @@ VulnerableApp 内置了一个比较器，可将扫描器发现的问题与项目
 ### 故障排除参考
 
 1. [Reddit：利用 SQL 注入漏洞的讨论](https://www.reddit.com/r/hacking/comments/11wtf17/owasp_vulnerableappfacade_sql_injection/)
-
-### 其他语言版本 README
-
-1. [俄语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md)
-2. [中文](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md)
-3. [印地语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md)
-4. [旁遮普语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md)
-5. [韩语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md)
