@@ -561,8 +561,68 @@ class SastBenchmarkStrategyTest {
         assertThat(SastBenchmarkStrategy.normalizeFilePath(null)).isEqualTo("");
     }
 
+    @Test
+    void metrics_tracksSecureLevels_cleanNoisyAndZeroDenominators() throws Exception {
+        when(provider.getExpectedIssues())
+                .thenReturn(
+                        Arrays.asList(
+                                expected("CWE-89", "SQL Injection", SQLI_FILE, 56),
+                                expected("CWE-79", "Reflected XSS", XSS_FILE, 45),
+                                expectedSecure("CWE-89", "SQL Injection", SQLI_FILE, 120),
+                                expectedSecure("CWE-79", "Reflected XSS", XSS_FILE, 120)));
+
+        BenchmarkResult clean =
+                strategy.compare(
+                        sastInput(
+                                "Semgrep",
+                                sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection"),
+                                sastFinding("src/main/java/Other.java", 10, "CWE-22", "Path")));
+
+        assertThat(clean.getTotalExpected()).isEqualTo(2);
+        assertThat(clean.getUnmatched()).isEqualTo(1);
+        assertThat(clean.getMetrics().getTruePositives()).isEqualTo(1);
+        assertThat(clean.getMetrics().getFalseNegatives()).isEqualTo(1);
+        assertThat(clean.getMetrics().getFalsePositives()).isZero();
+        assertThat(clean.getMetrics().getTrueNegatives()).isEqualTo(2);
+        assertThat(clean.getMetrics().getPrecision()).isEqualTo(1.0);
+        assertThat(clean.getMetrics().getRecall()).isEqualTo(0.5);
+        assertThat(clean.getMetrics().getFalsePositiveRate()).isEqualTo(0.0);
+        assertThat(clean.getMetrics().getF1Score())
+                .isCloseTo(2.0 / 3.0, org.assertj.core.data.Offset.offset(1e-6));
+
+        BenchmarkResult noisy =
+                strategy.compare(
+                        sastInput(
+                                "NoisySast",
+                                sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection"),
+                                sastFinding(XSS_FILE, 45, "CWE-79", "Reflected XSS"),
+                                sastFinding(SQLI_FILE, 120, "CWE-89", "SQL Injection")));
+
+        assertThat(noisy.getUnmatched()).isZero();
+        assertThat(noisy.getMetrics().getTruePositives()).isEqualTo(2);
+        assertThat(noisy.getMetrics().getFalseNegatives()).isZero();
+        assertThat(noisy.getMetrics().getFalsePositives()).isEqualTo(1);
+        assertThat(noisy.getMetrics().getTrueNegatives()).isEqualTo(1);
+        assertThat(noisy.getMetrics().getFalsePositiveRate()).isEqualTo(0.5);
+        assertThat(noisy.getMetrics().getPrecision())
+                .isCloseTo(2.0 / 3.0, org.assertj.core.data.Offset.offset(1e-6));
+        assertThat(noisy.getMetrics().getRecall()).isEqualTo(1.0);
+        assertThat(noisy.getMetrics().getF1Score()).isEqualTo(0.8);
+
+        when(provider.getExpectedIssues()).thenReturn(Collections.emptyList());
+        BenchmarkResult empty = strategy.compare(sastInput("EmptySast"));
+        assertThat(empty.getMetrics().getPrecision()).isEqualTo(0.0);
+        assertThat(empty.getMetrics().getRecall()).isEqualTo(0.0);
+        assertThat(empty.getMetrics().getFalsePositiveRate()).isEqualTo(0.0);
+        assertThat(empty.getMetrics().getF1Score()).isEqualTo(0.0);
+    }
+
     private static ExpectedIssue expected(String cwe, String type, String file, int line) {
         return new ExpectedIssue(cwe, type, file, line, 1);
+    }
+
+    private static ExpectedIssue expectedSecure(String cwe, String type, String file, int line) {
+        return new ExpectedIssue(cwe, type, file, line, 1, 1, "LEVEL_SECURE");
     }
 
     private static ExpectedIssue expected(

@@ -134,7 +134,7 @@ class DastBenchmarkStrategyTest {
     }
 
     @Test
-    void findingAgainstSecureUrl_isCountedAsUnmatched() throws Exception {
+    void findingAgainstSecureUrl_isCountedAsFalsePositive_notUnmatched() throws Exception {
         stubGroundTruth(
                 unsecure(
                         "http://localhost:9090/VulnerableApp/SQLInjection/LEVEL_1",
@@ -150,10 +150,15 @@ class DastBenchmarkStrategyTest {
         assertThat(result.getTotalExpected()).isEqualTo(1);
         assertThat(result.getDetected()).isZero();
         assertThat(result.getMissed()).isEqualTo(1);
-        assertThat(result.getUnmatched()).isEqualTo(1);
-        assertThat(result.getUnmatchedItems())
-                .extracting(Finding::getUrl)
-                .containsExactly("/SQLInjection/LEVEL_2");
+        assertThat(result.getUnmatched()).isZero();
+        assertThat(result.getMetrics().getTruePositives()).isZero();
+        assertThat(result.getMetrics().getFalseNegatives()).isEqualTo(1);
+        assertThat(result.getMetrics().getFalsePositives()).isEqualTo(1);
+        assertThat(result.getMetrics().getTrueNegatives()).isZero();
+        assertThat(result.getMetrics().getFalsePositiveRate()).isEqualTo(1.0);
+        assertThat(result.getMetrics().getPrecision()).isEqualTo(0.0);
+        assertThat(result.getMetrics().getRecall()).isEqualTo(0.0);
+        assertThat(result.getMetrics().getF1Score()).isEqualTo(0.0);
     }
 
     @Test
@@ -598,7 +603,81 @@ class DastBenchmarkStrategyTest {
                 strategy.compare(input("ZAP", new Finding("/ws/XSS/LEVEL_1", "REFLECTED_XSS")));
 
         assertThat(result.getTotalExpected()).isZero();
-        assertThat(result.getUnmatched()).isEqualTo(1);
+        assertThat(result.getUnmatched()).isZero();
+        assertThat(result.getMetrics().getFalsePositives()).isEqualTo(1);
+    }
+
+    @Test
+    void metrics_standardScoring_andCleanSecureLevels() throws Exception {
+        stubGroundTruth(
+                unsecure(
+                        "http://localhost:9090/VulnerableApp/SQLInjection/LEVEL_1",
+                        VulnerabilityType.BLIND_SQL_INJECTION),
+                unsecure(
+                        "http://localhost:9090/VulnerableApp/XSS/LEVEL_1",
+                        VulnerabilityType.REFLECTED_XSS),
+                secure(
+                        "http://localhost:9090/VulnerableApp/SQLInjection/LEVEL_2",
+                        VulnerabilityType.BLIND_SQL_INJECTION),
+                secure(
+                        "http://localhost:9090/VulnerableApp/XSS/LEVEL_2",
+                        VulnerabilityType.REFLECTED_XSS));
+
+        BenchmarkResult clean =
+                strategy.compare(
+                        input(
+                                "ZAP",
+                                new Finding("/SQLInjection/LEVEL_1", "BLIND_SQL_INJECTION"),
+                                new Finding("/OutOfScope/LEVEL_1", "PATH_TRAVERSAL")));
+
+        assertThat(clean.getUnmatched()).isEqualTo(1);
+        assertThat(clean.getMetrics().getTruePositives()).isEqualTo(1);
+        assertThat(clean.getMetrics().getFalseNegatives()).isEqualTo(1);
+        assertThat(clean.getMetrics().getFalsePositives()).isZero();
+        assertThat(clean.getMetrics().getTrueNegatives()).isEqualTo(2);
+        assertThat(clean.getMetrics().getPrecision()).isEqualTo(1.0);
+        assertThat(clean.getMetrics().getRecall()).isEqualTo(0.5);
+        assertThat(clean.getMetrics().getFalsePositiveRate()).isEqualTo(0.0);
+        assertThat(clean.getMetrics().getF1Score())
+                .isCloseTo(2.0 / 3.0, org.assertj.core.data.Offset.offset(1e-6));
+    }
+
+    @Test
+    void metrics_noisyScanner_andZeroDenominators() throws Exception {
+        stubGroundTruth(
+                unsecure(
+                        "http://localhost:9090/VulnerableApp/SQLInjection/LEVEL_1",
+                        VulnerabilityType.BLIND_SQL_INJECTION),
+                secure(
+                        "http://localhost:9090/VulnerableApp/SQLInjection/LEVEL_2",
+                        VulnerabilityType.BLIND_SQL_INJECTION),
+                secure(
+                        "http://localhost:9090/VulnerableApp/XSS/LEVEL_2",
+                        VulnerabilityType.REFLECTED_XSS));
+
+        BenchmarkResult noisy =
+                strategy.compare(
+                        input(
+                                "NoisyScanner",
+                                new Finding("/SQLInjection/LEVEL_1", "BLIND_SQL_INJECTION"),
+                                new Finding("/SQLInjection/LEVEL_2", "BLIND_SQL_INJECTION")));
+
+        assertThat(noisy.getMetrics().getTruePositives()).isEqualTo(1);
+        assertThat(noisy.getMetrics().getFalseNegatives()).isZero();
+        assertThat(noisy.getMetrics().getFalsePositives()).isEqualTo(1);
+        assertThat(noisy.getMetrics().getTrueNegatives()).isEqualTo(1);
+        assertThat(noisy.getMetrics().getPrecision()).isEqualTo(0.5);
+        assertThat(noisy.getMetrics().getRecall()).isEqualTo(1.0);
+        assertThat(noisy.getMetrics().getFalsePositiveRate()).isEqualTo(0.5);
+        assertThat(noisy.getMetrics().getF1Score())
+                .isCloseTo(2.0 / 3.0, org.assertj.core.data.Offset.offset(1e-6));
+
+        stubGroundTruth();
+        BenchmarkResult empty = strategy.compare(input("EmptyScanner"));
+        assertThat(empty.getMetrics().getPrecision()).isEqualTo(0.0);
+        assertThat(empty.getMetrics().getRecall()).isEqualTo(0.0);
+        assertThat(empty.getMetrics().getFalsePositiveRate()).isEqualTo(0.0);
+        assertThat(empty.getMetrics().getF1Score()).isEqualTo(0.0);
     }
 
     @Test

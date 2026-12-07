@@ -45,6 +45,10 @@ public class BenchmarkResult {
     private List<Finding> unmatchedItems;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty("metrics")
+    private BenchmarkMetrics metrics;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @JsonProperty("persistenceError")
     private String persistenceError;
 
@@ -58,6 +62,30 @@ public class BenchmarkResult {
             @JsonProperty("detectedItems") List<Finding> detectedItems,
             @JsonProperty("missedItems") List<Finding> missedItems,
             @JsonProperty("unmatchedItems") List<Finding> unmatchedItems) {
+        this(
+                tool,
+                coverage,
+                totalExpected,
+                detected,
+                missed,
+                unmatched,
+                detectedItems,
+                missedItems,
+                unmatchedItems,
+                null);
+    }
+
+    public BenchmarkResult(
+            String tool,
+            double coverage,
+            int totalExpected,
+            int detected,
+            int missed,
+            int unmatched,
+            List<Finding> detectedItems,
+            List<Finding> missedItems,
+            List<Finding> unmatchedItems,
+            BenchmarkMetrics metrics) {
         this.tool = tool;
         this.coverage = coverage;
         this.totalExpected = totalExpected;
@@ -67,6 +95,7 @@ public class BenchmarkResult {
         this.detectedItems = detectedItems;
         this.missedItems = missedItems;
         this.unmatchedItems = unmatchedItems;
+        this.metrics = metrics;
     }
 
     public BenchmarkResult(
@@ -124,6 +153,14 @@ public class BenchmarkResult {
 
     public List<Finding> getUnmatchedItems() {
         return unmatchedItems;
+    }
+
+    public BenchmarkMetrics getMetrics() {
+        return metrics;
+    }
+
+    public void setMetrics(BenchmarkMetrics metrics) {
+        this.metrics = metrics;
     }
 
     public String getPersistenceError() {

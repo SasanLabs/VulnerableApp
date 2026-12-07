@@ -14,6 +14,7 @@ import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.sasanlabs.beans.ScannerResponseBean;
+import org.sasanlabs.benchmark.model.BenchmarkMetrics;
 import org.sasanlabs.benchmark.model.BenchmarkResult;
 import org.sasanlabs.benchmark.model.Finding;
 import org.sasanlabs.benchmark.model.ScannerFindings;
@@ -52,6 +53,8 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
     private static final Logger LOGGER = LogManager.getLogger(DastBenchmarkStrategy.class);
 
     private static final String UNSECURE_VARIANT = "UNSECURE";
+    private static final String SECURE_VARIANT = "SECURE";
+    private static final String LEVEL_SECURE_VARIANT = "LEVEL_SECURE";
     private static final String KEY_SEPARATOR = "::";
     private static final String AXIS_TYPE = "TYPE";
     private static final String AXIS_CWE = "CWE";
@@ -84,9 +87,14 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
         List<ScannerResponseBean> groundTruth = fetchGroundTruth();
 
         List<Finding> expectedRows = new ArrayList<>();
-        Map<String, Set<Integer>> keyToExpected = buildExpectedIndex(groundTruth, expectedRows);
+        Map<String, Set<Integer>> keyToExpected =
+                buildVariantIndex(groundTruth, false, expectedRows);
+
+        List<Finding> secureRows = new ArrayList<>();
+        Map<String, Set<Integer>> keyToSecure = buildVariantIndex(groundTruth, true, secureRows);
 
         Set<Integer> detectedIndices = new LinkedHashSet<>();
+        Set<Integer> falsePositiveIndices = new LinkedHashSet<>();
         List<Finding> unmatchedItems = new ArrayList<>();
         Set<String> seenFindingSignatures = new HashSet<>();
 
@@ -106,14 +114,15 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
                 continue;
             }
 
-            Set<Integer> hits = new LinkedHashSet<>();
-            for (String key : keys) {
-                Set<Integer> rows = keyToExpected.get(key);
-                if (rows != null) {
-                    hits.addAll(rows);
-                }
+            Set<Integer> expectedHits = findMatchingRows(keys, keyToExpected);
+            if (!expectedHits.isEmpty()) {
+                detectedIndices.addAll(expectedHits);
+                continue;
             }
-            if (hits.isEmpty()) {
+            Set<Integer> secureHits = findMatchingRows(keys, keyToSecure);
+            if (!secureHits.isEmpty()) {
+                falsePositiveIndices.addAll(secureHits);
+            } else {
                 unmatchedItems.add(
                         new Finding(
                                 url,
@@ -123,8 +132,6 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
                                 finding.getCwe(),
                                 finding.getWascId(),
                                 finding.getMethod()));
-            } else {
-                detectedIndices.addAll(hits);
             }
         }
 
@@ -150,6 +157,11 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
             coverage = detected * 100.0 / totalExpected;
         }
 
+        int falsePositives = falsePositiveIndices.size();
+        int trueNegatives = secureRows.size() - falsePositives;
+        BenchmarkMetrics metrics =
+                BenchmarkMetrics.of(detected, missedItems.size(), falsePositives, trueNegatives);
+
         return new BenchmarkResult(
                 input.getTool(),
                 coverage,
@@ -159,7 +171,25 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
                 unmatchedItems.size(),
                 detectedItems,
                 missedItems,
-                unmatchedItems);
+                unmatchedItems,
+                metrics);
+    }
+
+    private static Set<Integer> findMatchingRows(
+            List<String> keys, Map<String, Set<Integer>> index) {
+        Set<Integer> hits = new LinkedHashSet<>();
+        for (String key : keys) {
+            Set<Integer> rows = index.get(key);
+            if (rows != null) {
+                hits.addAll(rows);
+            }
+        }
+        return hits;
+    }
+
+    private static boolean isSecureVariant(String variant) {
+        return SECURE_VARIANT.equalsIgnoreCase(variant)
+                || LEVEL_SECURE_VARIANT.equalsIgnoreCase(variant);
     }
 
     private List<ScannerResponseBean> fetchGroundTruth() throws IOException {
@@ -172,12 +202,16 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
         }
     }
 
-    private Map<String, Set<Integer>> buildExpectedIndex(
-            List<ScannerResponseBean> groundTruth, List<Finding> rowsOut) {
+    private Map<String, Set<Integer>> buildVariantIndex(
+            List<ScannerResponseBean> groundTruth, boolean secureOnly, List<Finding> rowsOut) {
         Map<String, Set<Integer>> keyToRows = new LinkedHashMap<>();
         Set<String> seenRowSignatures = new HashSet<>();
         for (ScannerResponseBean entry : groundTruth) {
-            if (!UNSECURE_VARIANT.equalsIgnoreCase(entry.getVariant())) {
+            boolean matchesVariant =
+                    secureOnly
+                            ? isSecureVariant(entry.getVariant())
+                            : UNSECURE_VARIANT.equalsIgnoreCase(entry.getVariant());
+            if (!matchesVariant) {
                 continue;
             }
             String url = normalizeUrl(entry.getUrl(), contextPath);
