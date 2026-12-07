@@ -87,7 +87,7 @@ public class ExpectedIssue {
         return lineCount;
     }
 
-    @JsonIgnore
+    @JsonProperty("variant")
     public String getVariant() {
         return variant;
     }
