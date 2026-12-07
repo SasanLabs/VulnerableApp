@@ -45,6 +45,22 @@ java -jar build/libs/VulnerableApp-1.0.0.jar
 
 ### 2. Build the target list from `/sitemap.xml`
 
+When using Docker Compose (facade published on port `80`; use
+`--replace-host VulnerableApp-facade` for the containerized Nuclei command in
+Step 3, or `--replace-host 127.0.0.1` for a host `nuclei` binary):
+
+```bash
+mkdir -p benchmarks/Nuclei/.scan
+curl -fsS http://127.0.0.1/sitemap.xml \
+    -o benchmarks/Nuclei/.scan/sitemap.xml
+python3 benchmarks/Nuclei/scripts/build_targets.py \
+    --sitemap benchmarks/Nuclei/.scan/sitemap.xml \
+    --output  benchmarks/Nuclei/.scan/targets.txt \
+    --replace-host VulnerableApp-facade
+```
+
+When using standalone JAR mode (backend listening on port `9090`):
+
 ```bash
 mkdir -p benchmarks/Nuclei/.scan
 curl -fsS http://127.0.0.1:9090/VulnerableApp/sitemap.xml \
@@ -55,9 +71,9 @@ python3 benchmarks/Nuclei/scripts/build_targets.py \
     --replace-host 127.0.0.1:9090
 ```
 
-> Using `127.0.0.1` avoids local DNS resolution issues in Nuclei's dialer. When
-> scanning the Docker Compose stack, target `http://VulnerableApp-facade/` on the
-> Compose network instead.
+> Using `127.0.0.1` avoids local DNS resolution issues in Nuclei's dialer when
+> scanning from the host. When scanning inside the Docker Compose network,
+> target `http://VulnerableApp-facade/` instead.
 
 ### 3. Run Nuclei
 

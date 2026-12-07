@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   report-tests:
     runs-on: ubuntu-latest
@@ -180,6 +184,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nuclei-benchmark-${{ github.run_id }}
+          include-hidden-files: true
           path: |
             benchmarks/Nuclei/.scan/
             benchmarks/Nuclei/findings/nuclei-findings.json

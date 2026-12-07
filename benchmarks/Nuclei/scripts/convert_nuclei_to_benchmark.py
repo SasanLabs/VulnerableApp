@@ -213,7 +213,7 @@ def convert(nuclei_results: list[dict]) -> dict:
             continue
 
         raw_url = str(
-            result.get("matched-at") or result.get("url") or result.get("host") or ""
+            result.get("url") or result.get("matched-at") or result.get("host") or ""
         ).strip()
         url = _clean_url(raw_url)
         if not url:

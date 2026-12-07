@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from urllib.parse import parse_qsl, urlsplit
 import pytest
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -34,6 +35,7 @@ def _record(
     method="GET",
     request=None,
     fuzzing_method=None,
+    url=None,
 ) -> dict:
     info: dict = {"name": "Sample Finding", "severity": "high"}
     if tags is not None:
@@ -53,6 +55,8 @@ def _record(
         rec["request"] = f"{method} /VulnerableApp/test HTTP/1.1\r\nHost: 127.0.0.1:9090\r\n\r\n"
     if fuzzing_method is not None:
         rec["fuzzing_method"] = fuzzing_method
+    if url is not None:
+        rec["url"] = url
     return rec
 
 
@@ -246,3 +250,63 @@ def test_parse_sitemap_rejects_empty_or_invalid_scheme():
     bad_xml = '<urlset><url><loc>ftp://example.com/a</loc></url></urlset>'
     with pytest.raises(ValueError):
         parse_sitemap(bad_xml)
+
+
+def test_parse_sitemap_default_seed_query_includes_required_params():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url><loc>http://localhost:9090/VulnerableApp/PathTraversal/LEVEL_1</loc></url>
+    </urlset>"""
+    urls = parse_sitemap(xml)
+    assert len(urls) == 1
+    query = urlsplit(urls[0]).query
+    params = dict(parse_qsl(query))
+    assert set(params.keys()) >= {"id", "name", "query", "url", "returnTo", "fileName"}
+    assert params["fileName"]
+
+
+def test_convert_prefers_url_over_matched_at_for_path_fuzzing():
+    record = _record(
+        template_id="lfi-path-fuzz",
+        url="http://127.0.0.1:9090/VulnerableApp/PathTraversal/LEVEL_1?fileName=1",
+        matched_at="http://127.0.0.1:9090/VulnerableApp/PathTraversal/LEVEL_1/../../../../etc/passwd",
+        cwe_ids=["CWE-22"],
+        method="GET",
+    )
+    result = convert([record])
+    assert result["findings"] == [
+        {
+            "url": "http://127.0.0.1:9090/VulnerableApp/PathTraversal/LEVEL_1",
+            "cwe": "CWE-22",
+            "method": "GET",
+        }
+    ]
+
+
+def test_convert_falls_back_to_matched_at_and_host_when_url_absent():
+    with_matched_at = _record(
+        template_id="open-redirect",
+        matched_at="http://127.0.0.1:9090/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_1?returnTo=https://oast.me",
+        cwe_ids=["CWE-601"],
+        method="GET",
+    )
+    with_matched_at.pop("url", None)
+
+    with_host_only = {
+        "template-id": "http-missing-security-headers",
+        "info": {"name": "Headers", "classification": {"cwe-id": ["CWE-693"]}},
+        "host": "http://127.0.0.1:9090",
+    }
+
+    result = convert([with_matched_at, with_host_only])
+    assert result["findings"] == [
+        {
+            "url": "http://127.0.0.1:9090/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_1",
+            "cwe": "CWE-601",
+            "method": "GET",
+        },
+        {
+            "url": "http://127.0.0.1:9090",
+            "cwe": "CWE-693",
+        },
+    ]

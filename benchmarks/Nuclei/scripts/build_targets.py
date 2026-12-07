@@ -20,7 +20,9 @@ import xml.etree.ElementTree as ET
 
 # Seed query parameters so Nuclei DAST fuzzing templates have parameter slots
 # to mutate on endpoints discovered from /sitemap.xml (which lists bare paths).
-DEFAULT_SEED_QUERY = "id=1&name=1&query=1&url=http://example.com&returnTo=http://example.com"
+DEFAULT_SEED_QUERY = (
+    "id=1&name=1&query=1&url=http://example.com&returnTo=http://example.com&fileName=1"
+)
 
 
 def parse_sitemap(
