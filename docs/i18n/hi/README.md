@@ -4,7 +4,7 @@ title: Hindi
 parent: Locale
 ---
 
-[अंग्रेज़ी](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [रूसी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [चीनी (सरलीकृत)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [हिन्दी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [पंजाबी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md) | [कोरियाई](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [पुर्तगाली (ब्राज़ील)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md)
+[अंग्रेज़ी](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [रूसी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [चीनी (सरलीकृत)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [हिन्दी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [पंजाबी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pu/README.md) | [कोरियाई](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [पुर्तगाली (ब्राज़ील)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md)
 
 # ![OWASP VulnerableApp](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Coloured/iconColoured.png) OWASP VulnerableApp
 

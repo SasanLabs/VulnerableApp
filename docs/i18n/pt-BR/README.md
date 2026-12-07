@@ -4,7 +4,7 @@ title: Portuguese
 parent: Locale
 ---
 
-[Inglês](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [Russo](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [Chinês (simplificado)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [Hindi](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [Punjabi](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md) | [Coreano](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [Português (Brasil)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md)
+[Inglês](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [Russo](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [Chinês (simplificado)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [Hindi](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [Punjabi](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pu/README.md) | [Coreano](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [Português (Brasil)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md)
 
 # ![OWASP VulnerableApp](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Coloured/iconColoured.png) OWASP VulnerableApp
 
