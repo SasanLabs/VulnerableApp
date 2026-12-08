@@ -420,9 +420,24 @@ the exact `Line` match.
 A row never points at an annotation, including any line a multi-line
 annotation spans, a comment, a blank line or a brace, and a row with a
 `LineCount` above `1` also ends on a line of code inside the file.
-`ExpectedIssuesAlignmentTest` fails the build when a row breaks either rule,
-which is what happens when a vulnerable class is edited and its rows are not
-moved with it.
+`ExpectedIssuesAlignmentTest` fails the build when a row breaks either rule.
+
+### SAST locations in pull requests
+
+The **SAST Ground Truth** check compares the CSV and its source files at the
+PR's merge base and head. If it reports that a source line moved, update
+`Line` in the CSV to the reported location. A CSV-only location correction
+produces a warning so reviewers can check the new location.
+
+If the check asks for manual verification, review the source and CSV diff at
+the reported file and original line. The entry or source may have been
+removed, or the diff may no longer identify the original line reliably.
+
+To run the check locally, pass the PR's base and head refs:
+
+```bash
+python3 scripts/check_sast_ground_truth.py origin/master HEAD
+```
 
 ### SAST matching rules
 
