@@ -36,7 +36,7 @@ class CheckSastGroundTruthTest(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
 
-    def write_csv(self, *lines, with_line_count=False):
+    def write_csv(self, *lines, with_line_count=False, source_path=SOURCE_PATH, source_count=1):
         path = self.repo / CSV_PATH
         path.parent.mkdir(parents=True, exist_ok=True)
         extra_column = ("LineCount",) if with_line_count else ()
@@ -45,7 +45,7 @@ class CheckSastGroundTruthTest(unittest.TestCase):
             writer = csv.writer(stream)
             writer.writerow((*HEADER, *extra_column))
             writer.writerows(
-                ("CWE-123", "Example, with comma", SOURCE_PATH, line, 1, *extra_value)
+                ("CWE-123", "Example, with comma", source_path, line, source_count, *extra_value)
                 for line in lines
             )
 
@@ -79,6 +79,21 @@ class CheckSastGroundTruthTest(unittest.TestCase):
         result = self.check()
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertIn("invalid row", result.stderr)
+
+    def test_corrected_location_rejects_invalid_source_count(self):
+        self.write_source("log();\n" + SOURCE)
+        for count in ("invalid", "0_1", "2147483648", "", "\u00a01\u00a0", "\U0001d7d9"):
+            with self.subTest(count=count):
+                self.write_csv(4, source_count=count)
+                result = self.check()
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("Number of Sources", result.stderr)
+
+    def test_corrected_location_accepts_java_decimal_digits(self):
+        self.write_source("log();\n" + SOURCE)
+        self.write_csv(4, source_count="\t+\u0661 ")
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_insertion_with_stale_csv_reports_both_locations(self):
         self.write_source("log();\n" + SOURCE)
@@ -189,6 +204,35 @@ class CheckSastGroundTruthTest(unittest.TestCase):
         result = self.check()
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertIn(f"{SOURCE_PATH}:3", result.stdout)
+        self.assertIn("manual verification required", result.stdout)
+
+    def test_exact_rename_with_updated_csv_passes(self):
+        renamed = "src/main/java/Renamed Example.java"
+        self.git("mv", SOURCE_PATH, renamed)
+        self.write_csv(3, source_path=renamed)
+        head = self.commit()
+        self.assertIn(f"R100\t{SOURCE_PATH}\t{renamed}", self.git(
+            "diff", "--name-status", "--find-renames=100%", self.base, head
+        ))
+        result = self.check(head=head)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("warning", result.stdout)
+
+    def test_exact_rename_with_wrong_csv_line_reports_expected_location(self):
+        renamed = "src/main/java/Renamed.java"
+        self.git("mv", SOURCE_PATH, renamed)
+        self.write_csv(2, source_path=renamed)
+        result = self.check()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn(f"{renamed}:3", result.stdout)
+
+    def test_ambiguous_exact_rename_requires_manual_verification(self):
+        renamed = "src/main/java/Renamed.java"
+        self.git("mv", SOURCE_PATH, renamed)
+        (self.repo / "src/main/java/Copy.java").write_text(SOURCE, encoding="utf-8")
+        self.write_csv(3, source_path=renamed)
+        result = self.check()
+        self.assertEqual(result.returncode, 1, result.stderr)
         self.assertIn("manual verification required", result.stdout)
 
     def test_base_branch_advance_does_not_count_as_pr_drift(self):

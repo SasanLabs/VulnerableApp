@@ -11,6 +11,8 @@ import sys
 
 CSV_PATH = "src/main/resources/scanner/sast/expectedIssues.csv"
 HUNK_HEADER = re.compile(rb"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+REGULAR_FILE_MODES = (b"100644", b"100755")
+JAVA_TRIM_CHARS = "".join(chr(code_point) for code_point in range(0x21))
 
 
 @dataclass(frozen=True)
@@ -27,26 +29,45 @@ def git(*args):
     ).stdout
 
 
+def csv_integer(value, field):
+    match = re.fullmatch(r"([+-]?)(\d+)", value)
+    if match:
+        sign, digits = match.groups()
+        limit = 2_147_483_648 if sign == "-" else 2_147_483_647
+        number = 0
+        for digit in digits:
+            if ord(digit) > 0xFFFF:
+                break
+            number = number * 10 + int(digit)
+            if number > limit:
+                break
+        else:
+            return -number if sign == "-" else number
+    raise ValueError(f"{field} must be a 32-bit integer")
+
+
 def read_rows(revision):
     content = git("show", f"{revision}:{CSV_PATH}").decode("utf-8-sig")
     reader = csv.DictReader(io.StringIO(content, newline=""), strict=True)
-    required = ("File", "CWE", "Vulnerability Type", "Line")
+    required = ("File", "CWE", "Vulnerability Type", "Line", "Number of Sources")
     if any((reader.fieldnames or []).count(field) != 1 for field in required):
         raise ValueError(f"{revision}:{CSV_PATH} is missing a required header or has a duplicate")
 
     rows = defaultdict(Counter)
     for row in reader:
-        fields = [row[field] for field in required]
+        path, cwe, kind, line, sources = (
+            (row[field] or "").strip(JAVA_TRIM_CHARS) for field in required
+        )
         try:
-            path, cwe, kind, line = (value.strip() for value in fields)
-            if not re.fullmatch(r"\+?[0-9]+", line):
-                raise ValueError
-            line = int(line)
-            if not (path and cwe and kind and 0 < line <= 2_147_483_647):
-                raise ValueError
-        except (AttributeError, ValueError):
+            line = csv_integer(line, "Line")
+            csv_integer(sources, "Number of Sources")
+            if not (path and cwe and kind):
+                raise ValueError("File, CWE, and Vulnerability Type are required")
+            if line < 1:
+                raise ValueError("Line must be positive")
+        except ValueError as error:
             location = f"{revision}:{CSV_PATH}:{reader.line_num}"
-            raise ValueError(f"{location} has an invalid row") from None
+            raise ValueError(f"{location} has an invalid row. {error}.") from None
         rows[path, cwe, kind][line] += 1
     return rows
 
@@ -56,7 +77,29 @@ def source_blob(revision, path):
     if not entry:
         return None
     mode, _, oid = entry.split(b"\t", 1)[0].split()
-    return oid.decode("ascii") if mode in (b"100644", b"100755") else None
+    return oid.decode("ascii") if mode in REGULAR_FILE_MODES else None
+
+
+def exact_renames(base, head):
+    changes = git(
+        "diff", "--raw", "-z", "--no-abbrev", "--no-renames", "--no-relative", "--diff-filter=AD",
+        base, head, "--",
+    )
+    deleted = defaultdict(list)
+    added = defaultdict(list)
+    fields = iter(changes.split(b"\0")[:-1])
+    for metadata in fields:
+        path = next(fields).decode("utf-8", errors="surrogateescape")
+        old_mode, new_mode, old_oid, new_oid, status = metadata[1:].split()
+        if status == b"D" and old_mode in REGULAR_FILE_MODES:
+            deleted[old_oid].append(path)
+        elif status == b"A" and new_mode in REGULAR_FILE_MODES:
+            added[new_oid].append(path)
+    return {
+        paths[0]: added[oid][0]
+        for oid, paths in deleted.items()
+        if len(paths) == 1 and len(added.get(oid, ())) == 1
+    }
 
 
 def source_edits(old_blob, new_blob):
@@ -123,9 +166,9 @@ def has_alternative_match(old, index, mapped, positions, reverse_positions, size
     return False
 
 
-def map_source_lines(base, head, path, lines):
-    old_blob = source_blob(base, path)
-    new_blob = source_blob(head, path)
+def map_source_lines(base, head, old_path, new_path, lines):
+    old_blob = source_blob(base, old_path)
+    new_blob = source_blob(head, new_path)
     if old_blob is None or new_blob is None:
         reason = "source file is missing or no longer a regular file"
         return {line: (None, reason) for line in lines}
@@ -167,19 +210,20 @@ def map_source_lines(base, head, path, lines):
 
 def check(base, head):
     base_rows, head_rows = read_rows(base), read_rows(head)
+    renames = exact_renames(base, head)
     source_lines = defaultdict(set)
     for (path, _, _), lines in base_rows.items():
         source_lines[path].update(lines)
     mapped = {
-        path: map_source_lines(base, head, path, lines)
+        path: map_source_lines(base, head, path, renames.get(path, path), lines)
         for path, lines in source_lines.items()
     }
 
     failed = False
-    for key, old_lines in base_rows.items():
-        path, _, _ = key
+    for (path, cwe, kind), old_lines in base_rows.items():
         display_path = path if path.isprintable() else repr(path)
-        remaining = head_rows[key]
+        head_path = renames.get(path, path)
+        remaining = head_rows[head_path, cwe, kind]
         unmatched = []
         # Reserve confirmed locations before looking at CSV-only corrections.
         for old_line in old_lines.elements():
@@ -189,7 +233,7 @@ def check(base, head):
             else:
                 unmatched.append((old_line, new_line, reason))
 
-        csv_correction = len(unmatched) == remaining.total() and all(
+        csv_correction = path == head_path and len(unmatched) == remaining.total() and all(
             old_line == new_line for old_line, new_line, _ in unmatched
         )
         csv_locations = ", ".join(f"line {line}" for line in sorted(+remaining))
@@ -202,6 +246,10 @@ def check(base, head):
             failed = True
             if reason:
                 print(f"error: {location} manual verification required. {reason}.")
+            elif path != head_path:
+                destination = head_path if head_path.isprintable() else repr(head_path)
+                print(f"error: {location} source file renamed to {destination}:{new_line}. "
+                      "Update the CSV location or verify whether the row should be removed.")
             elif new_line == old_line:
                 print(f"error: {location} manual verification required. "
                       "CSV row removed or ambiguous.")
