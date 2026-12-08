@@ -1,3 +1,8 @@
+/*
+ * Copyright 2026 SasanLabs
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package org.sasanlabs.service.impl;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -45,11 +50,11 @@ import org.springframework.web.bind.annotation.RequestMethod;
 @Service
 public class EndPointsInformationProvider implements IEndPointsInformationProvider {
 
-    private EnvUtils envUtils;
+    private final EnvUtils envUtils;
 
-    private MessageBundle messageBundle;
+    private final MessageBundle messageBundle;
 
-    private VulnerableAppProperties vulnerableAppProperties;
+    private final VulnerableAppProperties vulnerableAppProperties;
 
     int port;
 
