@@ -1,0 +1,64 @@
+name: '🌐 Website / UI enhancement'
+description: Suggest an improvement to the VulnerableApp website or the VulnerableApp UI that runs locally
+title: '[Website/UI]: '
+labels:
+  - enhancement
+  - UI
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for content, layout, navigation, accessibility, or documentation improvements to the VulnerableApp website, or to the VulnerableApp UI that runs on localhost.
+        Do not report intentionally vulnerable application behavior here; use the bug report form for other problems.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does this apply?
+      options:
+        - Website (sasanlabs.github.io/VulnerableApp)
+        - VulnerableApp UI running locally (modern or legacy)
+        - Both
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion
+      description: Describe the problem and the improvement you would like to see.
+      placeholder: |
+        As a visitor or user, I have trouble finding [...]
+        I suggest changing [...]
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Page or link
+      description: |
+        - **Website:** the affected page URL or documentation path.
+        - **Local UI:** the page or vulnerability level, plus which UI (modern at http://localhost, or legacy at http://localhost:9090/VulnerableApp).
+        - You can also link a related issue.
+      placeholder: https://sasanlabs.github.io/VulnerableApp/
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Screenshots and additional context
+      description: Add screenshots, browser or device details, and alternative approaches you considered. For the local UI, also say how you ran it (Docker Compose, Docker image, JAR, or IDE) and which version or commit.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to work on this improvement?
+      options:
+        - 'No, I am only suggesting it'
+        - 'Yes, I would like to contribute the change'
+    validations:
+      required: false
