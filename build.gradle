@@ -147,6 +147,10 @@ dependencies {
     // https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter
     testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter', version: '5.7.0'
 
+    // Architecture tests: https://www.archunit.org/ and https://github.com/enofex/taikai
+    testImplementation group: 'com.tngtech.archunit', name: 'archunit', version: '1.5.1'
+    testImplementation group: 'com.enofex', name: 'taikai', version: '3.1.0'
+
     // https://mvnrepository.com/artifact/org.assertj/assertj-core
     testImplementation group: 'org.assertj', name: 'assertj-core', version: '3.17.2'
 
