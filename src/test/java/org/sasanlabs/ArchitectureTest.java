@@ -12,24 +12,27 @@ import org.junit.jupiter.api.Test;
  */
 class ArchitectureTest {
 
-  @Test
-  void architectureFollowsTheDocumentedConventions() {
-    Taikai.builder()
-        .namespace("org.sasanlabs")
-        .java(java -> java.noUsageOfSystemOutOrErr())
-        .spring(
-            spring ->
-                spring
-                    .noAutowiredFields()
-                    .noInjectionIntoStaticFields()
-                    .boot(boot -> boot.applicationClassShouldResideInPackage())
-                    .configurations(
-                        configurations -> configurations.namesShouldEndWithConfiguration()))
-        .test(
-            test ->
-                test.junit(
-                    junit -> junit.classesShouldEndWithTest().testsShouldBeExecutable()))
-        .build()
-        .checkAll();
-  }
+    @Test
+    void architectureFollowsTheDocumentedConventions() {
+        Taikai.builder()
+                .namespace("org.sasanlabs")
+                .java(java -> java.noUsageOfSystemOutOrErr())
+                .spring(
+                        spring ->
+                                spring.noAutowiredFields()
+                                        .noInjectionIntoStaticFields()
+                                        .boot(boot -> boot.applicationClassShouldResideInPackage())
+                                        .configurations(
+                                                configurations ->
+                                                        configurations
+                                                                .namesShouldEndWithConfiguration()))
+                .test(
+                        test ->
+                                test.junit(
+                                        junit ->
+                                                junit.classesShouldEndWithTest()
+                                                        .testsShouldBeExecutable()))
+                .build()
+                .checkAll();
+    }
 }
