@@ -187,3 +187,9 @@ VulnerableApp ਵਿੱਚ ਇੱਕ comparator ਸ਼ਾਮਲ ਹੈ ਜੋ �
 3. [ਹਿੰਦੀ](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md)
 4. [ਪੰਜਾਬੀ](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md)
 5. [ਕੋਰੀਆਈ](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md)
+
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Portuguese]({{ site.baseurl }}{% link i18n/pt-BR/README.md %}) | [Russian →]({{ site.baseurl }}{% link i18n/ru/README.md %}) |

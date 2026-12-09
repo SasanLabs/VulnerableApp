@@ -190,3 +190,9 @@ VulnerableApp은 스캐너가 찾아낸 결과를 프로젝트에 내장된 정�
 2. [중국어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md)
 3. [힌디어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md)
 4. [펀자브어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md)
+
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Hindi]({{ site.baseurl }}{% link i18n/hi/README.md %}) | [Portuguese →]({{ site.baseurl }}{% link i18n/pt-BR/README.md %}) |

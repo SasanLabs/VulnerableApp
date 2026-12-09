@@ -185,3 +185,9 @@ VulnerableApp включает компаратор, который оценив
 3. [Хинди](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md)
 4. [Панджаби](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md)
 5. [Корейский](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md)
+
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Punjabi]({{ site.baseurl }}{% link i18n/pu/README.md %}) | [Chinese →]({{ site.baseurl }}{% link i18n/zh-CN/README.md %}) |

@@ -161,3 +161,9 @@ Avoid opening port 80 to `0.0.0.0/0` unless absolutely necessary.
 ```bash
 docker compose -f docker-compose.prod.yml down
 ```
+
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Overview of Owasp VulnerableApp]({{ site.baseurl }}{% link blogs/Overview_of_Owasp-VulnerableApp.md %}) |  |

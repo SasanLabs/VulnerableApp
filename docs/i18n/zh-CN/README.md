@@ -192,3 +192,9 @@ VulnerableApp 内置了一个比较器，可将扫描器发现的问题与项目
 3. [印地语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md)
 4. [旁遮普语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md)
 5. [韩语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md)
+
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Russian]({{ site.baseurl }}{% link i18n/ru/README.md %}) | [Blogs →]({{ site.baseurl }}{% link blogs/blogs.md %}) |

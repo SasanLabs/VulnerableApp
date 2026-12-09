@@ -39,3 +39,9 @@ VulnerableApp is also listed as an incubating project under owasp.org as a tool 
 ## Website
 
 [VulnerableApp](https://owasp.org/www-project-vulnerableapp/)
+
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Building a Scalable & Maintainable VulnerableApp]({{ site.baseurl }}{% link blogs/Learnings_for_Vulnerableapp.md %}) | [Production Deployment Guide →]({{ site.baseurl }}{% link productionize_vulnerableapp.md %}) |

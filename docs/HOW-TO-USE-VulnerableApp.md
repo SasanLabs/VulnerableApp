@@ -77,3 +77,8 @@ lineCount: Number of lines the vulnerable statement occupies, starting at line (
 ```
 The rule for choosing the line is described in [`benchmarks/README.md`](https://github.com/SasanLabs/VulnerableApp/blob/master/benchmarks/README.md#what-a-ground-truth-row-points-at).
 
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Why VulnerableApp]({{ site.baseurl }}{% link Why_VulnerableApp.md %}) | [Design Documentation →]({{ site.baseurl }}{% link DesignDocumentation.md %}) |

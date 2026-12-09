@@ -192,3 +192,9 @@ Se travar em algum passo ou na compreensão do projeto e dos objetivos, envie um
 4. [Punjabi](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md)
 5. [Korean](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md)
 6. [Portuguese (Brasil)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md)
+
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Korean]({{ site.baseurl }}{% link i18n/ko/README.md %}) | [Punjabi →]({{ site.baseurl }}{% link i18n/pu/README.md %}) |
