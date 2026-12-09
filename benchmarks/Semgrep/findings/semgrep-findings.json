@@ -184,19 +184,19 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 73,
+      "line": 121,
       "cwe": "CWE-918",
       "type": "Server-Side Request Forgery (SSRF)"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 167,
+      "line": 290,
       "cwe": "CWE-918",
       "type": "Server-Side Request Forgery (SSRF)"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 195,
+      "line": 318,
       "cwe": "CWE-918",
       "type": "Server-Side Request Forgery (SSRF)"
     },
@@ -274,7 +274,13 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 367,
+      "line": 376,
+      "cwe": "CWE-611",
+      "type": "XML Injection"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+      "line": 482,
       "cwe": "CWE-611",
       "type": "XML Injection"
     }

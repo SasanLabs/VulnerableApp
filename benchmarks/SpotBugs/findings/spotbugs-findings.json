@@ -117,13 +117,25 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/beans/ScannerResponseBean.java",
-      "line": 67,
+      "line": 107,
       "cwe": "CWE-374",
       "type": "May expose internal representation by returning reference to mutable object"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/beans/ScannerResponseBean.java",
-      "line": 47,
+      "line": 103,
+      "cwe": "CWE-374",
+      "type": "May expose internal representation by returning reference to mutable object"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/beans/ScannerResponseBean.java",
+      "line": 111,
+      "cwe": "CWE-374",
+      "type": "May expose internal representation by returning reference to mutable object"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/beans/ScannerResponseBean.java",
+      "line": 54,
       "cwe": "CWE-374",
       "type": "May expose internal representation by incorporating reference to mutable object"
     },
@@ -277,7 +289,7 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppConfiguration.java",
-      "line": 193,
+      "line": 194,
       "type": "Could be refactored into a named static inner class"
     },
     {
@@ -1472,79 +1484,101 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 93,
+      "line": 141,
       "cwe": "CWE-173",
       "type": "Reliance on default encoding"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 213,
+      "line": 336,
       "cwe": "CWE-176",
       "type": "Improper handling of Unicode transformations"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 91,
+      "line": 436,
+      "type": "Found Spring endpoint"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+      "line": 460,
+      "type": "Found Spring endpoint"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+      "line": 139,
       "cwe": "CWE-918",
       "type": "URLConnection Server-Side Request Forgery (SSRF) and File Disclosure"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 121,
+      "line": 125,
       "cwe": "CWE-117",
       "type": "Potential CRLF Injection for logs"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 218,
+      "line": 227,
       "cwe": "CWE-117",
       "type": "Potential CRLF Injection for logs"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 258,
+      "line": 267,
       "cwe": "CWE-117",
       "type": "Potential CRLF Injection for logs"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 297,
+      "line": 306,
       "cwe": "CWE-117",
       "type": "Potential CRLF Injection for logs"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 337,
+      "line": 346,
       "cwe": "CWE-117",
       "type": "Potential CRLF Injection for logs"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 257,
+      "line": 266,
       "cwe": "CWE-396",
       "type": "Exception is caught when Exception is not thrown"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 296,
+      "line": 305,
       "cwe": "CWE-396",
       "type": "Exception is caught when Exception is not thrown"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 336,
+      "line": 345,
       "cwe": "CWE-396",
       "type": "Exception is caught when Exception is not thrown"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 372,
+      "line": 381,
       "cwe": "CWE-396",
       "type": "Exception is caught when Exception is not thrown"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 403,
+      "line": 412,
+      "cwe": "CWE-396",
+      "type": "Exception is caught when Exception is not thrown"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+      "line": 449,
+      "cwe": "CWE-396",
+      "type": "Exception is caught when Exception is not thrown"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+      "line": 487,
       "cwe": "CWE-396",
       "type": "Exception is caught when Exception is not thrown"
     },
