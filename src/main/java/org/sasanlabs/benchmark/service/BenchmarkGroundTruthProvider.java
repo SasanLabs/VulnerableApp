@@ -116,7 +116,6 @@ public class BenchmarkGroundTruthProvider {
             return fetch(
                     localDastUrl,
                     ScanType.DAST,
-                    true,
                     DastGroundTruthEntry.class,
                     BenchmarkGroundTruthProvider::validateDastRows);
         }
@@ -124,7 +123,6 @@ public class BenchmarkGroundTruthProvider {
             return fetch(
                     dastUrl,
                     ScanType.DAST,
-                    false,
                     DastGroundTruthEntry.class,
                     BenchmarkGroundTruthProvider::validateDastRows);
         } catch (IOException failure) {
@@ -135,7 +133,6 @@ public class BenchmarkGroundTruthProvider {
             return fetch(
                     localDastUrl,
                     ScanType.DAST,
-                    true,
                     DastGroundTruthEntry.class,
                     BenchmarkGroundTruthProvider::validateDastRows);
         }
@@ -144,18 +141,17 @@ public class BenchmarkGroundTruthProvider {
     /** SAST rows stay {@link ExpectedIssue}s so their {@code lineCount} reaches the matcher. */
     GroundTruth<ExpectedIssue> loadSast() throws IOException {
         if (sastUrl == null || sastUrl.isBlank()) {
-            return localSast(false);
+            return localSast();
         }
         try {
             return fetch(
                     sastUrl,
                     ScanType.SAST,
-                    false,
                     SastGroundTruthEntry.class,
                     BenchmarkGroundTruthProvider::toExpectedIssues);
         } catch (IOException failure) {
             logFallback(ScanType.SAST, sastUrl, failure);
-            return localSast(true);
+            return localSast();
         }
     }
 
@@ -167,19 +163,14 @@ public class BenchmarkGroundTruthProvider {
                 failure);
     }
 
-    private GroundTruth<ExpectedIssue> localSast(boolean fallback) throws IOException {
+    private GroundTruth<ExpectedIssue> localSast() throws IOException {
         return new GroundTruth<>(
                 Collections.singletonMap(applicationName, localIssues.getExpectedIssues()),
-                fallback,
                 applicationName);
     }
 
     private <D, T> GroundTruth<T> fetch(
-            String url,
-            ScanType type,
-            boolean fallback,
-            Class<D> dtoClass,
-            RowConverter<D, T> converter)
+            String url, ScanType type, Class<D> dtoClass, RowConverter<D, T> converter)
             throws IOException {
         final String rawBody;
         try {
@@ -222,7 +213,7 @@ public class BenchmarkGroundTruthProvider {
             throw new IOException(
                     "Facade returned no applications; local ground truth is required");
         }
-        return new GroundTruth<>(apps, fallback, standaloneArray ? applicationName : null);
+        return new GroundTruth<>(apps, standaloneArray ? applicationName : null);
     }
 
     private interface RowConverter<D, T> {
@@ -320,13 +311,10 @@ public class BenchmarkGroundTruthProvider {
 
     static class GroundTruth<T> {
         final Map<String, List<T>> applications;
-        final boolean fallback;
         final String standaloneApplication;
 
-        GroundTruth(
-                Map<String, List<T>> applications, boolean fallback, String standaloneApplication) {
+        GroundTruth(Map<String, List<T>> applications, String standaloneApplication) {
             this.applications = applications;
-            this.fallback = fallback;
             this.standaloneApplication = standaloneApplication;
         }
     }

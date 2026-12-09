@@ -14,12 +14,14 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.sasanlabs.benchmark.model.BenchmarkResult;
+import org.sasanlabs.benchmark.model.DastGroundTruthEntry;
 import org.sasanlabs.benchmark.model.ExpectedIssue;
 import org.sasanlabs.benchmark.model.Finding;
 import org.sasanlabs.benchmark.model.ScanType;
@@ -252,16 +254,17 @@ class MergedGroundTruthTest {
         assertThat(result.getApplications()).containsOnlyKeys("VulnerableApp");
         assertThat(result.getDetected()).isEqualTo(1);
         server.verify();
-        server.reset();
-        server.expect(requestTo(SAST_URL)).andRespond(withServerError());
-        assertThat(provider.loadSast().fallback).isTrue();
-        server.verify();
     }
 
     @Test
     void invalidDastUrlFallsBackToLocalDast() throws Exception {
         respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION"));
-        assertThat(withUrls(rest, "http://facade/{app}").loadDast().fallback).isTrue();
+        BenchmarkGroundTruthProvider.GroundTruth<DastGroundTruthEntry> truth =
+                withUrls(rest, "http://facade/{app}").loadDast();
+        assertThat(truth.applications).containsOnlyKeys("VulnerableApp");
+        assertThat(truth.applications.get("VulnerableApp"))
+                .extracting(DastGroundTruthEntry::getUrl)
+                .containsExactly("/VulnerableApp/sql");
         server.verify();
     }
 
@@ -275,7 +278,9 @@ class MergedGroundTruthTest {
                 "file:///scanner/sast"
             })
     void invalidSastUrlFallsBackToConfiguredCsvProvider(String url) throws Exception {
-        assertThat(withUrls(new RestTemplate(), url).loadSast().fallback).isTrue();
+        assertThat(withUrls(new RestTemplate(), url).loadSast().applications.get("VulnerableApp"))
+                .extracting(ExpectedIssue::getFilePath)
+                .containsExactly("Local.java");
     }
 
     @Test
@@ -285,14 +290,18 @@ class MergedGroundTruthTest {
                         request -> {
                             throw new RuntimeException("fetch failed");
                         });
-        assertThat(provider.loadSast().fallback).isTrue();
+        assertThat(provider.loadSast().applications.get("VulnerableApp"))
+                .extracting(ExpectedIssue::getFilePath)
+                .containsExactly("Local.java");
         server.verify();
     }
 
     private static BenchmarkGroundTruthProvider withUrls(RestTemplate rest, String url) {
         return new BenchmarkGroundTruthProvider(
                 rest,
-                () -> Collections.emptyList(),
+                () ->
+                        Collections.singletonList(
+                                new ExpectedIssue("CWE-89", "SQL", "Local.java", 10, 1)),
                 new ObjectMapper(),
                 url,
                 LOCAL_URL,
@@ -338,10 +347,6 @@ class MergedGroundTruthTest {
         BenchmarkResult result = sast(sastFinding("Local.java", 10));
         assertThat(result.getApplications()).containsOnlyKeys("VulnerableApp");
         assertThat(result.getDetected()).isEqualTo(1);
-        server.verify();
-        server.reset();
-        respond(SAST_URL, body);
-        assertThat(provider.loadSast().fallback).isTrue();
         server.verify();
     }
 
@@ -457,11 +462,6 @@ class MergedGroundTruthTest {
         BenchmarkResult result = dast(new Finding("/sql", "BLIND_SQL_INJECTION"));
         assertThat(result.getApplications()).containsOnlyKeys("VulnerableApp");
         assertThat(result.getDetected()).isEqualTo(1);
-        server.verify();
-        server.reset();
-        respond(DAST_URL, body);
-        respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION"));
-        assertThat(provider.loadDast().fallback).isTrue();
         server.verify();
     }
 
@@ -880,7 +880,11 @@ class MergedGroundTruthTest {
     void malformedDastFieldsTriggerLocalFallback(String body) throws Exception {
         respond(DAST_URL, body);
         respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION"));
-        assertThat(provider.loadDast().fallback).isTrue();
+        BenchmarkGroundTruthProvider.GroundTruth<DastGroundTruthEntry> truth = provider.loadDast();
+        assertThat(truth.applications).containsOnlyKeys("VulnerableApp");
+        assertThat(truth.applications.get("VulnerableApp"))
+                .extracting(DastGroundTruthEntry::getUrl)
+                .containsExactly("/VulnerableApp/sql");
         server.verify();
     }
 
@@ -891,17 +895,11 @@ class MergedGroundTruthTest {
                 .addFirst(
                         new MapPropertySource(
                                 "env",
-                                Collections.unmodifiableMap(
-                                        new java.util.HashMap<String, Object>() {
-                                            {
-                                                put(
-                                                        "BENCHMARK_DAST_GROUNDTRUTH_URL",
-                                                        "http://VulnerableApp-facade/scanner/dast");
-                                                put(
-                                                        "BENCHMARK_SAST_GROUNDTRUTH_URL",
-                                                        "http://VulnerableApp-facade/scanner/sast");
-                                            }
-                                        })));
+                                Map.of(
+                                        "BENCHMARK_DAST_GROUNDTRUTH_URL",
+                                        "http://VulnerableApp-facade/scanner/dast",
+                                        "BENCHMARK_SAST_GROUNDTRUTH_URL",
+                                        "http://VulnerableApp-facade/scanner/sast")));
         env.getPropertySources()
                 .addLast(
                         new ResourcePropertySource(
