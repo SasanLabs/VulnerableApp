@@ -549,6 +549,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "ile123",
+      "name": "Ilario Batistic",
+      "avatar_url": "https://avatars.githubusercontent.com/u/74355346?v=4",
+      "profile": "https://github.com/ile123",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7,
