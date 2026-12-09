@@ -25,10 +25,6 @@ public class BenchmarkResult {
     @JsonProperty("applications")
     private Map<String, BenchmarkResult> applications = Collections.emptyMap();
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @JsonProperty("groundTruthFallback")
-    private Boolean groundTruthFallback;
-
     public int getSchemaVersion() {
         return schemaVersion;
     }
@@ -39,14 +35,6 @@ public class BenchmarkResult {
 
     public void setApplications(Map<String, BenchmarkResult> applications) {
         this.applications = applications;
-    }
-
-    public Boolean getGroundTruthFallback() {
-        return groundTruthFallback;
-    }
-
-    public void setGroundTruthFallback(Boolean fallback) {
-        this.groundTruthFallback = fallback;
     }
 
     @JsonProperty("tool")

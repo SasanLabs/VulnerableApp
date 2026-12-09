@@ -48,6 +48,7 @@ class DastBenchmarkStrategyTest {
                         new BenchmarkGroundTruthProvider(
                                 restTemplate,
                                 () -> Collections.emptyList(),
+                                new ObjectMapper(),
                                 GROUND_TRUTH_URL,
                                 GROUND_TRUTH_URL,
                                 "",

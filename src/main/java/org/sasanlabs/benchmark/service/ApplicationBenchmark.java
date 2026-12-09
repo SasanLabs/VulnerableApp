@@ -33,21 +33,21 @@ final class ApplicationBenchmark {
         Map<String, List<Finding>> grouped = new LinkedHashMap<>();
         truth.applications.keySet().forEach(app -> grouped.put(app, new ArrayList<>()));
         Map<String, Set<String>> owners = new LinkedHashMap<>();
+        Map<String, Set<String>> fullUrlOwners = new LinkedHashMap<>();
         for (Map.Entry<String, List<T>> app : truth.applications.entrySet()) {
             for (T row : app.getValue()) {
-                String key = rowLocation.apply(row);
-                owners.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(app.getKey());
-            }
-        }
-        Map<String, Set<String>> fullUrlOwners = new LinkedHashMap<>();
-        for (Map.Entry<String, Set<String>> app : truth.dastUrls.entrySet()) {
-            for (String url : app.getValue()) {
-                String fullPath = DastBenchmarkStrategy.normalizeUrl(url, "");
-                fullUrlOwners
-                        .computeIfAbsent(fullPath, ignored -> new LinkedHashSet<>())
-                        .add(app.getKey());
-                String key = DastBenchmarkStrategy.normalizeUrl(url, contextPath);
-                owners.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(app.getKey());
+                String rawLocation = rowLocation.apply(row);
+                if (input.getScanType() == ScanType.SAST) {
+                    String key = SastBenchmarkStrategy.normalizeFilePath(rawLocation);
+                    owners.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(app.getKey());
+                } else {
+                    String fullPath = DastBenchmarkStrategy.normalizeUrl(rawLocation, "");
+                    fullUrlOwners
+                            .computeIfAbsent(fullPath, ignored -> new LinkedHashSet<>())
+                            .add(app.getKey());
+                    String key = DastBenchmarkStrategy.normalizeUrl(rawLocation, contextPath);
+                    owners.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(app.getKey());
+                }
             }
         }
         List<Finding> unattributed = new ArrayList<>();
@@ -115,7 +115,6 @@ final class ApplicationBenchmark {
                         missed,
                         unmatched);
         result.setApplications(results);
-        result.setGroundTruthFallback(truth.fallback);
         return result;
     }
 

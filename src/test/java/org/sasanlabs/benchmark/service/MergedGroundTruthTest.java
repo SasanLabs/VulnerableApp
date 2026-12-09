@@ -25,6 +25,10 @@ import org.sasanlabs.benchmark.model.Finding;
 import org.sasanlabs.benchmark.model.ScanType;
 import org.sasanlabs.benchmark.model.ScannerFindings;
 import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.core.env.MapPropertySource;
+import org.springframework.core.env.StandardEnvironment;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.support.ResourcePropertySource;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestTemplate;
@@ -42,6 +46,7 @@ class MergedGroundTruthTest {
                     () ->
                             Collections.singletonList(
                                     new ExpectedIssue("CWE-89", "SQL", "Local.java", 10, 1)),
+                    mapper,
                     DAST_URL,
                     LOCAL_URL,
                     SAST_URL,
@@ -66,7 +71,6 @@ class MergedGroundTruthTest {
         assertThat(result.getMissedItems())
                 .extracting(Finding::getApplication)
                 .containsExactly("VulnerableApp");
-        assertThat(result.getGroundTruthFallback()).isFalse();
         server.verify();
     }
 
@@ -121,7 +125,6 @@ class MergedGroundTruthTest {
                 .andRespond(withException(new IOException("connection refused")));
         respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION"));
         BenchmarkResult result = dast(new Finding("/sql", null, null, null, "CWE-89"));
-        assertThat(result.getGroundTruthFallback()).isTrue();
         assertThat(result.getApplications()).containsOnlyKeys("VulnerableApp");
         assertThat(result.getCoverage()).isEqualTo(100.0);
         server.verify();
@@ -246,9 +249,12 @@ class MergedGroundTruthTest {
     void sastFallsBackToConfiguredCsvProvider() throws Exception {
         server.expect(requestTo(SAST_URL)).andRespond(withServerError());
         BenchmarkResult result = sast(sastFinding("Local.java", 10));
-        assertThat(result.getGroundTruthFallback()).isTrue();
         assertThat(result.getApplications()).containsOnlyKeys("VulnerableApp");
         assertThat(result.getDetected()).isEqualTo(1);
+        server.verify();
+        server.reset();
+        server.expect(requestTo(SAST_URL)).andRespond(withServerError());
+        assertThat(provider.loadSast().fallback).isTrue();
         server.verify();
     }
 
@@ -285,7 +291,13 @@ class MergedGroundTruthTest {
 
     private static BenchmarkGroundTruthProvider withUrls(RestTemplate rest, String url) {
         return new BenchmarkGroundTruthProvider(
-                rest, () -> Collections.emptyList(), url, LOCAL_URL, url, "VulnerableApp");
+                rest,
+                () -> Collections.emptyList(),
+                new ObjectMapper(),
+                url,
+                LOCAL_URL,
+                url,
+                "VulnerableApp");
     }
 
     @Test
@@ -324,8 +336,12 @@ class MergedGroundTruthTest {
             throws Exception {
         respond(SAST_URL, body);
         BenchmarkResult result = sast(sastFinding("Local.java", 10));
-        assertThat(result.getGroundTruthFallback()).isTrue();
+        assertThat(result.getApplications()).containsOnlyKeys("VulnerableApp");
         assertThat(result.getDetected()).isEqualTo(1);
+        server.verify();
+        server.reset();
+        respond(SAST_URL, body);
+        assertThat(provider.loadSast().fallback).isTrue();
         server.verify();
     }
 
@@ -338,7 +354,7 @@ class MergedGroundTruthTest {
         BenchmarkResult result = sast(sastFinding("Java.java", 12), sastFinding("Java.java", 13));
         assertThat(result.getDetected()).isEqualTo(1);
         assertThat(result.getUnmatchedItems()).extracting(Finding::getLine).containsExactly(13);
-        assertThat(result.getGroundTruthFallback()).isFalse();
+        assertThat(result.getApplications()).containsOnlyKeys("java");
         server.verify();
     }
 
@@ -353,7 +369,7 @@ class MergedGroundTruthTest {
         BenchmarkResult result = sast(sastFinding("Java.java", 10), sastFinding("Java.java", 11));
         assertThat(result.getDetected()).isEqualTo(1);
         assertThat(result.getUnmatchedItems()).extracting(Finding::getLine).containsExactly(11);
-        assertThat(result.getGroundTruthFallback()).isFalse();
+        assertThat(result.getApplications()).containsOnlyKeys("VulnerableApp");
         server.verify();
     }
 
@@ -418,6 +434,7 @@ class MergedGroundTruthTest {
         Path target = new BenchmarkResultWriter(mapper, dir.toString()).write(result);
         JsonNode json = mapper.readTree(target.toFile());
         assertThat(json.path("schemaVersion").asInt()).isEqualTo(2);
+        assertThat(json.has("groundTruthFallback")).isFalse();
         assertThat(json.at("/applications/java/detected").asInt()).isEqualTo(1);
         assertThat(json.at("/applications/php/missed").asInt()).isEqualTo(1);
         assertThat(json.at("/missedItems/0/application").asText()).isEqualTo("php");
@@ -438,8 +455,13 @@ class MergedGroundTruthTest {
         respond(DAST_URL, body);
         respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION"));
         BenchmarkResult result = dast(new Finding("/sql", "BLIND_SQL_INJECTION"));
-        assertThat(result.getGroundTruthFallback()).isTrue();
+        assertThat(result.getApplications()).containsOnlyKeys("VulnerableApp");
         assertThat(result.getDetected()).isEqualTo(1);
+        server.verify();
+        server.reset();
+        respond(DAST_URL, body);
+        respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION"));
+        assertThat(provider.loadDast().fallback).isTrue();
         server.verify();
     }
 
@@ -485,7 +507,7 @@ class MergedGroundTruthTest {
                                 .replace("\"TYPES\"", "")
                         + "}");
         BenchmarkResult result = dast(new Finding("/VulnerableApp/sql", "BLIND_SQL_INJECTION"));
-        assertThat(result.getGroundTruthFallback()).isFalse();
+        assertThat(result.getApplications()).containsOnlyKeys("VulnerableApp", "other");
         assertThat(result.getDetected()).isEqualTo(1);
         server.verify();
     }
@@ -583,7 +605,6 @@ class MergedGroundTruthTest {
         BenchmarkResult outside = dast(new Finding("/VulnerableApp/shared", "REFLECTED_XSS"));
         BenchmarkResult inside = dast(new Finding("/shared", "REFLECTED_XSS"));
 
-        assertThat(outside.getGroundTruthFallback()).isFalse();
         assertThat(outside.getApplications()).containsOnlyKeys("other");
         assertThat(outside.getDetected()).isZero();
         assertThat(outside.getApplications().get("other").getMissed()).isEqualTo(1);
@@ -604,6 +625,7 @@ class MergedGroundTruthTest {
                         () -> {
                             throw new AssertionError("DAST must not load the SAST CSV");
                         },
+                        mapper,
                         "",
                         LOCAL_URL,
                         SAST_URL,
@@ -616,7 +638,6 @@ class MergedGroundTruthTest {
                                         Collections.singletonList(
                                                 new Finding("/sql", "BLIND_SQL_INJECTION"))));
         assertThat(result.getDetected()).isEqualTo(1);
-        assertThat(result.getGroundTruthFallback()).isTrue();
         server.verify();
     }
 
@@ -753,9 +774,143 @@ class MergedGroundTruthTest {
                         + ",\"vulnerabilityTypes\":[\"REFLECTED_XSS\"]}]}");
         respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION"));
         BenchmarkResult result = dast(new Finding("/sql", "BLIND_SQL_INJECTION"));
-        assertThat(result.getGroundTruthFallback()).isTrue();
+        assertThat(result.getApplications()).containsOnlyKeys("VulnerableApp");
         assertThat(result.getDetected()).isEqualTo(1);
         server.verify();
+    }
+
+    @Test
+    void nativeAppCweAndWascIdsMatchWithoutEnumMapping() throws Exception {
+        String body =
+                "{\"VulnerableApp-php\":[{\"url\":\"/VulnerableApp-php/nosql\",\"variant\":\"UNSECURE\","
+                        + "\"method\":\"POST\",\"protocol\":\"HTTP\","
+                        + "\"vulnerabilityTypes\":[\"MongoDB NoSQL Injection\"],"
+                        + "\"cweIds\":[943],\"wascIds\":[19]}]}";
+        respond(DAST_URL, body);
+        respond(DAST_URL, body);
+
+        BenchmarkResult byCwe =
+                dast(
+                        new Finding(
+                                "/VulnerableApp-php/nosql",
+                                "NoSQL Injection",
+                                null,
+                                null,
+                                "CWE-943",
+                                null,
+                                "POST"));
+        BenchmarkResult byWasc =
+                dast(
+                        new Finding(
+                                "/VulnerableApp-php/nosql",
+                                "NoSQL Injection",
+                                null,
+                                null,
+                                null,
+                                "19",
+                                "POST"));
+
+        assertThat(byCwe.getDetected()).isEqualTo(1);
+        assertThat(byCwe.getUnmatched()).isZero();
+        assertThat(byWasc.getDetected()).isEqualTo(1);
+        assertThat(byWasc.getUnmatched()).isZero();
+        server.verify();
+    }
+
+    @Test
+    void multiTypeRowScopesCweAndWascIdsPerVulnerabilityType() throws Exception {
+        String body =
+                "[{\"url\":\"/VulnerableApp/upload\",\"variant\":\"UNSECURE\","
+                        + "\"method\":\"POST\",\"protocol\":\"HTTP\","
+                        + "\"vulnerabilityTypes\":[\"UNRESTRICTED_FILE_UPLOAD\",\"PATH_TRAVERSAL\"],"
+                        + "\"cweIds\":[22,434],\"wascIds\":[33]}]";
+        respond(DAST_URL, body);
+        respond(DAST_URL, body);
+
+        BenchmarkResult byPathCwe =
+                dast(new Finding("/upload", "scanner-type", null, null, "CWE-22", null, "POST"));
+        BenchmarkResult byPathWasc =
+                dast(new Finding("/upload", "scanner-type", null, null, null, "33", "POST"));
+
+        assertThat(byPathCwe.getDetectedItems())
+                .extracting(Finding::getType)
+                .containsExactly("PATH_TRAVERSAL");
+        assertThat(byPathCwe.getMissedItems())
+                .extracting(Finding::getType)
+                .containsExactly("UNRESTRICTED_FILE_UPLOAD");
+        assertThat(byPathWasc.getDetectedItems())
+                .extracting(Finding::getType)
+                .containsExactly("PATH_TRAVERSAL");
+        assertThat(byPathWasc.getMissedItems())
+                .extracting(Finding::getType)
+                .containsExactly("UNRESTRICTED_FILE_UPLOAD");
+        server.verify();
+    }
+
+    @Test
+    void explicitEmptyCweAndWascArraysDoNotFallBackToEnumIds() throws Exception {
+        String body =
+                "[{\"url\":\"/VulnerableApp/xss\",\"variant\":\"UNSECURE\","
+                        + "\"method\":\"GET\",\"protocol\":\"HTTP\","
+                        + "\"vulnerabilityTypes\":[\"REFLECTED_XSS\"],"
+                        + "\"cweIds\":[],\"wascIds\":[]}]";
+        respond(DAST_URL, body);
+        respond(DAST_URL, body);
+
+        BenchmarkResult byCwe = dast(new Finding("/xss", null, null, null, "CWE-79", null, "GET"));
+        BenchmarkResult byWasc = dast(new Finding("/xss", null, null, null, null, "8", "GET"));
+
+        assertThat(byCwe.getDetected()).isZero();
+        assertThat(byCwe.getUnmatched()).isEqualTo(1);
+        assertThat(byWasc.getDetected()).isZero();
+        assertThat(byWasc.getUnmatched()).isEqualTo(1);
+        server.verify();
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "{\"app\":[{\"url\":\"/x\",\"variant\":\"INVALID\",\"vulnerabilityTypes\":[\"REFLECTED_XSS\"]}]}",
+                "{\"app\":[{\"url\":\"/x\",\"variant\":1,\"vulnerabilityTypes\":[\"REFLECTED_XSS\"]}]}",
+                "{\"app\":[{\"url\":\"/x\",\"variant\":\"unsecure\",\"vulnerabilityTypes\":[\"REFLECTED_XSS\"]}]}",
+                "{\"app\":[{\"url\":\"/x\",\"variant\":\"UNSECURE\",\"vulnerabilityTypes\":[\"REFLECTED_XSS\"],\"cweIds\":[\"89\"]}]}",
+                "{\"app\":[{\"url\":\"/x\",\"variant\":\"UNSECURE\",\"vulnerabilityTypes\":[\"REFLECTED_XSS\"],\"cweIds\":[null]}]}",
+                "{\"app\":[{\"url\":\"/x\",\"variant\":\"UNSECURE\",\"vulnerabilityTypes\":[\"REFLECTED_XSS\"],\"wascIds\":[1.5]}]}"
+            })
+    void malformedDastFieldsTriggerLocalFallback(String body) throws Exception {
+        respond(DAST_URL, body);
+        respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION"));
+        assertThat(provider.loadDast().fallback).isTrue();
+        server.verify();
+    }
+
+    @Test
+    void environmentVariablesOverrideBenchmarkGroundTruthUrls() throws Exception {
+        StandardEnvironment env = new StandardEnvironment();
+        env.getPropertySources()
+                .addFirst(
+                        new MapPropertySource(
+                                "env",
+                                Collections.unmodifiableMap(
+                                        new java.util.HashMap<String, Object>() {
+                                            {
+                                                put(
+                                                        "BENCHMARK_DAST_GROUNDTRUTH_URL",
+                                                        "http://VulnerableApp-facade/scanner/dast");
+                                                put(
+                                                        "BENCHMARK_SAST_GROUNDTRUTH_URL",
+                                                        "http://VulnerableApp-facade/scanner/sast");
+                                            }
+                                        })));
+        env.getPropertySources()
+                .addLast(
+                        new ResourcePropertySource(
+                                new ClassPathResource("application.properties")));
+
+        assertThat(env.getProperty("benchmark.dast.ground-truth.url"))
+                .isEqualTo("http://VulnerableApp-facade/scanner/dast");
+        assertThat(env.getProperty("benchmark.sast.ground-truth.url"))
+                .isEqualTo("http://VulnerableApp-facade/scanner/sast");
     }
 
     private void respond(String url, String body) {

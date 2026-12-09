@@ -14,6 +14,8 @@ services:
       - SMTP_USERNAME=${SMTP_USERNAME:-}
       - SMTP_PASSWORD=${SMTP_PASSWORD:-}
       - APP_BASE_URL=${APP_BASE_URL:-http://localhost}
+      - BENCHMARK_DAST_GROUNDTRUTH_URL=http://VulnerableApp-facade/scanner/dast
+      - BENCHMARK_SAST_GROUNDTRUTH_URL=http://VulnerableApp-facade/scanner/sast
       # - SPRING_H2_CONSOLE_ENABLED=true # set as false or comment it out
       # - SPRING_H2_CONSOLE_SETTINGS_WEB_ALLOW_OTHERS=true # set as false or comment it out
       # - LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=WARN

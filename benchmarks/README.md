@@ -486,7 +486,6 @@ vary by scan type (unused fields are omitted from the JSON).
 {
   "schemaVersion": 2,
   "tool": "ZAP",
-  "groundTruthFallback": false,
   "applications": {
     "VulnerableApp": {
       "schemaVersion": 2,
@@ -528,9 +527,6 @@ For SAST runs, items look like:
   this field existed omit it.
 - `schemaVersion` — `2` identifies reports with per-application scope. Existing
   checked-in reports retain their original schema until the next benchmark run.
-- `groundTruthFallback` — `true` when the remote source failed and only local
-  VulnerableApp ground truth was scored. Failure of the local source still fails
-  the run; it does not become a successful empty benchmark.
 - `applications` — metrics grouped by the application keys supplied by the facade.
   Aggregate coverage is computed from total counts, not an average of percentages.
 - `missedItems` — expected items the scanner did not report.
@@ -565,8 +561,9 @@ unknown application is reported separately with no expected rows.
 
 The default DAST URL is a self-call against the running app, which means
 benchmarking works out of the box in standalone mode. In a facade-composed
-deployment, set `benchmark.dast.ground-truth.url` and
-`benchmark.sast.ground-truth.url` to the facade's `/scanner/dast` and
+deployment, set `BENCHMARK_DAST_GROUNDTRUTH_URL` and
+`BENCHMARK_SAST_GROUNDTRUTH_URL` (or `benchmark.dast.ground-truth.url` and
+`benchmark.sast.ground-truth.url`) to the facade's `/scanner/dast` and
 `/scanner/sast`. Each benchmark fetches its selected endpoint once, without
 per-app requests. Both standalone arrays and facade objects keyed by application
 are accepted. Unavailable apps omitted by a successful facade response are
@@ -580,9 +577,10 @@ whole response, whereas a bad CSV `LineCount` skips only its row.
 A `/scanner/dast` row's `protocol` must be missing, `null`, `"HTTP"` or `"WS"`;
 any other value, such as `"ws"` or `1`, also triggers local fallback for the
 whole response.
-The comparator takes CWE and WASC IDs from `VulnerabilityType`, so a
-`/scanner/dast` row whose type is not in that enum, such as the PHP application's
-`MongoDB NoSQL Injection`, matches only findings with the same `type`.
+When a `/scanner/dast` row provides `cweIds` and `wascIds`, the comparator uses
+them directly (and falls back to `VulnerabilityType` only for legacy rows that
+omit them). Multi-type Java rows keep each type scoped to its own mapping so
+unrelated types on the same endpoint do not cross-match.
 
 ```properties
 benchmark.dast.ground-truth.url=http://facade/scanner/dast

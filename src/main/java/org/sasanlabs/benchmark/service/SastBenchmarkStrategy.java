@@ -50,11 +50,7 @@ public class SastBenchmarkStrategy implements BenchmarkStrategy {
     @Override
     public BenchmarkResult compare(ScannerFindings input) throws IOException {
         return ApplicationBenchmark.compare(
-                input,
-                groundTruthProvider.loadSast(),
-                "",
-                row -> normalizeFilePath(row.getFilePath()),
-                this::score);
+                input, groundTruthProvider.loadSast(), "", ExpectedIssue::getFilePath, this::score);
     }
 
     private BenchmarkResult score(ScannerFindings input, List<ExpectedIssue> expected) {
