@@ -43,27 +43,17 @@
       "method": "GET"
     },
     {
-      "url": "http://VulnerableApp-facade/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_4",
-      "cwe": "CWE-89",
-      "method": "GET"
-    },
-    {
       "url": "http://VulnerableApp-facade/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_3",
       "cwe": "CWE-89",
       "method": "GET"
     },
     {
+      "url": "http://VulnerableApp-facade/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_4",
+      "cwe": "CWE-89",
+      "method": "GET"
+    },
+    {
       "url": "http://VulnerableApp-facade/VulnerableApp/CommandInjection/LEVEL_1",
-      "cwe": "CWE-78",
-      "method": "GET"
-    },
-    {
-      "url": "http://VulnerableApp-facade/VulnerableApp/CommandInjection/LEVEL_3",
-      "cwe": "CWE-78",
-      "method": "GET"
-    },
-    {
-      "url": "http://VulnerableApp-facade/VulnerableApp/CommandInjection/LEVEL_4",
       "cwe": "CWE-78",
       "method": "GET"
     },
@@ -78,12 +68,27 @@
       "method": "GET"
     },
     {
+      "url": "http://VulnerableApp-facade/VulnerableApp/CommandInjection/LEVEL_3",
+      "cwe": "CWE-78",
+      "method": "GET"
+    },
+    {
+      "url": "http://VulnerableApp-facade/VulnerableApp/CommandInjection/LEVEL_4",
+      "cwe": "CWE-78",
+      "method": "GET"
+    },
+    {
       "url": "http://VulnerableApp-facade/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_4",
       "cwe": "CWE-601",
       "method": "GET"
     },
     {
       "url": "http://VulnerableApp-facade/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_5",
+      "cwe": "CWE-601",
+      "method": "GET"
+    },
+    {
+      "url": "http://VulnerableApp-facade/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_6",
       "cwe": "CWE-601",
       "method": "GET"
     }
