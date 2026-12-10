@@ -191,4 +191,4 @@ VulnerableApp एक comparator के साथ आता है जो स्�
 
 | Previous | Next |
 | :--- | ---: |
-| [← Locale]({{ site.baseurl }}{% link i18n/locale.md %}) | [Korean →]({{ site.baseurl }}{% link i18n/ko/README.md %}) |
+| [← Locale](https://sasanlabs.github.io/VulnerableApp/docs/locale) | [Korean →](https://sasanlabs.github.io/VulnerableApp/i18n/ko/README.html) |

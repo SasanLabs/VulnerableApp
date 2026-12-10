@@ -195,4 +195,4 @@ VulnerableApp은 스캐너가 찾아낸 결과를 프로젝트에 내장된 정�
 
 | Previous | Next |
 | :--- | ---: |
-| [← Hindi]({{ site.baseurl }}{% link i18n/hi/README.md %}) | [Portuguese →]({{ site.baseurl }}{% link i18n/pt-BR/README.md %}) |
+| [← Hindi](https://sasanlabs.github.io/VulnerableApp/i18n/hi/README.html) | [Portuguese →](https://sasanlabs.github.io/VulnerableApp/i18n/pt-BR/README.html) |

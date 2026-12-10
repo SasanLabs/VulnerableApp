@@ -190,4 +190,4 @@ VulnerableApp включает компаратор, который оценив
 
 | Previous | Next |
 | :--- | ---: |
-| [← Punjabi]({{ site.baseurl }}{% link i18n/pu/README.md %}) | [Chinese →]({{ site.baseurl }}{% link i18n/zh-CN/README.md %}) |
+| [← Punjabi](https://sasanlabs.github.io/VulnerableApp/i18n/pu/README.html) | [Chinese →](https://sasanlabs.github.io/VulnerableApp/i18n/zh-CN/README.html) |

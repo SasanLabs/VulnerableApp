@@ -192,4 +192,4 @@ VulnerableApp ਵਿੱਚ ਇੱਕ comparator ਸ਼ਾਮਲ ਹੈ ਜੋ �
 
 | Previous | Next |
 | :--- | ---: |
-| [← Portuguese]({{ site.baseurl }}{% link i18n/pt-BR/README.md %}) | [Russian →]({{ site.baseurl }}{% link i18n/ru/README.md %}) |
+| [← Portuguese](https://sasanlabs.github.io/VulnerableApp/i18n/pt-BR/README.html) | [Russian →](https://sasanlabs.github.io/VulnerableApp/i18n/ru/README.html) |

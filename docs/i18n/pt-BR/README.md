@@ -197,4 +197,4 @@ Se travar em algum passo ou na compreensão do projeto e dos objetivos, envie um
 
 | Previous | Next |
 | :--- | ---: |
-| [← Korean]({{ site.baseurl }}{% link i18n/ko/README.md %}) | [Punjabi →]({{ site.baseurl }}{% link i18n/pu/README.md %}) |
+| [← Korean](https://sasanlabs.github.io/VulnerableApp/i18n/ko/README.html) | [Punjabi →](https://sasanlabs.github.io/VulnerableApp/i18n/pu/README.html) |
