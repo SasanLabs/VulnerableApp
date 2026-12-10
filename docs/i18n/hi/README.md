@@ -3,6 +3,9 @@ layout: default
 title: Hindi
 parent: Locale
 ---
+
+[अंग्रेज़ी](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [रूसी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [चीनी (सरलीकृत)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [हिन्दी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [पंजाबी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pu/README.md) | [कोरियाई](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [पुर्तगाली (ब्राज़ील)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md)
+
 # ![OWASP VulnerableApp](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Coloured/iconColoured.png) OWASP VulnerableApp
 
 ![OWASP Incubator](https://img.shields.io/badge/owasp-incubator-blue.svg) ![](https://img.shields.io/github/v/release/SasanLabs/VulnerableApp?style=flat) [![लाइसेंस](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) ![Gradle के साथ Java CI](https://github.com/SasanLabs/VulnerableApp/workflows/Java%20CI%20with%20Gradle/badge.svg) [![PRs का स्वागत है](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com) [![Docker Pulls](https://badgen.net/docker/pulls/sasanlabs/owasp-vulnerableapp?icon=docker&label=pulls)](https://hub.docker.com/r/sasanlabs/owasp-vulnerableapp/) [![codecov](https://codecov.io/gh/SasanLabs/VulnerableApp/graph/badge.svg?token=DTS3PA8WXZ)](https://codecov.io/gh/SasanLabs/VulnerableApp)
@@ -178,11 +181,3 @@ VulnerableApp एक comparator के साथ आता है जो स्�
 ### समस्या निवारण संदर्भ
 
 1. [SQL Injection Vulnerability का उपयोग करते हुए Reddit](https://www.reddit.com/r/hacking/comments/11wtf17/owasp_vulnerableappfacade_sql_injection/)
-
-### अन्य भाषाओं में Readme
-
-1. [रूसी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md)
-2. [चीनी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md)
-3. [हिन्दी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md)
-4. [पंजाबी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md)
-5. [कोरियाई](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md)
