@@ -18,6 +18,23 @@ reported that don't line up with any ground-truth row), and writes a JSON report
 
 ---
  
+## sqlmap
+
+The [sqlmap integration](sqlmap/README.md) scans every URL in the facade sitemap
+through the Docker facade with the newest version-numbered sqlmap tag.
+It discovers URLs from the sitemap, converts confirmed native JSON results,
+and submits them to the comparator. Its workflow retains raw
+evidence and treats failed or incomplete scans separately from completed
+negatives.
+
+### Latest results
+
+| Scanner | Results file                                                          |
+|---------|-----------------------------------------------------------------------|
+| sqlmap  | [`benchmarks/sqlmap/sqlmap-results.json`](sqlmap/sqlmap-results.json) |
+
+Results are auto-updated on `master` every week and on every manual workflow run.
+
 ## ZAP By Checkmarx
  
 ZAP is benchmarked against VulnerableApp in two modes — **Modern UI** (React
@@ -233,6 +250,46 @@ omitted, it defaults to `DAST` so existing payloads keep working.
 | `DAST` (default) | live `/scanner/dast` endpoint               | `url`, `type`                                |
 | `SAST`           | `/scanner/sast` (from `expectedIssues.csv`) | `filePath`, `line`, plus `cwe` and/or `type` |
 
+## DAST ground-truth schema
+
+This schema applies to each row returned by `GET /scanner/dast` as
+applications adopt it.
+
+| Field | Contract |
+|-------|----------|
+| `cweIds` | Always present. JSON array of unique positive CWE integers, sorted in ascending numeric order. |
+| `wascIds` | Always present. JSON array of unique positive WASC integers, sorted in ascending numeric order. |
+| `vulnerabilityTypes` | Keep the existing field and values until consumers have migrated. |
+| `protocol` | Always present as `"HTTP"` or `"WS"`. Preserve the endpoint's protocol. |
+
+Derive both ID arrays from the application's existing vulnerability metadata
+(`VulnerabilityType` in Java). Combine the IDs for all types in the row,
+omitting missing mappings and non-positive IDs such as `0` and `-1`. Use
+`[]` when a field has no valid IDs. Serialize IDs as numbers, for example
+`79`. Deduplicate each array independently. The two arrays have no positional
+relationship, so their indexes cannot be used to pair a CWE with a WASC.
+
+The following example has two XSS types with the same IDs. File upload
+contributes CWE `434` and has no WASC mapping.
+
+```json
+{
+  "url": "https://example.test/VulnerableApp/example",
+  "variant": "UNSECURE",
+  "method": "POST",
+  "protocol": "HTTP",
+  "vulnerabilityTypes": ["UNRESTRICTED_FILE_UPLOAD", "PERSISTENT_XSS", "REFLECTED_XSS", "PATH_TRAVERSAL"],
+  "cweIds": [22, 79, 434],
+  "wascIds": [8, 33]
+}
+```
+
+The Java and PHP applications share this row format. PHP converts its stored
+string IDs to integers and uses `"HTTP"` for its HTTP endpoints. The facade
+groups responses by application and passes through the fields each application
+returns. During rollout, a legacy row can omit the new fields. An empty array
+from an updated application means the row has no mapping for that ID system.
+
 ## DAST input format
 
 ```json
@@ -370,9 +427,24 @@ the exact `Line` match.
 A row never points at an annotation, including any line a multi-line
 annotation spans, a comment, a blank line or a brace, and a row with a
 `LineCount` above `1` also ends on a line of code inside the file.
-`ExpectedIssuesAlignmentTest` fails the build when a row breaks either rule,
-which is what happens when a vulnerable class is edited and its rows are not
-moved with it.
+`ExpectedIssuesAlignmentTest` fails the build when a row breaks either rule.
+
+### SAST locations in pull requests
+
+The **SAST Ground Truth** check compares the CSV and its source files at the
+PR's merge base and head. If it reports that a source line moved, update
+`Line` in the CSV to the reported location. A CSV-only location correction
+produces a warning so reviewers can check the new location.
+
+If the check asks for manual verification, review the source and CSV diff at
+the reported file and original line. The entry or source may have been
+removed, or the diff may no longer identify the original line reliably.
+
+To run the check locally, pass the PR's base and head refs:
+
+```bash
+python3 scripts/check_sast_ground_truth.py origin/master HEAD
+```
 
 ### SAST matching rules
 

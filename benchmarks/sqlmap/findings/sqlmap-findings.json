@@ -1,0 +1,36 @@
+{
+  "tool": "sqlmap",
+  "scanType": "DAST",
+  "findings": [
+    {
+      "url": "http://127.0.0.1/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_1",
+      "method": "GET",
+      "cwe": "CWE-89"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_2",
+      "method": "GET",
+      "cwe": "CWE-89"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_1",
+      "method": "GET",
+      "cwe": "CWE-89"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_2",
+      "method": "GET",
+      "cwe": "CWE-89"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_1",
+      "method": "GET",
+      "cwe": "CWE-89"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_2",
+      "method": "GET",
+      "cwe": "CWE-89"
+    }
+  ]
+}
