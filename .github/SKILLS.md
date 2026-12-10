@@ -18,7 +18,7 @@ This document describes the project-specific skills that contributors and AI cod
 
 ## 3. Java Development
 
-- Understand the existing Java and Spring Boot application structure.
+- Understand the existing Java and Spring Boot application structure, described in the [Design Documentation](../docs/DesignDocumentation.md).
 - Follow the project's existing coding patterns.
 - Keep changes focused and avoid unnecessary complexity.
 - Add or update tests when required by the change.
@@ -32,7 +32,7 @@ Use the project's existing Gradle commands to validate changes.
 - Run tests using `./gradlew test`.
 - Run the complete build using `./gradlew clean build`.
 
-For targeted testing, use the appropriate Gradle test options documented in the project.
+To run one test class, use `./gradlew test --tests '<TestClassName>'`.
 
 Do not report a test as successful unless it has actually been executed.
 
