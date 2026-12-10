@@ -148,10 +148,11 @@ def _cwe_tags_from_info_tags(raw_tags: object) -> list[str]:
 
 
 def _clean_url(raw_url: str) -> str:
-    """Strip query strings, fragments, matrix parameters, and trailing slashes."""
+    """Strip leading slashes before http(s)://, query strings, fragments, matrix params, and trailing slashes."""
     if not raw_url:
         return ""
-    cleaned = re.sub(r";[^/?#]*", "", raw_url.strip())
+    cleaned = re.sub(r"^/+(?=https?://)", "", raw_url.strip())
+    cleaned = re.sub(r";[^/?#]*", "", cleaned)
     cleaned = cleaned.split("?", 1)[0].split("#", 1)[0].strip()
     if len(cleaned) > 1 and cleaned.endswith("/"):
         cleaned = cleaned.rstrip("/")

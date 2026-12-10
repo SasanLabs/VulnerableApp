@@ -109,6 +109,10 @@ def test_clean_url_strips_query_fragment_and_trailing_slash():
         _clean_url("http://127.0.0.1:9090/VulnerableApp/PathTraversal/LEVEL_1/?id=1#frag")
         == "http://127.0.0.1:9090/VulnerableApp/PathTraversal/LEVEL_1"
     )
+    assert (
+        _clean_url("/http://VulnerableApp-facade/VulnerableApp/CommandInjection/LEVEL_1?ipaddress=127.0.0.1")
+        == "http://VulnerableApp-facade/VulnerableApp/CommandInjection/LEVEL_1"
+    )
     assert _clean_url("/SQLInjection/LEVEL_1/") == "/SQLInjection/LEVEL_1"
 
 
