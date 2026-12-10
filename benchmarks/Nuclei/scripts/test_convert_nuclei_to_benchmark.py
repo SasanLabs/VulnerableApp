@@ -337,6 +337,26 @@ def test_parse_sitemap_falls_back_to_generic_seed_for_unmapped_endpoints():
     assert set(params.keys()) == {"id", "name", "query", "url", "returnTo"}
 
 
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/VulnerableApp/PathTraversal/LEVEL_1",
+        "/lab/PathTraversal/LEVEL_1",
+        "/PathTraversal/LEVEL_1",
+    ],
+)
+def test_parse_sitemap_resolves_controller_and_level_independent_of_context_prefix(path):
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url><loc>http://localhost:9090{path}</loc></url>
+    </urlset>"""
+    urls = parse_sitemap(xml)
+    assert len(urls) == 1
+    params = dict(parse_qsl(urlsplit(urls[0]).query))
+    assert set(params.keys()) == {"fileName"}
+    assert params["fileName"]
+
+
 def test_convert_prefers_url_over_matched_at_for_path_fuzzing():
     record = _record(
         template_id="lfi-path-fuzz",

@@ -64,12 +64,10 @@ LEVEL_SEED_OVERRIDES: dict[tuple[str, str], Optional[str]] = {
 def seed_for_path(path: str, fallback_seed: Optional[str] = DEFAULT_SEED_QUERY) -> Optional[str]:
     """Return the seed query string tailored to a VulnerableApp endpoint path."""
     parts = [segment for segment in path.strip("/").split("/") if segment]
-    if len(parts) >= 3 and parts[0] == "VulnerableApp":
-        controller, level = parts[1], parts[2]
-    elif len(parts) == 2:
-        controller, level = parts[0], parts[1]
-    else:
+    if len(parts) < 2:
         return fallback_seed
+
+    controller, level = parts[-2], parts[-1]
 
     if (controller, level) in LEVEL_SEED_OVERRIDES:
         return LEVEL_SEED_OVERRIDES[(controller, level)]
