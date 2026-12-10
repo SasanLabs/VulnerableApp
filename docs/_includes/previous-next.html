@@ -1,0 +1,126 @@
+{%- assign all_nav_pages = site.html_pages
+    | where_exp: "item", "item.title != nil"
+    | where_exp: "item", "item.nav_exclude != true" -%}
+
+{%- assign nav_sequence_pages = "" | split: "" -%}
+
+{%- comment -%}
+  Select one of the three independent documentation sequences.
+{%- endcomment -%}
+
+{%- if page.path contains "blogs/" -%}
+
+  {%- assign nav_sequence_pages = all_nav_pages
+      | where_exp: "item", "item.path contains 'blogs/'" -%}
+
+{%- elsif page.path contains "i18n/" -%}
+
+  {%- assign nav_sequence_pages = all_nav_pages
+      | where_exp: "item", "item.path contains 'i18n/'" -%}
+
+{%- else -%}
+
+  {%- for candidate in all_nav_pages -%}
+    {%- unless candidate.path contains "/" -%}
+      {%- assign nav_sequence_pages = nav_sequence_pages
+          | push: candidate -%}
+    {%- endunless -%}
+  {%- endfor -%}
+
+{%- endif -%}
+
+{%- comment -%}
+  Reuse the Just the Docs hierarchy and sorting logic.
+{%- endcomment -%}
+
+{%- assign nav_parenthood = nav_sequence_pages | group_by: "parent" -%}
+
+{%- assign nav_top_nodes = nav_parenthood
+    | where_exp: "item", "item.name == ''"
+    | map: "items"
+    | first -%}
+
+{%- assign nav_top_node_titles = nav_top_nodes | map: "title" -%}
+
+{%- include components/nav/sorted.html pages=nav_top_nodes -%}
+
+{%- assign previous_next_top_nodes = nav_sorted -%}
+{%- assign nav_empty_ancestors = "" | split: "" -%}
+
+{%- comment -%}
+  Collect top-level pages followed by their descendants.
+  Each URL is separated by a unique delimiter.
+{%- endcomment -%}
+
+{%- capture previous_next_sequence -%}
+  {%- for nav_node in previous_next_top_nodes -%}
+    {{- nav_node.url -}}|#|
+    {%- include previous-next-pages.html
+        node=nav_node
+        ancestors=nav_empty_ancestors -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- assign previous_next_urls = previous_next_sequence | split: "|#|" -%}
+
+{%- comment -%}
+  Liquid split removes trailing empty values, leaving only page URLs.
+{%- endcomment -%}
+
+{%- assign previous_next_size = previous_next_urls.size -%}
+
+{%- assign current_index = nil -%}
+
+{%- for nav_url in previous_next_urls -%}
+  {%- if nav_url == page.url -%}
+    {%- assign current_index = forloop.index0 -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign previous_page = nil -%}
+{%- assign next_page = nil -%}
+
+{%- if current_index != nil -%}
+
+  {%- if current_index > 0 -%}
+    {%- assign previous_index = current_index | minus: 1 -%}
+    {%- assign previous_url = previous_next_urls[previous_index] -%}
+    {%- assign previous_page = nav_sequence_pages
+        | where: "url", previous_url
+        | first -%}
+  {%- endif -%}
+
+  {%- assign next_index = current_index | plus: 1 -%}
+
+  {%- if next_index < previous_next_size -%}
+    {%- assign next_url = previous_next_urls[next_index] -%}
+    {%- assign next_page = nav_sequence_pages
+        | where: "url", next_url
+        | first -%}
+  {%- endif -%}
+
+  <nav class="previous-next-navigation" aria-label="Previous and next pages">
+
+    <div>
+      {%- if previous_page -%}
+        <span class="text-small">← Previous</span>
+        <br>
+        <a href="{{ previous_page.url | relative_url }}">
+          {{ previous_page.title | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="previous-next-navigation__next">
+      {%- if next_page -%}
+        <span class="text-small">Next →</span>
+        <br>
+        <a href="{{ next_page.url | relative_url }}">
+          {{ next_page.title | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+
+  </nav>
+
+{%- endif -%}
