@@ -3,6 +3,9 @@ layout: default
 title: Korean
 parent: Locale
 ---
+
+[영어](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [러시아어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [중국어(간체)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [힌디어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [펀자브어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pu/README.md) | [한국어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [포르투갈어(브라질)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md)
+
 # ![OWASP VulnerableApp](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Coloured/iconColoured.png) OWASP VulnerableApp
 
 ![OWASP Incubator](https://img.shields.io/badge/owasp-incubator-blue.svg) ![](https://img.shields.io/github/v/release/SasanLabs/VulnerableApp?style=flat) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) ![Java CI with Gradle](https://github.com/SasanLabs/VulnerableApp/workflows/Java%20CI%20with%20Gradle/badge.svg) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com) [![Docker Pulls](https://badgen.net/docker/pulls/sasanlabs/owasp-vulnerableapp?icon=docker&label=pulls)](https://hub.docker.com/r/sasanlabs/owasp-vulnerableapp/) [![codecov](https://codecov.io/gh/SasanLabs/VulnerableApp/graph/badge.svg?token=DTS3PA8WXZ)](https://codecov.io/gh/SasanLabs/VulnerableApp)
@@ -183,14 +186,6 @@ VulnerableApp은 스캐너가 찾아낸 결과를 프로젝트에 내장된 정�
 
 ### 트러블슈팅 관련 링크
 1. [Reddit: SQL 인젝션 취약점 활용 사례](https://www.reddit.com/r/hacking/comments/11wtf17/owasp_vulnerableappfacade_sql_injection/)
-
-### 다른 언어로 된 README
-
-1. [러시아어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md)
-2. [중국어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md)
-3. [힌디어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md)
-4. [펀자브어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pa/README.md)
-
 ---
 
 | Previous | Next |
