@@ -106,7 +106,7 @@
         <span class="text-small">← Previous</span>
         <br>
         <a href="{{ previous_page.url | relative_url }}">
-          {{ previous_page.title | escape }}
+          {{ previous_page.title | escape_once }}
         </a>
       {%- endif -%}
     </div>
@@ -116,7 +116,7 @@
         <span class="text-small">Next →</span>
         <br>
         <a href="{{ next_page.url | relative_url }}">
-          {{ next_page.title | escape }}
+          {{ next_page.title | escape_once }}
         </a>
       {%- endif -%}
     </div>
