@@ -259,10 +259,78 @@ def test_parse_sitemap_default_seed_query_includes_required_params():
     </urlset>"""
     urls = parse_sitemap(xml)
     assert len(urls) == 1
-    query = urlsplit(urls[0]).query
-    params = dict(parse_qsl(query))
-    assert set(params.keys()) >= {"id", "name", "query", "url", "returnTo", "fileName"}
+    params = dict(parse_qsl(urlsplit(urls[0]).query))
+    assert set(params.keys()) == {"fileName"}
     assert params["fileName"]
+
+
+@pytest.mark.parametrize(
+    ("path", "expected_keys"),
+    [
+        ("/VulnerableApp/CommandInjection/LEVEL_1", {"ipaddress"}),
+        ("/VulnerableApp/SSRFVulnerability/LEVEL_1", {"fileurl"}),
+        ("/VulnerableApp/XSSInImgTagAttribute/LEVEL_1", {"src"}),
+        ("/VulnerableApp/LDAPInjectionVulnerability/LEVEL_1", {"username"}),
+        ("/VulnerableApp/LDAPInjectionVulnerability/LEVEL_3", {"username", "password"}),
+        ("/VulnerableApp/AuthenticationVulnerability/LEVEL_1", {"username", "password"}),
+        ("/VulnerableApp/CachePoisoning/LEVEL_1", {"banner", "browserCache"}),
+        ("/VulnerableApp/CachePoisoning/LEVEL_4", {"browserCache"}),
+        ("/VulnerableApp/CachePoisoning/LEVEL_5", {"banner"}),
+        ("/VulnerableApp/CryptographicFailures/LEVEL_1", {"password"}),
+        ("/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_1", {"id"}),
+        ("/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_1", {"id"}),
+        ("/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_1", {"id"}),
+        ("/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_1", {"returnTo"}),
+        ("/VulnerableApp/IDORVulnerability/LEVEL_1", {"id"}),
+        ("/VulnerableApp/JWTVulnerability/LEVEL_1", {"JWT"}),
+        ("/VulnerableApp/JWTVulnerability/LEVEL_2", {"fetch"}),
+        ("/VulnerableApp/OTPVulnerability/LEVEL_1", {"email"}),
+        ("/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_1", {"comment"}),
+        ("/VulnerableApp/SessionManagementVulnerability/LEVEL_6", {"action"}),
+        ("/VulnerableApp/XSSWithHtmlTagInjection/LEVEL_1", {"query"}),
+    ],
+)
+def test_parse_sitemap_seeds_endpoint_specific_params_only(path, expected_keys):
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url><loc>http://localhost:9090{path}</loc></url>
+    </urlset>"""
+    urls = parse_sitemap(xml)
+    assert len(urls) == 1
+    params = dict(parse_qsl(urlsplit(urls[0]).query))
+    assert set(params.keys()) == expected_keys
+    assert all(params.values())
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/VulnerableApp/ClickjackingVulnerability/LEVEL_1",
+        "/VulnerableApp/IDORVulnerability/LEVEL_2",
+        "/VulnerableApp/InsecureDeserialization/LEVEL_1",
+        "/VulnerableApp/PasswordResetVulnerability/LEVEL_1",
+        "/VulnerableApp/SessionManagementVulnerability/LEVEL_1",
+        "/VulnerableApp/UnrestrictedFileUpload/LEVEL_1",
+        "/VulnerableApp/XXEVulnerability/LEVEL_1",
+    ],
+)
+def test_parse_sitemap_omits_query_params_for_non_query_endpoints(path):
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url><loc>http://localhost:9090{path}</loc></url>
+    </urlset>"""
+    urls = parse_sitemap(xml)
+    assert urls == [f"http://localhost:9090{path}"]
+
+
+def test_parse_sitemap_falls_back_to_generic_seed_for_unmapped_endpoints():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url><loc>http://localhost/VulnerableApp-jsp/LEVEL_1</loc></url>
+    </urlset>"""
+    urls = parse_sitemap(xml)
+    params = dict(parse_qsl(urlsplit(urls[0]).query))
+    assert set(params.keys()) == {"id", "name", "query", "url", "returnTo"}
 
 
 def test_convert_prefers_url_over_matched_at_for_path_fuzzing():

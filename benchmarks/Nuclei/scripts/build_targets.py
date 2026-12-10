@@ -18,11 +18,64 @@ from typing import Optional
 from urllib.parse import urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
 
-# Seed query parameters so Nuclei DAST fuzzing templates have parameter slots
-# to mutate on endpoints discovered from /sitemap.xml (which lists bare paths).
-DEFAULT_SEED_QUERY = (
-    "id=1&name=1&query=1&url=http://example.com&returnTo=http://example.com&fileName=1"
-)
+# Generic fallback query parameters for unmapped endpoints (e.g. sibling facade apps).
+DEFAULT_SEED_QUERY = "id=1&name=1&query=1&url=http://example.com&returnTo=http://example.com"
+
+# Per-controller query seeds matching the parameter(s) each controller reads.
+# None means the controller does not read query parameters (leave the URL bare).
+CONTROLLER_SEEDS: dict[str, Optional[str]] = {
+    "AuthenticationVulnerability": "username=user1&password=password",
+    "BlindSQLInjectionVulnerability": "id=1",
+    "CachePoisoning": "banner=test&browserCache=true",
+    "ClickjackingVulnerability": None,
+    "CommandInjection": "ipaddress=127.0.0.1",
+    "CryptographicFailures": "password=password",
+    "ErrorBasedSQLInjectionVulnerability": "id=1",
+    "Http3xxStatusCodeBasedInjection": "returnTo=http://example.com",
+    "IDORVulnerability": "id=1",
+    "InsecureDeserialization": None,
+    "JWTVulnerability": "fetch=false",
+    "LDAPInjectionVulnerability": "username=user1",
+    "OTPVulnerability": "email=user1@example.com",
+    "PasswordResetVulnerability": None,
+    "PathTraversal": "fileName=UserInfo.json",
+    "PersistentXSSInHTMLTagVulnerability": "comment=test",
+    "SSRFVulnerability": "fileurl=http://example.com",
+    "SessionManagementVulnerability": None,
+    "UnionBasedSQLInjectionVulnerability": "id=1",
+    "UnrestrictedFileUpload": None,
+    "XSSInImgTagAttribute": "src=/VulnerableApp/images/OWASP.png",
+    "XSSWithHtmlTagInjection": "query=1",
+    "XXEVulnerability": None,
+}
+
+LEVEL_SEED_OVERRIDES: dict[tuple[str, str], Optional[str]] = {
+    ("CachePoisoning", "LEVEL_4"): "browserCache=true",
+    ("CachePoisoning", "LEVEL_5"): "banner=test",
+    ("IDORVulnerability", "LEVEL_2"): None,
+    ("JWTVulnerability", "LEVEL_1"): "JWT=test",
+    ("LDAPInjectionVulnerability", "LEVEL_3"): "username=user1&password=password",
+    ("LDAPInjectionVulnerability", "LEVEL_5"): "username=user1&password=password",
+    ("LDAPInjectionVulnerability", "LEVEL_6"): "username=user1&password=password",
+    ("SessionManagementVulnerability", "LEVEL_6"): "action=login",
+}
+
+
+def seed_for_path(path: str, fallback_seed: Optional[str] = DEFAULT_SEED_QUERY) -> Optional[str]:
+    """Return the seed query string tailored to a VulnerableApp endpoint path."""
+    parts = [segment for segment in path.strip("/").split("/") if segment]
+    if len(parts) >= 3 and parts[0] == "VulnerableApp":
+        controller, level = parts[1], parts[2]
+    elif len(parts) == 2:
+        controller, level = parts[0], parts[1]
+    else:
+        return fallback_seed
+
+    if (controller, level) in LEVEL_SEED_OVERRIDES:
+        return LEVEL_SEED_OVERRIDES[(controller, level)]
+    if controller in CONTROLLER_SEEDS:
+        return CONTROLLER_SEEDS[controller]
+    return fallback_seed
 
 
 def parse_sitemap(
@@ -46,7 +99,12 @@ def parse_sitemap(
         netloc = replace_host.strip() if replace_host else parsed.netloc
         query = parsed.query
         if not query and seed_query:
-            query = seed_query
+            if seed_query == DEFAULT_SEED_QUERY:
+                resolved_seed = seed_for_path(parsed.path, DEFAULT_SEED_QUERY)
+                if resolved_seed:
+                    query = resolved_seed
+            else:
+                query = seed_query
 
         normalized = urlunsplit((parsed.scheme, netloc, parsed.path, query, ""))
         if normalized not in seen:
