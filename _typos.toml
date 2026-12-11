@@ -1,0 +1,29 @@
+# Typos runs on every pull request (.github/workflows/typos.yml). These paths are
+# excluded because they are translations or generated scanner reports, not English
+# prose: a hit there says nothing about the change under review.
+[files]
+extend-exclude = [
+    "src/main/resources/i18n/",
+    "docs/i18n/",
+    "benchmarks/",
+    "src/main/resources/static/",
+]
+
+[default]
+# Base64 JWT strings, attack payloads and token fragments are not prose.
+extend-ignore-re = [
+    "eyJ[A-Za-z0-9_.-]+",
+    "\\b[A-Za-z]*OTPs?[A-Za-z]*\\b",
+    "\\bIST\\b",
+    "\\bIz\\b",
+    "\\bNoy\\b",
+]
+
+# Names that are not misspellings in this project.
+[default.extend-words]
+"Parth" = "Parth"
+"Iz" = "Iz"
+"OT" = "OT"
+"Noy" = "Noy"
+"Instituto" = "Instituto"
+"Universite" = "Universite"

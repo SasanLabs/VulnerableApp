@@ -1,0 +1,21 @@
+name: Typos
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  typos:
+    name: Check spelling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Pinned to a release so a new typos version cannot turn this check red on
+      # its own. Settings live in _typos.toml.
+      - uses: crate-ci/typos@v1.53.0
+        with:
+          config: ./_typos.toml
