@@ -72,15 +72,15 @@ Il existe 2 façons d'exécuter le projet :
     **Remarque** : les étapes ci-dessus exécutent la dernière version non publiée de VulnerableApp. Si vous souhaitez exécuter la dernière version publiée, utilisez le tag Docker **latest**.
 2. Une autre façon d'exécuter VulnerableApp en tant qu'application vulnérable autonome consiste à :
     1. Accéder à la [section Releases](https://github.com/SasanLabs/VulnerableApp/releases) sur GitHub et télécharger le Jar de la dernière version publiée
-    2. Ouvrir le terminal et accéder au répertoire racine du projet
+    2. Déplacer le JAR téléchargé dans le répertoire racine du projet, puis ouvrir le terminal dans ce répertoire
     3. Exécuter la commande ```java -jar VulnerableApp-*```
     4. Ouvrir votre navigateur et accéder à `http://localhost:9090/VulnerableApp`. Vous obtiendrez l'interface utilisateur héritée (Legacy UI) de VulnerableApp.
 
 ## Construire le projet
 Il existe 2 façons de construire et d'utiliser ce projet :
 1. Comme une application Docker, qui permettra d'exécuter la VulnerableApplication complète. Pour exécuter l'application en mode Docker, suivez les étapes suivantes :
-    1. Construisez l'image Docker en exécutant `./gradlew jibDockerBuild`
-    2. Téléchargez [Docker-Compose](https://github.com/SasanLabs/VulnerableApp-facade/blob/main/docker-compose.yml) et exécutez `docker-compose up` dans le même répertoire
+    1. Construisez l'image Docker en exécutant `./gradlew jibDockerBuild` (tag `sasanlabs/owasp-vulnerableapp:unreleased`)
+    2. Exécutez `docker-compose -f docker-compose.local.yml up` dans le répertoire racine du projet
     3. Ouvrez votre navigateur et accédez à `http://localhost` : vous obtiendrez l'interface utilisateur de VulnerableApp.
 2. Comme une application Spring Boot, qui fonctionnera avec l'interface héritée (Legacy UI) ou l'API REST, mais offre l'avantage de pouvoir déboguer et résoudre les problèmes. C'est le moyen le plus simple :
     1. Importez le projet dans votre IDE préféré et exécutez-le
@@ -101,7 +101,7 @@ VulnerableApp-facade fournit une UI moderne pour VulnerableApp. Pour tester vos 
    - Sous Windows : `.\scripts\testWithModernUI.bat`
    - Sous Linux/Mac : `./scripts/testWithModernUI.sh`
 
-Ce script construit vos modifications locales sous la forme d'une image Docker (`sasanlabs/owasp-vulnerableapp:unreleased`) et démarre l'ensemble de la stack (y compris les services facade, jsp et php) à l'aide de `docker-compose.local.yml`.
+Ce script construit vos modifications locales sous la forme d'une image Docker (`sasanlabs/owasp-vulnerableapp:unreleased`) et démarre la pile locale (base app, facade et Mailpit) à l'aide de `docker-compose.local.yml`. Ce fichier ne définit pas les services JSP ni PHP, qui ne peuvent donc pas être testés avec cette pile.
 
 3. **Accédez à l'UI** : ouvrez votre navigateur et accédez à `http://localhost` pour voir l'UI moderne avec vos modifications.
 
@@ -139,7 +139,7 @@ Password: hacker
     2. [XSS réfléchie](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected)
 8. [XXE](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/xxe)
 9. [Redirection ouverte](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/openRedirect)
-    1. [Basée sur le code de statut HTTP 3xx](https://github.com/SasanLabs/VulnerableApp/blob/master/src/main/java/org/sasanlabs/service/vulnerability/urlRedirection/Http3xxStatusCodeBasedInjection.java)
+    1. [Basée sur le code de statut HTTP 3xx](https://github.com/SasanLabs/VulnerableApp/blob/master/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java)
 10. [SSRF](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/ssrf)
 11. [IDOR](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/idor)
 12. [Clickjacking](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/clickjacking)
