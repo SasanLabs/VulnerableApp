@@ -4,7 +4,7 @@ title: Home
 nav_order: 1
 ---
 
-[English](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [Русский](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [简体中文](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [हिन्दी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [ਪੰਜਾਬੀ](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pu/README.md) | [한국어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [Português (Brasil)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md)
+[English](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [Русский](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [简体中文](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [हिन्दी](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [ਪੰਜਾਬੀ](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pu/README.md) | [한국어](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [Português (Brasil)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md) | [Français](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/fr/README.md)
 
 # ![OWASP VulnerableApp](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Coloured/iconColoured.png) OWASP VulnerableApp
 
