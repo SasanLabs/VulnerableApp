@@ -85,6 +85,7 @@ Thanks to these wonderful people 🎉
       <td align="center" valign="top" width="14.28%"><a href="https://mohitvasnani.vercel.app/"><img src="https://avatars.githubusercontent.com/u/93305046?v=4&size=100" width="100px" height="100px" alt="Mohitvasnani"/><br /><sub><b>Mohitvasnani</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=Mohitvasnani" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/youssefnabil2030"><img src="https://avatars.githubusercontent.com/u/146959536?v=4&size=100" width="100px" height="100px" alt="Youssef Nabil"/><br /><sub><b>Youssef Nabil</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=youssefnabil2030" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/ile123"><img src="https://avatars.githubusercontent.com/u/74355346?v=4&size=100" width="100px" height="100px" alt="Ilario Batistic"/><br /><sub><b>Ilario Batistic</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=ile123" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://vascobranco.com/"><img src="https://avatars.githubusercontent.com/u/306218001?v=4&size=100" width="100px" height="100px" alt="Vasco Branco"/><br /><sub><b>Vasco Branco</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=vasco-branco06" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
