@@ -558,6 +558,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "vasco-branco06",
+      "name": "Vasco Branco",
+      "avatar_url": "https://avatars.githubusercontent.com/u/306218001?v=4",
+      "profile": "https://vascobranco.com/",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7,
