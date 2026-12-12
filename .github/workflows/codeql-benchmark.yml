@@ -77,7 +77,7 @@ jobs:
       #    the image built above and pulls the other services
       # ------------------------------------------------------------------
       - name: Start VulnerableApp
-        run: docker compose -f docker-compose.without_llm.yml up -d
+        run: docker compose -f docker/compose/docker-compose.without_llm.yml up -d
 
 
       # ------------------------------------------------------------------
@@ -259,7 +259,7 @@ jobs:
         if: always()
         run: |
           mkdir -p codeql-artifacts
-          docker compose -f docker-compose.without_llm.yml logs --no-color > codeql-artifacts/vulnerableapp.log 2>&1 || true
+          docker compose -f docker/compose/docker-compose.without_llm.yml logs --no-color > codeql-artifacts/vulnerableapp.log 2>&1 || true
 
       - name: Upload scan artifacts
         if: always()

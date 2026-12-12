@@ -25,7 +25,7 @@ services:
     image: sasanlabs/owasp-vulnerableapp-facade:latest
     restart: unless-stopped
     volumes:
-      - ./templates:/etc/nginx/templates:ro
+      - ../../templates:/etc/nginx/templates:ro
     ports:
       - "0.0.0.0:80:80"
     environment:
