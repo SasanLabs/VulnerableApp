@@ -1,0 +1,192 @@
+name: Nuclei Benchmark
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'benchmarks/Nuclei/**'
+      - '.github/workflows/nuclei-benchmark.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  report-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Run Nuclei benchmark script tests
+        run: python3 -m pytest benchmarks/Nuclei/scripts/ -v
+
+  nuclei-benchmark:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: report-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Start VulnerableApp Stack
+        run: |
+          docker compose -f docker-compose.without_llm.yml up -d
+          for i in {1..40}; do
+            if curl -sf http://127.0.0.1/VulnerableApp/scanner/dast >/dev/null \
+              && curl -sf http://127.0.0.1/sitemap.xml >/dev/null; then
+              echo "VulnerableApp is ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "App failed to start"
+          docker compose -f docker-compose.without_llm.yml logs --no-color
+          exit 1
+
+      - name: Resolve Docker Network
+        run: |
+          CONTAINER_ID=$(docker compose -f docker-compose.without_llm.yml ps -q | head -1)
+          NETWORK=$(docker inspect "$CONTAINER_ID" \
+            --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
+          echo "NETWORK=$NETWORK" >> "$GITHUB_ENV"
+
+      - name: Build target list from sitemap
+        run: |
+          mkdir -p benchmarks/Nuclei/.scan
+          curl -fsS http://127.0.0.1/sitemap.xml -o benchmarks/Nuclei/.scan/sitemap.xml
+          python3 benchmarks/Nuclei/scripts/build_targets.py \
+            --sitemap benchmarks/Nuclei/.scan/sitemap.xml \
+            --output  benchmarks/Nuclei/.scan/targets.txt \
+            --replace-host VulnerableApp-facade
+
+      - name: Checkout Nuclei templates
+        run: |
+          rm -rf "$RUNNER_TEMP/nuclei-templates"
+          git clone --depth 1 --branch v10.5.4 https://github.com/projectdiscovery/nuclei-templates.git "$RUNNER_TEMP/nuclei-templates"
+          git -C "$RUNNER_TEMP/nuclei-templates" rev-parse HEAD > benchmarks/Nuclei/.scan/templates-revision.txt
+
+      - name: Run Nuclei scan
+        run: |
+          docker pull projectdiscovery/nuclei:v3.11.1
+          docker run --rm projectdiscovery/nuclei:v3.11.1 -version || true
+          docker run --rm \
+            --network "$NETWORK" \
+            -v "$(pwd)/benchmarks/Nuclei/.scan:/nuclei-out:rw" \
+            -v "$RUNNER_TEMP/nuclei-templates:/nuclei-templates:ro" \
+            projectdiscovery/nuclei:v3.11.1 \
+            -no-stdin -duc -ni -nmhe -dast -fuzz-param-frequency 1000 \
+            -l /nuclei-out/targets.txt \
+            -t /nuclei-templates/dast/vulnerabilities/ \
+            -etags csp-bypass,headless \
+            -jsonl -o /nuclei-out/nuclei-raw.jsonl
+
+          if [ ! -f benchmarks/Nuclei/.scan/nuclei-raw.jsonl ]; then
+            echo "ERROR: Nuclei did not produce nuclei-raw.jsonl" >&2
+            exit 1
+          fi
+          wc -l benchmarks/Nuclei/.scan/nuclei-raw.jsonl
+
+      - name: Convert Nuclei report
+        run: |
+          python3 benchmarks/Nuclei/scripts/convert_nuclei_to_benchmark.py \
+            --input  benchmarks/Nuclei/.scan/nuclei-raw.jsonl \
+            --output benchmarks/Nuclei/findings/nuclei-findings.json
+
+      - name: Submit to benchmark endpoint
+        run: |
+          curl -s --fail-with-body --show-error \
+            -X POST http://127.0.0.1/VulnerableApp/scanner/benchmark \
+            -H "Content-Type: application/json" \
+            -d @benchmarks/Nuclei/findings/nuclei-findings.json \
+            -o benchmarks/Nuclei/nuclei-results.json
+
+          python3 - <<'PY'
+          import json
+          data = json.load(open("benchmarks/Nuclei/nuclei-results.json", encoding="utf-8"))
+          print(f"Tool:           {data.get('tool')}")
+          print(f"Coverage:       {data.get('coverage', 0):.2f}%")
+          print(f"Total Expected: {data.get('totalExpected')}")
+          print(f"Detected:       {data.get('detected')}")
+          print(f"Missed:         {data.get('missed')}")
+          print(f"Unmatched:      {data.get('unmatched')}")
+          PY
+
+      - name: Commit benchmark results
+        if: github.ref == 'refs/heads/master' && github.repository == 'SasanLabs/VulnerableApp'
+        env:
+          TOKEN: ${{ secrets.GH_TRAFFIC_TOKEN }}
+        run: |
+          set -e
+          if [ -z "$TOKEN" ]; then
+            echo "GH_TRAFFIC_TOKEN not configured; skipping push."
+            exit 0
+          fi
+
+          git config user.name "preetkaran20"
+          git config user.email "preetkaran20@gmail.com"
+          git add benchmarks/Nuclei/nuclei-results.json benchmarks/Nuclei/findings/nuclei-findings.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+
+          git commit -m "chore: update Nuclei benchmark results [$(date -u '+%Y-%m-%d')]"
+          success=false
+          for i in {1..5}; do
+            echo "Push attempt $i..."
+            if git pull --rebase origin master && git push "https://preetkaran20:${TOKEN}@github.com/SasanLabs/VulnerableApp.git" HEAD:master; then
+              success=true
+              break
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+
+          if [ "$success" != "true" ]; then
+            echo "Failed to push after 5 attempts."
+            exit 1
+          fi
+
+      - name: Stop containers
+        if: always()
+        run: docker compose -f docker-compose.without_llm.yml down -v --remove-orphans
+
+      - name: Upload scan artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuclei-benchmark-${{ github.run_id }}
+          include-hidden-files: true
+          path: |
+            benchmarks/Nuclei/.scan/
+            benchmarks/Nuclei/findings/nuclei-findings.json
+            benchmarks/Nuclei/nuclei-results.json
+          retention-days: 30
