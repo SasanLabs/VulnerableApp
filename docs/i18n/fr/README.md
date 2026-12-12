@@ -26,7 +26,7 @@ Contrairement aux applications vulnérables traditionnelles, VulnerableApp est c
 - 🧪 un comportement déterministe des vulnérabilités permettant des résultats de scan répétables
 - 🧠 un outil conçu pour les ingénieurs en sécurité, les chercheurs et les enseignants
 
-![Entire architecture stack](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/sasanlabs.png)
+![Entire architecture stack](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Sasanlabs/english.png)
 
 
 ### VulnerableApp vous aide à :
@@ -82,7 +82,8 @@ Il existe 2 façons de construire et d'utiliser ce projet :
     1. Construisez l'image Docker en exécutant `./gradlew jibDockerBuild` (tag `sasanlabs/owasp-vulnerableapp:unreleased`)
     2. Exécutez `docker-compose -f docker-compose.local.yml up` dans le répertoire racine du projet
     3. Ouvrez votre navigateur et accédez à `http://localhost` : vous obtiendrez l'interface utilisateur de VulnerableApp.
-    **Note** : `docker-compose.local.yml` ne définit pas les services JSP ni PHP, qui ne peuvent donc pas être testés avec cette pile.
+
+    **Remarque** : `docker-compose.local.yml` ne définit pas les services JSP ni PHP, qui ne peuvent donc pas être testés avec cette pile.
 2. Comme une application Spring Boot, qui fonctionnera avec l'interface héritée (Legacy UI) ou l'API REST, mais offre l'avantage de pouvoir déboguer et résoudre les problèmes. C'est le moyen le plus simple :
     1. Importez le projet dans votre IDE préféré et exécutez-le
     2. Ouvrez votre navigateur et accédez à : `http://localhost:9090/VulnerableApp` pour utiliser l'interface héritée (Legacy UI) de VulnerableApp afin de déboguer et de tester.
