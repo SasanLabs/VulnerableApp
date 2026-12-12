@@ -1,14 +1,9 @@
 <div id="MetaTagBasedInjection">
 	<div>
-		Interaction between frontend and backend is done using Ajax calls and
-		this generic structure applies everywhere across Owasp VulnerableApp.
-		Because of that all the http status code or header based redirects
-		doesn't work out of the box and hence we had not implemented it. 
-		<br /> <br />
-		For Vulnerability scanning tools this might not be an issue as
-		scanning tools can work on Api calls but to illustrate this attack to
-		students/security enthusiasts we have provided a way to do the same.
-		Please Visit URL: <a id="placeholder"></a>
+		Challenge content in OWASP VulnerableApp is loaded with Ajax calls, and
+		a browser only follows a meta refresh in a document it opened itself, not in an
+		Ajax response. So open the endpoint directly to see the redirect:
+		<a id="placeholder" target="_blank" rel="noopener"></a>
 		<br /><br /> To think on why redirection using meta tag is required or in other words the usecase 
 		of url redirection functionality, consider a website which is having a functionality to show the 
 		progress/status of any background job and to achieve this website is refreshing the web page 
