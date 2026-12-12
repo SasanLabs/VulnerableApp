@@ -16,9 +16,9 @@ extend-exclude = [
     "*.avif",
     "*.ico",
     "*.webp",
-    # Non-English documentation and resource bundles.
-    "benchmarks/**",
+    # Generated JAXB sources.
     "src/main/java/org/sasanlabs/service/vulnerability/xxe/bean/**",
+    # Non-English documentation and resource bundles.
     "docs/i18n/**",
     "src/main/resources/i18n/messages_*.properties",
     "!src/main/resources/i18n/messages_en_US.properties",
