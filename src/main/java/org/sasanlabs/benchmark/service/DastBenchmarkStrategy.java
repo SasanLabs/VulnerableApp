@@ -13,75 +13,56 @@ import java.util.Map;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.sasanlabs.beans.ScannerResponseBean;
 import org.sasanlabs.benchmark.model.BenchmarkResult;
+import org.sasanlabs.benchmark.model.DastGroundTruthEntry;
 import org.sasanlabs.benchmark.model.Finding;
 import org.sasanlabs.benchmark.model.ScannerFindings;
 import org.sasanlabs.internal.utility.Protocol;
+import org.sasanlabs.internal.utility.Variant;
 import org.sasanlabs.vulnerability.types.VulnerabilityType;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestClientException;
-import org.springframework.web.client.RestTemplate;
 
 /**
- * Compares scanner findings against VulnerableApp's DAST ground truth (fetched from the {@code
- * /scanner/dast} HTTP endpoint) and produces coverage / missed / unmatched metrics.
- *
- * <p>The ground-truth source is an HTTP URL rather than an in-process bean so the comparator works
- * unchanged when VulnerableApp is composed behind VulnerableApp-facade with other backing apps —
- * point the property at the facade's aggregated endpoint and coverage reflects the full attack
- * surface.
- *
- * <p>Matching is set-based and tolerant to scanner-specific vocabularies: a scanner finding matches
- * a ground-truth row when the URL agrees AND <em>any one of</em> the type-name, CWE, or WASC axes
- * agrees. Scanners that don't speak {@link VulnerabilityType} names (most of them) can therefore
- * still be graded by emitting a CWE or WASC ID alongside their finding.
+ * Scores DAST findings by URL, method, and any matching type, CWE, or WASC axis.
  *
  * <p>The ground truth says whether each entry is HTTP or WebSocket. HTTP entries are keyed by URL
  * and request method; WebSocket entries are keyed by URL alone, because a WebSocket level is always
  * opened with a GET handshake and that method says nothing about which frames were tested.
- *
- * <p>Only {@code UNSECURE} ground-truth entries count toward expected — a scanner finding against a
- * {@code SECURE} URL is treated as unmatched (out of scope rather than a true false positive, since
- * hardening / SSL-style alerts on a SECURE URL aren't modelled here as vulnerabilities).
  */
 @Service
 public class DastBenchmarkStrategy implements BenchmarkStrategy {
 
     private static final Logger LOGGER = LogManager.getLogger(DastBenchmarkStrategy.class);
 
-    private static final String UNSECURE_VARIANT = "UNSECURE";
     private static final String KEY_SEPARATOR = "::";
     private static final String AXIS_TYPE = "TYPE";
     private static final String AXIS_CWE = "CWE";
     private static final String AXIS_WASC = "WASC";
     private static final String METHOD_ANY = "ANY";
+    private static final String CWE_PREFIX = "CWE-";
 
-    private final RestTemplate restTemplate;
-    private final String groundTruthUrl;
-
-    /**
-     * The context path this instance is served under, used to reduce scanner findings and
-     * ground-truth entries to a common key. Read from configuration rather than hardcoded: {@code
-     * benchmark.dast.ground-truth.url} already follows {@code server.servlet.context-path}, so a
-     * fixed value here would disagree with the very URLs it is comparing. Empty for a root
-     * deployment, which strips nothing.
-     */
+    private final BenchmarkGroundTruthProvider groundTruthProvider;
     private final String contextPath;
 
     public DastBenchmarkStrategy(
-            RestTemplate restTemplate,
-            @Value("${benchmark.dast.ground-truth.url}") String groundTruthUrl,
+            BenchmarkGroundTruthProvider groundTruthProvider,
             @Value("${server.servlet.context-path:}") String contextPath) {
-        this.restTemplate = restTemplate;
-        this.groundTruthUrl = groundTruthUrl;
+        this.groundTruthProvider = groundTruthProvider;
         this.contextPath = contextPath;
     }
 
     @Override
     public BenchmarkResult compare(ScannerFindings input) throws IOException {
-        List<ScannerResponseBean> groundTruth = fetchGroundTruth();
+        return ApplicationBenchmark.compare(
+                input,
+                groundTruthProvider.loadDast(),
+                contextPath,
+                DastGroundTruthEntry::getUrl,
+                this::score);
+    }
+
+    private BenchmarkResult score(ScannerFindings input, List<DastGroundTruthEntry> groundTruth) {
 
         List<Finding> expectedRows = new ArrayList<>();
         Map<String, Set<Integer>> keyToExpected = buildExpectedIndex(groundTruth, expectedRows);
@@ -162,72 +143,126 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
                 unmatchedItems);
     }
 
-    private List<ScannerResponseBean> fetchGroundTruth() throws IOException {
-        try {
-            ScannerResponseBean[] response =
-                    restTemplate.getForObject(groundTruthUrl, ScannerResponseBean[].class);
-            return (response == null) ? Collections.emptyList() : Arrays.asList(response);
-        } catch (RestClientException rce) {
-            throw new IOException("Failed to fetch DAST ground truth from " + groundTruthUrl, rce);
-        }
-    }
-
     private Map<String, Set<Integer>> buildExpectedIndex(
-            List<ScannerResponseBean> groundTruth, List<Finding> rowsOut) {
+            List<DastGroundTruthEntry> groundTruth, List<Finding> rowsOut) {
         Map<String, Set<Integer>> keyToRows = new LinkedHashMap<>();
         Set<String> seenRowSignatures = new HashSet<>();
-        for (ScannerResponseBean entry : groundTruth) {
-            if (!UNSECURE_VARIANT.equalsIgnoreCase(entry.getVariant())) {
+        for (DastGroundTruthEntry entry : groundTruth) {
+            if (entry.getVariant() != Variant.UNSECURE) {
                 continue;
             }
             String url = normalizeUrl(entry.getUrl(), contextPath);
+            // A null method marks a WebSocket row; HTTP rows without a method carry METHOD_ANY.
+            String rawMethod =
+                    (entry.getMethod() != null && !entry.getMethod().trim().isEmpty())
+                            ? entry.getMethod().trim().toUpperCase(Locale.ROOT)
+                            : METHOD_ANY;
             String method =
-                    Protocol.orDefault(entry.getProtocol())
-                            .getMethodIfApplicable(
-                                    (entry.getRequestMethod() != null)
-                                            ? entry.getRequestMethod().name()
-                                            : METHOD_ANY);
-            List<VulnerabilityType> types = entry.getVulnerabilityTypes();
-            if (types == null) {
+                    Protocol.orDefault(entry.getProtocol()).getMethodIfApplicable(rawMethod);
+            List<String> types = entry.getVulnerabilityTypes();
+            if (types == null || types.isEmpty()) {
                 continue;
             }
-            for (VulnerabilityType type : types) {
-                String rowSignature = keyPrefix(url, method) + type.name();
+            List<Integer> entryCweIds = positiveIds(entry.getCweIds());
+            List<Integer> entryWascIds = positiveIds(entry.getWascIds());
+            boolean multiType = types.size() > 1;
+            for (String rawType : types) {
+                String trimmedType = rawType.trim();
+                VulnerabilityType known = findKnownType(trimmedType);
+                String displayType = known != null ? known.name() : trimmedType;
+                String normalizedType = displayType.toUpperCase(Locale.ROOT);
+                String rowSignature = keyPrefix(url, method) + normalizedType;
                 if (!seenRowSignatures.add(rowSignature)) {
                     continue;
                 }
+                List<Integer> rowCweIds =
+                        resolveAxisIds(
+                                entryCweIds,
+                                multiType,
+                                known != null,
+                                known == null ? null : known.getCweID());
+                List<Integer> rowWascIds =
+                        resolveAxisIds(
+                                entryWascIds,
+                                multiType,
+                                known != null,
+                                known == null ? null : known.getWascID());
+                String firstCwe = rowCweIds.isEmpty() ? null : CWE_PREFIX + rowCweIds.get(0);
+                String firstWasc = rowWascIds.isEmpty() ? null : rowWascIds.get(0).toString();
                 int rowIndex = rowsOut.size();
-                rowsOut.add(buildExpectedFinding(url, type, method));
-                addAxisKeys(keyToRows, rowIndex, url, method, type);
+                rowsOut.add(new Finding(url, displayType, null, null, firstCwe, firstWasc, method));
+                addExpectedAxisKeys(
+                        keyToRows, rowIndex, url, method, normalizedType, rowCweIds, rowWascIds);
                 if (method != null) {
-                    addAxisKeys(keyToRows, rowIndex, url, METHOD_ANY, type);
+                    addExpectedAxisKeys(
+                            keyToRows,
+                            rowIndex,
+                            url,
+                            METHOD_ANY,
+                            normalizedType,
+                            rowCweIds,
+                            rowWascIds);
                 }
             }
         }
         return keyToRows;
     }
 
-    private static void addAxisKeys(
+    private static VulnerabilityType findKnownType(String typeName) {
+        try {
+            return VulnerabilityType.valueOf(typeName.toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException unknownType) {
+            return null;
+        }
+    }
+
+    private static List<Integer> positiveIds(List<Integer> ids) {
+        if (ids == null) {
+            return null;
+        }
+        Set<Integer> filtered = new LinkedHashSet<>();
+        for (Integer id : ids) {
+            if (id != null && id > 0) {
+                filtered.add(id);
+            }
+        }
+        return new ArrayList<>(filtered);
+    }
+
+    private static List<Integer> resolveAxisIds(
+            List<Integer> entryIds, boolean multiType, boolean knownType, Integer enumId) {
+        Integer positiveEnumId = (enumId != null && enumId > 0) ? enumId : null;
+        if (entryIds == null) {
+            return positiveEnumId == null
+                    ? Collections.emptyList()
+                    : Collections.singletonList(positiveEnumId);
+        }
+        if (multiType && knownType) {
+            if (positiveEnumId == null) {
+                return Collections.emptyList();
+            }
+            return entryIds.contains(positiveEnumId)
+                    ? Collections.singletonList(positiveEnumId)
+                    : Collections.emptyList();
+        }
+        return entryIds;
+    }
+
+    private static void addExpectedAxisKeys(
             Map<String, Set<Integer>> keyToRows,
             int rowIndex,
             String url,
             String method,
-            VulnerabilityType type) {
-        addKey(keyToRows, typeKey(url, method, type.name()), rowIndex);
-        Integer cweId = type.getCweID();
-        if (cweId != null && cweId > 0) {
+            String type,
+            List<Integer> cweIds,
+            List<Integer> wascIds) {
+        addKey(keyToRows, typeKey(url, method, type), rowIndex);
+        for (Integer cweId : cweIds) {
             addKey(keyToRows, cweKey(url, method, cweId.toString()), rowIndex);
         }
-        Integer wascId = type.getWascID();
-        if (wascId != null && wascId > 0) {
+        for (Integer wascId : wascIds) {
             addKey(keyToRows, wascKey(url, method, wascId.toString()), rowIndex);
         }
-    }
-
-    private static Finding buildExpectedFinding(String url, VulnerabilityType type, String method) {
-        String cwe = (type.getCweID() != null) ? "CWE-" + type.getCweID() : null;
-        String wasc = (type.getWascID() != null) ? type.getWascID().toString() : null;
-        return new Finding(url, type.name(), null, null, cwe, wasc, method);
     }
 
     /**
@@ -240,15 +275,15 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
                         ? finding.getMethod().trim().toUpperCase(Locale.ROOT)
                         : METHOD_ANY;
         List<String> keys = new ArrayList<>(6);
+        String cwe = normalizeNumericId(finding.getCwe());
+        String wasc = normalizeNumericId(finding.getWascId());
         for (String keyMethod : Arrays.asList(method, null)) {
             if (finding.getType() != null && !finding.getType().trim().isEmpty()) {
                 keys.add(typeKey(url, keyMethod, finding.getType()));
             }
-            String cwe = normalizeNumericId(finding.getCwe());
             if (!cwe.isEmpty()) {
                 keys.add(cweKey(url, keyMethod, cwe));
             }
-            String wasc = normalizeNumericId(finding.getWascId());
             if (!wasc.isEmpty()) {
                 keys.add(wascKey(url, keyMethod, wasc));
             }

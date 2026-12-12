@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.Mockito.when;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -17,6 +18,7 @@ import org.sasanlabs.benchmark.model.ExpectedIssue;
 import org.sasanlabs.benchmark.model.Finding;
 import org.sasanlabs.benchmark.model.ScanType;
 import org.sasanlabs.benchmark.model.ScannerFindings;
+import org.springframework.web.client.RestTemplate;
 
 @ExtendWith(MockitoExtension.class)
 class SastBenchmarkStrategyTest {
@@ -34,7 +36,16 @@ class SastBenchmarkStrategyTest {
 
     @BeforeEach
     void setUp() {
-        strategy = new SastBenchmarkStrategy(provider);
+        strategy =
+                new SastBenchmarkStrategy(
+                        new BenchmarkGroundTruthProvider(
+                                new RestTemplate(),
+                                provider,
+                                new ObjectMapper(),
+                                "http://local/scanner/dast",
+                                "http://local/scanner/dast",
+                                "",
+                                "VulnerableApp"));
     }
 
     @Test
