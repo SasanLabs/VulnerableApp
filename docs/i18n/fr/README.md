@@ -26,7 +26,7 @@ Contrairement aux applications vulnérables traditionnelles, VulnerableApp est c
 - 🧪 un comportement déterministe des vulnérabilités permettant des résultats de scan répétables
 - 🧠 un outil conçu pour les ingénieurs en sécurité, les chercheurs et les enseignants
 
-![Pile d'architecture complète](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/logos/Sasanlabs/french.png)
+![Pile d'architecture complète](../../logos/Sasanlabs/french.png)
 
 
 ### VulnerableApp vous aide à :
