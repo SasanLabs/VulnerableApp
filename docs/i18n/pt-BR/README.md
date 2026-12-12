@@ -186,3 +186,8 @@ Se travar em algum passo ou na compreensão do projeto e dos objetivos, envie um
 
 ### Referências de troubleshooting
 1. [Reddit exploiting SQL Injection Vulnerability](https://www.reddit.com/r/hacking/comments/11wtf17/owasp_vulnerableappfacade_sql_injection/)
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Korean](https://sasanlabs.github.io/VulnerableApp/i18n/ko/README.html) | [Punjabi →](https://sasanlabs.github.io/VulnerableApp/i18n/pu/README.html) |

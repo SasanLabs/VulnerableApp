@@ -186,3 +186,8 @@ VulnerableApp은 스캐너가 찾아낸 결과를 프로젝트에 내장된 정�
 
 ### 트러블슈팅 관련 링크
 1. [Reddit: SQL 인젝션 취약점 활용 사례](https://www.reddit.com/r/hacking/comments/11wtf17/owasp_vulnerableappfacade_sql_injection/)
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Hindi](https://sasanlabs.github.io/VulnerableApp/i18n/hi/README.html) | [Portuguese →](https://sasanlabs.github.io/VulnerableApp/i18n/pt-BR/README.html) |

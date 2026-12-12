@@ -42,3 +42,9 @@ Other Benefits :-
 3. Scanners can follow the practise of writing a Vulnerability first before exposing it using scanner something like a TDD approach.
 
 This Application is deliberately vulnerable to attacks so that users can learn not only about attacks and attack vectors but also about securing Web Applications against those attacks.
+
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Home]({{ site.baseurl }}/) | [How To Use VulnerableApp →]({{ site.baseurl }}{% link HOW-TO-USE-VulnerableApp.md %}) |

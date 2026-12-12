@@ -179,3 +179,8 @@ VulnerableApp включает компаратор, который оценив
 
 ### Материалы по устранению неполадок
 1. [Обсуждение эксплуатации SQL-инъекции в Reddit](https://www.reddit.com/r/hacking/comments/11wtf17/owasp_vulnerableappfacade_sql_injection/)
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Punjabi](https://sasanlabs.github.io/VulnerableApp/i18n/pu/README.html) | [Chinese →](https://sasanlabs.github.io/VulnerableApp/i18n/zh-CN/README.html) |

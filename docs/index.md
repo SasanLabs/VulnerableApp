@@ -198,3 +198,8 @@ In case you are stuck with any of the steps or understanding anything related to
    
 ### Troubleshooting references
 1. [Reddit exploiting SQL Injection Vulnerability](https://www.reddit.com/r/hacking/comments/11wtf17/owasp_vulnerableappfacade_sql_injection/)
+---
+
+| Previous | Next |
+| :--- | ---: |
+|  | [Why VulnerableApp →]({{ site.baseurl }}{% link Why_VulnerableApp.md %}) |

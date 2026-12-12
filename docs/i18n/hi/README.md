@@ -181,3 +181,8 @@ VulnerableApp एक comparator के साथ आता है जो स्�
 ### समस्या निवारण संदर्भ
 
 1. [SQL Injection Vulnerability का उपयोग करते हुए Reddit](https://www.reddit.com/r/hacking/comments/11wtf17/owasp_vulnerableappfacade_sql_injection/)
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Locale](https://sasanlabs.github.io/VulnerableApp/docs/locale) | [Korean →](https://sasanlabs.github.io/VulnerableApp/i18n/ko/README.html) |

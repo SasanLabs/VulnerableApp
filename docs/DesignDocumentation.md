@@ -77,3 +77,9 @@ VulnerableApp's User Interface exposes some of the functionality Out-Of-The-Box 
 ### ReactJS based User Interface
 
 This User Interface is provided by one of SasanLabs projects called [VulnerableApp-facade](https://github.com/SasanLabs/VulnerableApp-facade). VulnerableApp exposes an endpoint `/VulnerabilityDefinitions` which holds the information about the Vulnerabilities along with the static resources, which will be leveraged by VulnerableApp-facade to build the User Interface. The information used by VulnerableApp-facade is very similar to the legacy User Interface and is derived from the same 3 annotations mentioned above.
+
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← How To Use VulnerableApp]({{ site.baseurl }}{% link HOW-TO-USE-VulnerableApp.md %}) | [Locale →]({{ site.baseurl }}{% link i18n/locale.md %}) |

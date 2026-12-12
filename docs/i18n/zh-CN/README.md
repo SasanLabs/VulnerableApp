@@ -187,3 +187,8 @@ VulnerableApp 内置了一个比较器，可将扫描器发现的问题与项目
 ### 故障排除参考
 
 1. [Reddit：利用 SQL 注入漏洞的讨论](https://www.reddit.com/r/hacking/comments/11wtf17/owasp_vulnerableappfacade_sql_injection/)
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Russian](https://sasanlabs.github.io/VulnerableApp/i18n/ru/README.html) | [Blogs →](https://sasanlabs.github.io/VulnerableApp/docs/blogs) |

@@ -76,3 +76,9 @@ This design is:
 By emphasizing **metadata contracts**, modular services, and clear UI/backend separation, we solved scalability and cross-stack extensibility problems that traditional vulnerable apps struggle with.
 
 If you’re building extensible systems that need to grow without pain, this pattern is highly effective.
+
+---
+
+| Previous | Next |
+| :--- | ---: |
+| [← Blogs]({{ site.baseurl }}{% link blogs/blogs.md %}) | [Overview of Owasp VulnerableApp →]({{ site.baseurl }}{% link blogs/Overview_of_Owasp-VulnerableApp.md %}) |
