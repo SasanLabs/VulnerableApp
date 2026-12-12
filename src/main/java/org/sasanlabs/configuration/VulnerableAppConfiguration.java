@@ -1,11 +1,11 @@
 package org.sasanlabs.configuration;
 
 import com.zaxxer.hikari.HikariDataSource;
+import jakarta.servlet.MultipartConfigElement;
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
-import javax.servlet.http.HttpServletRequest;
 import javax.sql.DataSource;
 import org.sasanlabs.internal.utility.LevelConstants;
 import org.sasanlabs.service.vulnerability.fileupload.UnrestrictedFileUpload;
@@ -13,13 +13,13 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.DependsOn;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
-import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
@@ -29,9 +29,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.init.DataSourceInitializer;
 import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.web.multipart.MultipartResolver;
-import org.springframework.web.multipart.commons.CommonsMultipartResolver;
-import org.springframework.web.multipart.support.MultipartFilter;
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.servlet.DispatcherServlet;
 import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
 
 /**
@@ -184,27 +183,24 @@ public class VulnerableAppConfiguration {
     }
 
     /**
-     * Customized MultipartFilter bean disables default max upload size for multipart files and
-     * their overall requests, for select paths. See {@link
-     * UnrestrictedFileUpload#getVulnerablePayloadLevel10()} for usage.
+     * Disables the default max upload size for multipart files and their overall requests, for
+     * select paths only. See {@link UnrestrictedFileUpload#getVulnerablePayloadLevel10()} for
+     * usage.
+     *
+     * <p>Spring 6 removed CommonsMultipartResolver, which used to do this per request. Multipart
+     * limits are now the servlet container's, set per servlet, so the select paths are served by a
+     * second DispatcherServlet over the same application context whose multipart config has no
+     * limits. Every other path keeps Spring Boot's defaults.
      */
     @Bean
-    @Order(0)
-    public MultipartFilter multipartFilter() {
-        class MaxUploadSizeOverrideMultipartFilter extends MultipartFilter {
-            @Override
-            protected MultipartResolver lookupMultipartResolver(HttpServletRequest request) {
-                if (MAX_FILE_UPLOAD_SIZE_OVERRIDE_PATHS.contains(request.getServletPath())) {
-                    CommonsMultipartResolver multipart = new CommonsMultipartResolver();
-                    multipart.setMaxUploadSize(-1);
-                    multipart.setMaxUploadSizePerFile(-1);
-                    return multipart;
-                } else {
-                    // returns default implementation
-                    return lookupMultipartResolver();
-                }
-            }
-        }
-        return new MaxUploadSizeOverrideMultipartFilter();
+    public ServletRegistrationBean<DispatcherServlet> unlimitedUploadDispatcherServlet(
+            WebApplicationContext context) {
+        ServletRegistrationBean<DispatcherServlet> registration =
+                new ServletRegistrationBean<>(
+                        new DispatcherServlet(context),
+                        MAX_FILE_UPLOAD_SIZE_OVERRIDE_PATHS.toArray(new String[0]));
+        registration.setName("unlimitedUploadDispatcherServlet");
+        registration.setMultipartConfig(new MultipartConfigElement("", -1, -1, 0));
+        return registration;
     }
 }
