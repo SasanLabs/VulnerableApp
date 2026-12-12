@@ -1,5 +1,6 @@
 package org.sasanlabs.benchmark.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
@@ -9,16 +10,21 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class ExpectedIssue {
 
+    private static final String DEFAULT_VARIANT = "UNSECURE";
+    private static final String SECURE_VARIANT = "SECURE";
+    private static final String LEVEL_SECURE_VARIANT = "LEVEL_SECURE";
+
     private final String cwe;
     private final String vulnerabilityType;
     private final String filePath;
     private final int line;
     private final int numberOfSources;
     private final int lineCount;
+    private final String variant;
 
     public ExpectedIssue(
             String cwe, String vulnerabilityType, String filePath, int line, int numberOfSources) {
-        this(cwe, vulnerabilityType, filePath, line, numberOfSources, 1);
+        this(cwe, vulnerabilityType, filePath, line, numberOfSources, 1, DEFAULT_VARIANT);
     }
 
     public ExpectedIssue(
@@ -28,12 +34,25 @@ public class ExpectedIssue {
             int line,
             int numberOfSources,
             int lineCount) {
+        this(cwe, vulnerabilityType, filePath, line, numberOfSources, lineCount, DEFAULT_VARIANT);
+    }
+
+    public ExpectedIssue(
+            String cwe,
+            String vulnerabilityType,
+            String filePath,
+            int line,
+            int numberOfSources,
+            int lineCount,
+            String variant) {
         this.cwe = cwe;
         this.vulnerabilityType = vulnerabilityType;
         this.filePath = filePath;
         this.line = line;
         this.numberOfSources = numberOfSources;
         this.lineCount = lineCount;
+        this.variant =
+                (variant != null && !variant.trim().isEmpty()) ? variant.trim() : DEFAULT_VARIANT;
     }
 
     public String getCwe() {
@@ -66,5 +85,17 @@ public class ExpectedIssue {
      */
     public int getLineCount() {
         return lineCount;
+    }
+
+    @JsonProperty("variant")
+    public String getVariant() {
+        return variant;
+    }
+
+    /** Whether this row represents a hardened/non-vulnerable {@code LEVEL_SECURE} site. */
+    @JsonIgnore
+    public boolean isSecure() {
+        return SECURE_VARIANT.equalsIgnoreCase(variant)
+                || LEVEL_SECURE_VARIANT.equalsIgnoreCase(variant);
     }
 }

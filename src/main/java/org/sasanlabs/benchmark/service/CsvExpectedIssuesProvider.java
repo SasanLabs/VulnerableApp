@@ -51,6 +51,8 @@ public class CsvExpectedIssuesProvider implements IExpectedIssuesProvider {
     private static final String COL_LINE = "Line";
     private static final String COL_SOURCES = "Number of Sources";
     private static final String COL_LINE_COUNT = "LineCount";
+    private static final String COL_VARIANT = "Variant";
+    private static final String DEFAULT_VARIANT = "UNSECURE";
 
     private static final CSVFormat FORMAT =
             CSVFormat.DEFAULT
@@ -173,7 +175,8 @@ public class CsvExpectedIssuesProvider implements IExpectedIssuesProvider {
                     row.get(COL_FILE),
                     line,
                     Integer.parseInt(row.get(COL_SOURCES)),
-                    lineCount);
+                    lineCount,
+                    parseVariant(row));
         } catch (NumberFormatException nfe) {
             LOGGER.warn(
                     "Skipping SAST CSV row at line {} of {}: non-integer line, sources or"
@@ -191,5 +194,13 @@ public class CsvExpectedIssuesProvider implements IExpectedIssuesProvider {
             return 1;
         }
         return Integer.parseInt(row.get(COL_LINE_COUNT));
+    }
+
+    /** A CSV without the Variant column, or a row leaving it blank, defaults to UNSECURE. */
+    private static String parseVariant(CSVRecord row) {
+        if (!row.isSet(COL_VARIANT) || row.get(COL_VARIANT).trim().isEmpty()) {
+            return DEFAULT_VARIANT;
+        }
+        return row.get(COL_VARIANT).trim();
     }
 }
