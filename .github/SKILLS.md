@@ -14,7 +14,7 @@ This document describes the project-specific skills that contributors and AI cod
 - Locate the relevant source files, classes, configurations and tests.
 - Search for similar implementations before adding new code.
 - Follow the existing project structure and coding conventions.
-- Understand how the change may affect other components or related repositories.
+- Understand how the change may affect other components or the [related repositories](AGENTS.md#related-repositories).
 
 ## 3. Java Development
 
