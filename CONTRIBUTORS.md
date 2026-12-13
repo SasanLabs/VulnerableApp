@@ -88,6 +88,9 @@ Thanks to these wonderful people 🎉
       <td align="center" valign="top" width="14.28%"><a href="https://vascobranco.com/"><img src="https://avatars.githubusercontent.com/u/306218001?v=4&size=100" width="100px" height="100px" alt="Vasco Branco"/><br /><sub><b>Vasco Branco</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=vasco-branco06" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://flaviomartil.com"><img src="https://avatars.githubusercontent.com/u/60192455?v=4&size=100" width="100px" height="100px" alt="Flávio Martil"/><br /><sub><b>Flávio Martil</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=flaviomartil" title="Code">💻</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Beehtrix"><img src="https://avatars.githubusercontent.com/u/26940511?v=4&size=100" width="100px" height="100px" alt="Beehtrix"/><br /><sub><b>Beehtrix</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=Beehtrix" title="Code">💻</a></td>
+    </tr>
   </tbody>
 </table>
 
