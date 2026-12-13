@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<BugCollection version="4.10.5" sequence="0" timestamp="1796357083491" analysisTimestamp="1796357083534" release="unspecified">
+<BugCollection version="4.10.5" sequence="0" timestamp="1797098232832" analysisTimestamp="1797098232868" release="unspecified">
   <Project projectName="VulnerableApp (spotbugsMain)">
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/controller/VulnerableAppRestController.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/controller/exception/ControllerExceptionHandler.class</Jar>
@@ -24,6 +24,7 @@
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/BenchmarkStrategy.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/benchmark/service/BenchmarkService.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/Application.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/BlindSSRFConfiguration.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/VulnerableAppConfiguration.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/VulnerableAppWebSocketConfiguration.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/configuration/UnrestrictedFileUploadWebConfiguration.class</Jar>
@@ -60,7 +61,9 @@
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cryptographicFailures/repo/VaultEntity.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresVaultRepository.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/WebhookRepository.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/MetaDataServiceMock$MetaDataEndpointResponseBean.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/Webhook.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/ssrf/MetaDataServiceMock.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.class</Jar>
@@ -1387,13 +1390,13 @@
     <ShortMessage>Potential JDBC Injection (Spring JDBC)</ShortMessage>
     <LongMessage>This use of org/springframework/jdbc/core/JdbcTemplate.execute(Ljava/lang/String;)V can be vulnerable to SQL injection (with Spring JDBC)</LongMessage>
     <Class classname="org.sasanlabs.configuration.VulnerableAppConfiguration" primary="true" classAnnotationNames="org.springframework.context.annotation.Configuration">
-      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration" start="43" end="207" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java">
-        <Message>At VulnerableAppConfiguration.java:[lines 43-207]</Message>
+      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration" start="43" end="208" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java">
+        <Message>At VulnerableAppConfiguration.java:[lines 43-208]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.configuration.VulnerableAppConfiguration</Message>
     </Class>
     <Method classname="org.sasanlabs.configuration.VulnerableAppConfiguration" name="adminDataSourceInitializer" signature="(Ljavax/sql/DataSource;Ljava/lang/String;)Lorg/springframework/jdbc/datasource/init/DataSourceInitializer;" isStatic="false" primary="true" classAnnotationNames="org.springframework.context.annotation.Bean">
-      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration" start="128" end="150" startBytecode="0" endBytecode="414" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java"/>
+      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration" start="128" end="151" startBytecode="0" endBytecode="431" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java"/>
       <Message>In method org.sasanlabs.configuration.VulnerableAppConfiguration.adminDataSourceInitializer(DataSource, String)</Message>
     </Method>
     <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration" primary="true" start="130" end="130" startBytecode="33" endBytecode="33" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java">
@@ -1419,13 +1422,13 @@
     <ShortMessage>Could be refactored into a named static inner class</ShortMessage>
     <LongMessage>The class org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter could be refactored into a named _static_ inner class</LongMessage>
     <Class classname="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" primary="true">
-      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" start="193" end="203" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java">
-        <Message>At VulnerableAppConfiguration.java:[lines 193-203]</Message>
+      <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" start="194" end="204" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java">
+        <Message>At VulnerableAppConfiguration.java:[lines 194-204]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter</Message>
     </Class>
-    <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" start="193" end="203" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java" synthetic="true">
-      <Message>At VulnerableAppConfiguration.java:[lines 193-203]</Message>
+    <SourceLine classname="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" start="194" end="204" sourcefile="VulnerableAppConfiguration.java" sourcepath="org/sasanlabs/configuration/VulnerableAppConfiguration.java" relSourcepath="java/org/sasanlabs/configuration/VulnerableAppConfiguration.java" synthetic="true">
+      <Message>At VulnerableAppConfiguration.java:[lines 194-204]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="137d2d103ece6f998790f244f435626e" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
@@ -2620,7 +2623,7 @@
       <Message>At CachePoisoningVulnerability.java:[lines 480-482]</Message>
     </SourceLine>
   </BugInstance>
-  <BugInstance type="COMMAND_INJECTION" priority="1" rank="10" abbrev="SECCI" category="SECURITY" instanceHash="7c0bc3f19c4c1ce8f8c254d275bd2627" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="78">
+  <BugInstance type="COMMAND_INJECTION" priority="1" rank="10" abbrev="SECCI" category="SECURITY" instanceHash="8fd603cef8248bc3b412cf554cd7bd6c" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="78">
     <ShortMessage>Potential Command Injection</ShortMessage>
     <LongMessage>This usage of java/lang/ProcessBuilder.&lt;init&gt;(Ljava/util/List;)V can be vulnerable to Command Injection</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.commandInjection.CommandInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
@@ -2645,11 +2648,11 @@
     <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getResponseFromPingCommandWithoutShell(Ljava/lang/String;Z)Ljava/lang/StringBuilder; parameter 1" role="Unknown source">
       <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getResponseFromPingCommandWithoutShell(Ljava/lang/String;Z)Ljava/lang/StringBuilder; parameter 1</Message>
     </String>
-    <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0" role="Unknown source">
-      <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0</Message>
-    </String>
     <String value="java/util/Arrays.asList([Ljava/lang/Object;)Ljava/util/List;" role="Unknown source">
       <Message>Unknown source java/util/Arrays.asList([Ljava/lang/Object;)Ljava/util/List;</Message>
+    </String>
+    <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0" role="Unknown source">
+      <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0</Message>
     </String>
     <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List;" role="Unknown source">
       <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List;</Message>
@@ -5765,55 +5768,89 @@
     <ShortMessage>Reliance on default encoding</ShortMessage>
     <LongMessage>Found reliance on default encoding in org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL): new java.io.InputStreamReader(InputStream)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="40" end="216" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 40-216]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="58" end="474" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 58-474]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getResponseForURLConnection" signature="(Ljava/net/URL;)Ljava/lang/String;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="91" end="92" startBytecode="0" endBytecode="236" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="139" end="140" startBytecode="0" endBytecode="236" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL)</Message>
     </Method>
     <Method classname="java.io.InputStreamReader" name="&lt;init&gt;" signature="(Ljava/io/InputStream;)V" isStatic="false" role="METHOD_CALLED">
       <SourceLine classname="java.io.InputStreamReader" start="76" end="79" startBytecode="0" endBytecode="85" sourcefile="InputStreamReader.java" sourcepath="java/io/InputStreamReader.java"/>
       <Message>Called method new java.io.InputStreamReader(InputStream)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="93" end="93" startBytecode="17" endBytecode="17" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 93]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="141" end="141" startBytecode="17" endBytecode="17" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 141]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="IMPROPER_UNICODE" priority="3" rank="15" abbrev="SECUNI" category="SECURITY" instanceHash="215394d9c61be4679e614c64c89fe9f2" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="176">
     <ShortMessage>Improper handling of Unicode transformations</ShortMessage>
     <LongMessage>Improper handling of Unicode transformations such as case mapping and normalization.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="40" end="216" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 40-216]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="58" end="474" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 58-474]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getVulnerablePayloadLevel5" signature="(Ljava/lang/String;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="213" end="216" startBytecode="0" endBytecode="90" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="336" end="339" startBytecode="0" endBytecode="90" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getVulnerablePayloadLevel5(String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="213" end="213" startBytecode="5" endBytecode="5" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 213]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="336" end="336" startBytecode="5" endBytecode="5" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 336]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="ada99d192578d54a7b94e059aa06a3a6" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="58" end="474" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 58-474]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
+    </Class>
+    <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getWebhookUrl" signature="(Ljava/lang/String;Ljavax/servlet/http/HttpSession;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.GetMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="436" end="444" startBytecode="0" endBytecode="180" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getWebhookUrl(String, HttpSession)</Message>
+    </Method>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="436" end="444" startBytecode="0" endBytecode="180" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" synthetic="true">
+      <Message>At SSRFVulnerability.java:[lines 436-444]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="9c17c2b82b6d1c650d3c96c67a672206" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="58" end="474" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 58-474]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
+    </Class>
+    <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="saveWebhookUrl" signature="(Ljava/lang/String;Ljava/lang/String;Ljavax/servlet/http/HttpSession;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="460" end="474" startBytecode="0" endBytecode="265" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.saveWebhookUrl(String, String, HttpSession)</Message>
+    </Method>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="460" end="474" startBytecode="0" endBytecode="265" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" synthetic="true">
+      <Message>At SSRFVulnerability.java:[lines 460-474]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="URLCONNECTION_SSRF_FD" priority="1" rank="10" abbrev="SECSSSRFUC" category="SECURITY" instanceHash="5778a199f51112aa76c8d8b7458f33f1" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="918">
     <ShortMessage>URLConnection Server-Side Request Forgery (SSRF) and File Disclosure</ShortMessage>
     <LongMessage>This web server request could be used by an attacker to expose internal services and filesystem.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="40" end="216" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 40-216]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="58" end="474" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 58-474]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getResponseForURLConnection" signature="(Ljava/net/URL;)Ljava/lang/String;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="91" end="92" startBytecode="0" endBytecode="236" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="139" end="140" startBytecode="0" endBytecode="236" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="91" end="91" startBytecode="1" endBytecode="1" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 91]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="139" end="139" startBytecode="1" endBytecode="1" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 139]</Message>
     </SourceLine>
     <String value="java/net/URL.openConnection()Ljava/net/URLConnection;" role="Sink method">
       <Message>Sink method java/net/URL.openConnection()Ljava/net/URLConnection;</Message>
@@ -5827,11 +5864,11 @@
     <String value="with tainted arguments detected" role="Method usage">
       <Message>Method usage with tainted arguments detected</Message>
     </String>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="73" end="73" startBytecode="13" endBytecode="13" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 73]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="121" end="121" startBytecode="13" endBytecode="13" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 121]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="82" end="82" startBytecode="57" endBytecode="57" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 82]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="130" end="130" startBytecode="57" endBytecode="57" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 130]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="CRLF_INJECTION_LOGS" priority="3" rank="15" abbrev="SECCRLFLOG" category="SECURITY" instanceHash="6636e7e806fac9e513beba5fbd1a2d5b" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="117">
@@ -7729,7 +7766,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <Description>Servlet Parameter</Description>
   </BugCode>
   <Errors errors="0" missingClasses="0"></Errors>
-  <FindBugsSummary timestamp="Fri, 4 Dec 2026 04:04:43 +0000" total_classes="167" referenced_classes="706" total_bugs="279" total_size="7329" num_packages="46" java_version="17.0.21.1" vm_version="17.0.21.1+2" cpu_seconds="27.85" clock_seconds="8.39" peak_mbytes="563.74" alloc_mbytes="3996.00" gc_seconds="0.20" priority_3="128" priority_2="111" priority_1="40">
+  <FindBugsSummary timestamp="Sat, 12 Dec 2026 17:57:12 +0000" total_classes="170" referenced_classes="724" total_bugs="281" total_size="7474" num_packages="46" java_version="17.0.21.1" vm_version="17.0.21.1+2" cpu_seconds="31.83" clock_seconds="9.54" peak_mbytes="433.29" alloc_mbytes="3996.00" gc_seconds="0.22" priority_3="130" priority_2="111" priority_1="40">
     <FileStats path="org/sasanlabs/Application.java" bugCount="0" size="6"/>
     <FileStats path="org/sasanlabs/beans/AllEndPointsResponseBean.java" bugCount="4" size="28" bugHash="1d64f120f73c55eb47790864e3637b23"/>
     <FileStats path="org/sasanlabs/beans/AttackVectorResponseBean.java" bugCount="2" size="16" bugHash="9547051a1b6809c9de4629cf44458827"/>
@@ -7751,6 +7788,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/benchmark/service/DastBenchmarkStrategy.java" bugCount="2" size="179" bugHash="d2a75ed6c23d708cac6e5b9ad0f3d1c0"/>
     <FileStats path="org/sasanlabs/benchmark/service/IExpectedIssuesProvider.java" bugCount="0" size="2"/>
     <FileStats path="org/sasanlabs/benchmark/service/SastBenchmarkStrategy.java" bugCount="0" size="119"/>
+    <FileStats path="org/sasanlabs/configuration/BlindSSRFConfiguration.java" bugCount="0" size="11"/>
     <FileStats path="org/sasanlabs/configuration/DatabaseSeeder.java" bugCount="1" size="28" bugHash="4e536b2a4f7311ef70c3298913a28310"/>
     <FileStats path="org/sasanlabs/configuration/EmailConfiguration.java" bugCount="0" size="19"/>
     <FileStats path="org/sasanlabs/configuration/EmbeddedLDAPConfig.java" bugCount="3" size="29" bugHash="c2343a40ecabde8a9b618ebd4085834f"/>
@@ -7758,7 +7796,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/configuration/ModuleSeeder.java" bugCount="1" size="5" bugHash="3064f0755a279d8332650adf7771f270"/>
     <FileStats path="org/sasanlabs/configuration/PasswordResetReferrerPolicyFilter.java" bugCount="1" size="20" bugHash="09e4f543ca055893a90260cb943090d4"/>
     <FileStats path="org/sasanlabs/configuration/UnrestrictedFileUploadWebConfiguration.java" bugCount="0" size="8"/>
-    <FileStats path="org/sasanlabs/configuration/VulnerableAppConfiguration.java" bugCount="2" size="80" bugHash="1c352819392c7eb33d890d32ee479352"/>
+    <FileStats path="org/sasanlabs/configuration/VulnerableAppConfiguration.java" bugCount="2" size="81" bugHash="5ae9afd8ef0212d79ababcfc644b6182"/>
     <FileStats path="org/sasanlabs/configuration/VulnerableAppProperties.java" bugCount="1" size="8" bugHash="d79723ee956107428da40275d5a10d24"/>
     <FileStats path="org/sasanlabs/configuration/VulnerableAppWebSocketConfiguration.java" bugCount="0" size="33"/>
     <FileStats path="org/sasanlabs/controller/EmailTestController.java" bugCount="1" size="20" bugHash="93dc966e2aee9f84bd3c02d91112fd4f"/>
@@ -7804,7 +7842,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java" bugCount="4" size="173" bugHash="19675de7fef7365e35bca30d441ba4ca"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cachePoisoning/CachedResponse.java" bugCount="0" size="22"/>
     <FileStats path="org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java" bugCount="0" size="39"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java" bugCount="7" size="137" bugHash="4288da612fcaf838814a0bec080bce5c"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java" bugCount="7" size="137" bugHash="d8ce85e874ca833f3f5d6e787b38c5c9"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java" bugCount="5" size="107" bugHash="cacc896590f80ea0f68fb0384ff9ab46"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresSeeder.java" bugCount="1" size="66" bugHash="5c91121d11b341778c4ff4b35a508bc8"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresVaultRepository.java" bugCount="0" size="8"/>
@@ -7865,7 +7903,9 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java" bugCount="7" size="189" bugHash="250e7a1a54c1ee5acfe100dc136d6d9e"/>
     <FileStats path="org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java" bugCount="6" size="69" bugHash="5e0f6064ee9df358c8d71806d851645e"/>
     <FileStats path="org/sasanlabs/service/vulnerability/ssrf/MetaDataServiceMock.java" bugCount="0" size="73"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" bugCount="3" size="61" bugHash="24ebd3feaa4a5af473326b2e5f1042d7"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" bugCount="5" size="168" bugHash="6cea5aacd3553017a54b2baddd0dfeef"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/ssrf/Webhook.java" bugCount="0" size="24"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/ssrf/WebhookRepository.java" bugCount="0" size="2"/>
     <FileStats path="org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java" bugCount="0" size="101"/>
     <FileStats path="org/sasanlabs/service/vulnerability/xss/persistent/Post.java" bugCount="0" size="21"/>
     <FileStats path="org/sasanlabs/service/vulnerability/xss/persistent/PostRepository.java" bugCount="0" size="2"/>
@@ -7916,7 +7956,8 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.benchmark.service.IExpectedIssuesProvider" sourceFile="IExpectedIssuesProvider.java" interface="true" size="2" bugs="0"/>
       <ClassStats class="org.sasanlabs.benchmark.service.SastBenchmarkStrategy" sourceFile="SastBenchmarkStrategy.java" interface="false" size="119" bugs="0"/>
     </PackageStats>
-    <PackageStats package="org.sasanlabs.configuration" total_bugs="12" total_types="11" total_size="253" priority_3="6" priority_2="5" priority_1="1">
+    <PackageStats package="org.sasanlabs.configuration" total_bugs="12" total_types="12" total_size="265" priority_3="6" priority_2="5" priority_1="1">
+      <ClassStats class="org.sasanlabs.configuration.BlindSSRFConfiguration" sourceFile="BlindSSRFConfiguration.java" interface="false" size="11" bugs="0"/>
       <ClassStats class="org.sasanlabs.configuration.DatabaseSeeder" sourceFile="DatabaseSeeder.java" interface="false" size="28" bugs="1" priority_2="1"/>
       <ClassStats class="org.sasanlabs.configuration.EmailConfiguration" sourceFile="EmailConfiguration.java" interface="false" size="19" bugs="0"/>
       <ClassStats class="org.sasanlabs.configuration.EmbeddedLDAPConfig" sourceFile="EmbeddedLDAPConfig.java" interface="false" size="29" bugs="3" priority_3="1" priority_2="1" priority_1="1"/>
@@ -7924,7 +7965,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.configuration.ModuleSeeder" sourceFile="ModuleSeeder.java" interface="true" size="5" bugs="1" priority_3="1"/>
       <ClassStats class="org.sasanlabs.configuration.PasswordResetReferrerPolicyFilter" sourceFile="PasswordResetReferrerPolicyFilter.java" interface="false" size="20" bugs="1" priority_3="1"/>
       <ClassStats class="org.sasanlabs.configuration.UnrestrictedFileUploadWebConfiguration" sourceFile="UnrestrictedFileUploadWebConfiguration.java" interface="false" size="8" bugs="0"/>
-      <ClassStats class="org.sasanlabs.configuration.VulnerableAppConfiguration" sourceFile="VulnerableAppConfiguration.java" interface="false" size="69" bugs="1" priority_2="1"/>
+      <ClassStats class="org.sasanlabs.configuration.VulnerableAppConfiguration" sourceFile="VulnerableAppConfiguration.java" interface="false" size="70" bugs="1" priority_2="1"/>
       <ClassStats class="org.sasanlabs.configuration.VulnerableAppConfiguration$1MaxUploadSizeOverrideMultipartFilter" sourceFile="VulnerableAppConfiguration.java" interface="false" size="11" bugs="1" priority_3="1"/>
       <ClassStats class="org.sasanlabs.configuration.VulnerableAppProperties" sourceFile="VulnerableAppProperties.java" interface="false" size="8" bugs="1" priority_2="1"/>
       <ClassStats class="org.sasanlabs.configuration.VulnerableAppWebSocketConfiguration" sourceFile="VulnerableAppWebSocketConfiguration.java" interface="false" size="33" bugs="0"/>
@@ -8106,10 +8147,12 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.service.vulnerability.sqlInjection.ErrorBasedSQLInjectionVulnerability" sourceFile="ErrorBasedSQLInjectionVulnerability.java" interface="false" size="189" bugs="7" priority_2="6" priority_1="1"/>
       <ClassStats class="org.sasanlabs.service.vulnerability.sqlInjection.UnionBasedSQLInjectionVulnerability" sourceFile="UnionBasedSQLInjectionVulnerability.java" interface="false" size="69" bugs="6" priority_2="6"/>
     </PackageStats>
-    <PackageStats package="org.sasanlabs.service.vulnerability.ssrf" total_bugs="3" total_types="3" total_size="134" priority_3="1" priority_1="2">
+    <PackageStats package="org.sasanlabs.service.vulnerability.ssrf" total_bugs="5" total_types="5" total_size="267" priority_3="3" priority_1="2">
       <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.MetaDataServiceMock" sourceFile="MetaDataServiceMock.java" interface="false" size="63" bugs="0"/>
       <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.MetaDataServiceMock$MetaDataEndpointResponseBean" sourceFile="MetaDataServiceMock.java" interface="false" size="10" bugs="0"/>
-      <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" sourceFile="SSRFVulnerability.java" interface="false" size="61" bugs="3" priority_3="1" priority_1="2"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" sourceFile="SSRFVulnerability.java" interface="false" size="168" bugs="5" priority_3="3" priority_1="2"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.Webhook" sourceFile="Webhook.java" interface="false" size="24" bugs="0"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.WebhookRepository" sourceFile="WebhookRepository.java" interface="true" size="2" bugs="0"/>
     </PackageStats>
     <PackageStats package="org.sasanlabs.service.vulnerability.xss.persistent" total_bugs="0" total_types="3" total_size="124">
       <ClassStats class="org.sasanlabs.service.vulnerability.xss.persistent.PersistentXSSInHTMLTagVulnerability" sourceFile="PersistentXSSInHTMLTagVulnerability.java" interface="false" size="101" bugs="0"/>
@@ -8140,74 +8183,77 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.vulnerability.utils.Constants" sourceFile="Constants.java" interface="true" size="9" bugs="0"/>
     </PackageStats>
     <FindBugsProfile>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="753" invocations="3089" avgMicrosecondsPerInvocation="244" maxMicrosecondsPerInvocation="50516" standardDeviationMicrosecondsPerInvocation="2194"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="548" invocations="3074" avgMicrosecondsPerInvocation="178" maxMicrosecondsPerInvocation="25908" standardDeviationMicrosecondsPerInvocation="638"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="268" invocations="706" avgMicrosecondsPerInvocation="379" maxMicrosecondsPerInvocation="18334" standardDeviationMicrosecondsPerInvocation="1076"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="255" invocations="706" avgMicrosecondsPerInvocation="362" maxMicrosecondsPerInvocation="11235" standardDeviationMicrosecondsPerInvocation="893"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="229" invocations="1178" avgMicrosecondsPerInvocation="195" maxMicrosecondsPerInvocation="7467" standardDeviationMicrosecondsPerInvocation="391"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" totalMilliseconds="222" invocations="1180" avgMicrosecondsPerInvocation="188" maxMicrosecondsPerInvocation="15248" standardDeviationMicrosecondsPerInvocation="682"/>
-      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="219" invocations="2081" avgMicrosecondsPerInvocation="105" maxMicrosecondsPerInvocation="24519" standardDeviationMicrosecondsPerInvocation="617"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="199" invocations="1180" avgMicrosecondsPerInvocation="169" maxMicrosecondsPerInvocation="3773" standardDeviationMicrosecondsPerInvocation="313"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="193" invocations="1180" avgMicrosecondsPerInvocation="164" maxMicrosecondsPerInvocation="23501" standardDeviationMicrosecondsPerInvocation="755"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="174" invocations="1271" avgMicrosecondsPerInvocation="137" maxMicrosecondsPerInvocation="6576" standardDeviationMicrosecondsPerInvocation="289"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="158" invocations="1272" avgMicrosecondsPerInvocation="124" maxMicrosecondsPerInvocation="5256" standardDeviationMicrosecondsPerInvocation="270"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="136" invocations="1276" avgMicrosecondsPerInvocation="106" maxMicrosecondsPerInvocation="5770" standardDeviationMicrosecondsPerInvocation="217"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="133" invocations="1079" avgMicrosecondsPerInvocation="123" maxMicrosecondsPerInvocation="14496" standardDeviationMicrosecondsPerInvocation="491"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="114" invocations="875" avgMicrosecondsPerInvocation="130" maxMicrosecondsPerInvocation="3072" standardDeviationMicrosecondsPerInvocation="236"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="93" invocations="706" avgMicrosecondsPerInvocation="131" maxMicrosecondsPerInvocation="5895" standardDeviationMicrosecondsPerInvocation="324"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="92" invocations="706" avgMicrosecondsPerInvocation="130" maxMicrosecondsPerInvocation="27340" standardDeviationMicrosecondsPerInvocation="1041"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="81" invocations="706" avgMicrosecondsPerInvocation="115" maxMicrosecondsPerInvocation="15242" standardDeviationMicrosecondsPerInvocation="652"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="77" invocations="706" avgMicrosecondsPerInvocation="109" maxMicrosecondsPerInvocation="13026" standardDeviationMicrosecondsPerInvocation="535"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindReturnRef" totalMilliseconds="75" invocations="167" avgMicrosecondsPerInvocation="451" maxMicrosecondsPerInvocation="5525" standardDeviationMicrosecondsPerInvocation="765"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="73" invocations="1282" avgMicrosecondsPerInvocation="57" maxMicrosecondsPerInvocation="15104" standardDeviationMicrosecondsPerInvocation="437"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="73" invocations="706" avgMicrosecondsPerInvocation="103" maxMicrosecondsPerInvocation="16486" standardDeviationMicrosecondsPerInvocation="727"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindImproperSynchronization" totalMilliseconds="61" invocations="167" avgMicrosecondsPerInvocation="367" maxMicrosecondsPerInvocation="5567" standardDeviationMicrosecondsPerInvocation="584"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ConstructorThrow" totalMilliseconds="60" invocations="167" avgMicrosecondsPerInvocation="363" maxMicrosecondsPerInvocation="4458" standardDeviationMicrosecondsPerInvocation="605"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.UnreadFields" totalMilliseconds="59" invocations="167" avgMicrosecondsPerInvocation="358" maxMicrosecondsPerInvocation="6798" standardDeviationMicrosecondsPerInvocation="588"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="58" invocations="706" avgMicrosecondsPerInvocation="82" maxMicrosecondsPerInvocation="2902" standardDeviationMicrosecondsPerInvocation="195"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" totalMilliseconds="57" invocations="706" avgMicrosecondsPerInvocation="81" maxMicrosecondsPerInvocation="20220" standardDeviationMicrosecondsPerInvocation="774"/>
-      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="55" invocations="2982" avgMicrosecondsPerInvocation="18" maxMicrosecondsPerInvocation="1959" standardDeviationMicrosecondsPerInvocation="51"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantDataflowFactory" totalMilliseconds="55" invocations="1180" avgMicrosecondsPerInvocation="46" maxMicrosecondsPerInvocation="2805" standardDeviationMicrosecondsPerInvocation="133"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.CheckRelaxingNullnessAnnotation" totalMilliseconds="52" invocations="167" avgMicrosecondsPerInvocation="315" maxMicrosecondsPerInvocation="14367" standardDeviationMicrosecondsPerInvocation="1183"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ResourceInMultipleThreadsDetector" totalMilliseconds="49" invocations="167" avgMicrosecondsPerInvocation="298" maxMicrosecondsPerInvocation="3746" standardDeviationMicrosecondsPerInvocation="471"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.LoadOfKnownNullValue" totalMilliseconds="48" invocations="167" avgMicrosecondsPerInvocation="288" maxMicrosecondsPerInvocation="3138" standardDeviationMicrosecondsPerInvocation="416"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildAccessMethodsDatabase" totalMilliseconds="41" invocations="706" avgMicrosecondsPerInvocation="58" maxMicrosecondsPerInvocation="2925" standardDeviationMicrosecondsPerInvocation="170"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.TypeQualifierNullnessAnnotationDatabase" totalMilliseconds="39" invocations="24786" avgMicrosecondsPerInvocation="1" maxMicrosecondsPerInvocation="1075" standardDeviationMicrosecondsPerInvocation="10"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.DumbMethods" totalMilliseconds="37" invocations="167" avgMicrosecondsPerInvocation="222" maxMicrosecondsPerInvocation="2054" standardDeviationMicrosecondsPerInvocation="298"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="36" invocations="706" avgMicrosecondsPerInvocation="51" maxMicrosecondsPerInvocation="1527" standardDeviationMicrosecondsPerInvocation="124"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" totalMilliseconds="35" invocations="1241" avgMicrosecondsPerInvocation="28" maxMicrosecondsPerInvocation="5906" standardDeviationMicrosecondsPerInvocation="231"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.SharedVariableAtomicityDetector" totalMilliseconds="35" invocations="167" avgMicrosecondsPerInvocation="209" maxMicrosecondsPerInvocation="9610" standardDeviationMicrosecondsPerInvocation="877"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUselessObjects" totalMilliseconds="34" invocations="167" avgMicrosecondsPerInvocation="204" maxMicrosecondsPerInvocation="3716" standardDeviationMicrosecondsPerInvocation="400"/>
-      <ClassProfile name="edu.umd.cs.findbugs.DetectorToDetector2Adapter" totalMilliseconds="33" invocations="45872" avgMicrosecondsPerInvocation="0" maxMicrosecondsPerInvocation="214" standardDeviationMicrosecondsPerInvocation="1"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindInconsistentSync2" totalMilliseconds="33" invocations="167" avgMicrosecondsPerInvocation="197" maxMicrosecondsPerInvocation="1508" standardDeviationMicrosecondsPerInvocation="220"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.MethodReturnCheck" totalMilliseconds="31" invocations="167" avgMicrosecondsPerInvocation="185" maxMicrosecondsPerInvocation="3338" standardDeviationMicrosecondsPerInvocation="393"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="30" invocations="167" avgMicrosecondsPerInvocation="183" maxMicrosecondsPerInvocation="5247" standardDeviationMicrosecondsPerInvocation="633"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.LiveLocalStoreDataflowFactory" totalMilliseconds="30" invocations="1073" avgMicrosecondsPerInvocation="28" maxMicrosecondsPerInvocation="2178" standardDeviationMicrosecondsPerInvocation="85"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.RepeatedConditionals" totalMilliseconds="29" invocations="167" avgMicrosecondsPerInvocation="175" maxMicrosecondsPerInvocation="14438" standardDeviationMicrosecondsPerInvocation="1114"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.password.ConstantPasswordDetector" totalMilliseconds="28" invocations="167" avgMicrosecondsPerInvocation="172" maxMicrosecondsPerInvocation="2947" standardDeviationMicrosecondsPerInvocation="330"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.obl.ObligationAnalysis" totalMilliseconds="28" invocations="262" avgMicrosecondsPerInvocation="108" maxMicrosecondsPerInvocation="827" standardDeviationMicrosecondsPerInvocation="127"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison" totalMilliseconds="28" invocations="167" avgMicrosecondsPerInvocation="168" maxMicrosecondsPerInvocation="1883" standardDeviationMicrosecondsPerInvocation="247"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref$CheckCallSitesAndReturnInstructions" totalMilliseconds="26" invocations="1178" avgMicrosecondsPerInvocation="22" maxMicrosecondsPerInvocation="919" standardDeviationMicrosecondsPerInvocation="51"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindDeadLocalStores" totalMilliseconds="26" invocations="167" avgMicrosecondsPerInvocation="156" maxMicrosecondsPerInvocation="2092" standardDeviationMicrosecondsPerInvocation="272"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindHEmismatch" totalMilliseconds="25" invocations="167" avgMicrosecondsPerInvocation="153" maxMicrosecondsPerInvocation="1935" standardDeviationMicrosecondsPerInvocation="238"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.DefaultEncodingDetector" totalMilliseconds="25" invocations="167" avgMicrosecondsPerInvocation="153" maxMicrosecondsPerInvocation="1944" standardDeviationMicrosecondsPerInvocation="303"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindBadCast2" totalMilliseconds="24" invocations="167" avgMicrosecondsPerInvocation="148" maxMicrosecondsPerInvocation="3405" standardDeviationMicrosecondsPerInvocation="393"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.RuntimeExceptionCapture" totalMilliseconds="23" invocations="167" avgMicrosecondsPerInvocation="143" maxMicrosecondsPerInvocation="1789" standardDeviationMicrosecondsPerInvocation="273"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.SwitchFallthrough" totalMilliseconds="23" invocations="167" avgMicrosecondsPerInvocation="139" maxMicrosecondsPerInvocation="3451" standardDeviationMicrosecondsPerInvocation="314"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.file.PathTraversalDetector" totalMilliseconds="22" invocations="167" avgMicrosecondsPerInvocation="137" maxMicrosecondsPerInvocation="1061" standardDeviationMicrosecondsPerInvocation="174"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteSuppressedWarnings" totalMilliseconds="22" invocations="706" avgMicrosecondsPerInvocation="32" maxMicrosecondsPerInvocation="1918" standardDeviationMicrosecondsPerInvocation="81"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPublicAttributes" totalMilliseconds="22" invocations="167" avgMicrosecondsPerInvocation="134" maxMicrosecondsPerInvocation="2237" standardDeviationMicrosecondsPerInvocation="260"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.InfiniteRecursiveLoop" totalMilliseconds="22" invocations="167" avgMicrosecondsPerInvocation="132" maxMicrosecondsPerInvocation="10963" standardDeviationMicrosecondsPerInvocation="846"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref" totalMilliseconds="21" invocations="167" avgMicrosecondsPerInvocation="128" maxMicrosecondsPerInvocation="993" standardDeviationMicrosecondsPerInvocation="136"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.android.ExternalFileAccessDetector" totalMilliseconds="21" invocations="167" avgMicrosecondsPerInvocation="127" maxMicrosecondsPerInvocation="10697" standardDeviationMicrosecondsPerInvocation="825"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.WeakFilenameUtilsMethodDetector" totalMilliseconds="20" invocations="167" avgMicrosecondsPerInvocation="121" maxMicrosecondsPerInvocation="1287" standardDeviationMicrosecondsPerInvocation="184"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPotentialSecurityCheckBasedOnUntrustedSource" totalMilliseconds="20" invocations="167" avgMicrosecondsPerInvocation="119" maxMicrosecondsPerInvocation="2398" standardDeviationMicrosecondsPerInvocation="273"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOverridableMethodCall" totalMilliseconds="19" invocations="167" avgMicrosecondsPerInvocation="117" maxMicrosecondsPerInvocation="1270" standardDeviationMicrosecondsPerInvocation="190"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.PredictableRandomDetector" totalMilliseconds="19" invocations="167" avgMicrosecondsPerInvocation="115" maxMicrosecondsPerInvocation="895" standardDeviationMicrosecondsPerInvocation="160"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.MultipleInstantiationsOfSingletons" totalMilliseconds="19" invocations="167" avgMicrosecondsPerInvocation="114" maxMicrosecondsPerInvocation="838" standardDeviationMicrosecondsPerInvocation="121"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPuzzlers" totalMilliseconds="18" invocations="167" avgMicrosecondsPerInvocation="108" maxMicrosecondsPerInvocation="1106" standardDeviationMicrosecondsPerInvocation="160"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="18" invocations="706" avgMicrosecondsPerInvocation="25" maxMicrosecondsPerInvocation="3070" standardDeviationMicrosecondsPerInvocation="183"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUseOfNonSerializableValue" totalMilliseconds="17" invocations="167" avgMicrosecondsPerInvocation="106" maxMicrosecondsPerInvocation="1827" standardDeviationMicrosecondsPerInvocation="186"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="742" invocations="3128" avgMicrosecondsPerInvocation="237" maxMicrosecondsPerInvocation="23516" standardDeviationMicrosecondsPerInvocation="708"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="436" invocations="3143" avgMicrosecondsPerInvocation="138" maxMicrosecondsPerInvocation="40771" standardDeviationMicrosecondsPerInvocation="1181"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="362" invocations="724" avgMicrosecondsPerInvocation="501" maxMicrosecondsPerInvocation="18611" standardDeviationMicrosecondsPerInvocation="1232"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="343" invocations="724" avgMicrosecondsPerInvocation="474" maxMicrosecondsPerInvocation="16049" standardDeviationMicrosecondsPerInvocation="1087"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="308" invocations="2104" avgMicrosecondsPerInvocation="146" maxMicrosecondsPerInvocation="25544" standardDeviationMicrosecondsPerInvocation="761"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="272" invocations="1201" avgMicrosecondsPerInvocation="226" maxMicrosecondsPerInvocation="11923" standardDeviationMicrosecondsPerInvocation="576"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" totalMilliseconds="270" invocations="1203" avgMicrosecondsPerInvocation="224" maxMicrosecondsPerInvocation="26943" standardDeviationMicrosecondsPerInvocation="983"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="238" invocations="1203" avgMicrosecondsPerInvocation="198" maxMicrosecondsPerInvocation="5672" standardDeviationMicrosecondsPerInvocation="411"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="228" invocations="1297" avgMicrosecondsPerInvocation="176" maxMicrosecondsPerInvocation="15910" standardDeviationMicrosecondsPerInvocation="575"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="215" invocations="1203" avgMicrosecondsPerInvocation="179" maxMicrosecondsPerInvocation="23143" standardDeviationMicrosecondsPerInvocation="744"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="203" invocations="1298" avgMicrosecondsPerInvocation="156" maxMicrosecondsPerInvocation="13558" standardDeviationMicrosecondsPerInvocation="512"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="140" invocations="724" avgMicrosecondsPerInvocation="194" maxMicrosecondsPerInvocation="8524" standardDeviationMicrosecondsPerInvocation="494"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="138" invocations="1300" avgMicrosecondsPerInvocation="106" maxMicrosecondsPerInvocation="6740" standardDeviationMicrosecondsPerInvocation="244"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="137" invocations="1106" avgMicrosecondsPerInvocation="124" maxMicrosecondsPerInvocation="14515" standardDeviationMicrosecondsPerInvocation="491"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="133" invocations="891" avgMicrosecondsPerInvocation="149" maxMicrosecondsPerInvocation="3162" standardDeviationMicrosecondsPerInvocation="270"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="95" invocations="724" avgMicrosecondsPerInvocation="132" maxMicrosecondsPerInvocation="4870" standardDeviationMicrosecondsPerInvocation="321"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="95" invocations="724" avgMicrosecondsPerInvocation="131" maxMicrosecondsPerInvocation="6965" standardDeviationMicrosecondsPerInvocation="382"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="95" invocations="1306" avgMicrosecondsPerInvocation="72" maxMicrosecondsPerInvocation="40517" standardDeviationMicrosecondsPerInvocation="1124"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="91" invocations="724" avgMicrosecondsPerInvocation="126" maxMicrosecondsPerInvocation="9183" standardDeviationMicrosecondsPerInvocation="429"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" totalMilliseconds="89" invocations="724" avgMicrosecondsPerInvocation="124" maxMicrosecondsPerInvocation="25126" standardDeviationMicrosecondsPerInvocation="1080"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="85" invocations="724" avgMicrosecondsPerInvocation="118" maxMicrosecondsPerInvocation="8507" standardDeviationMicrosecondsPerInvocation="381"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindReturnRef" totalMilliseconds="72" invocations="170" avgMicrosecondsPerInvocation="427" maxMicrosecondsPerInvocation="10163" standardDeviationMicrosecondsPerInvocation="905"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildAccessMethodsDatabase" totalMilliseconds="71" invocations="724" avgMicrosecondsPerInvocation="99" maxMicrosecondsPerInvocation="2762" standardDeviationMicrosecondsPerInvocation="250"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="71" invocations="724" avgMicrosecondsPerInvocation="98" maxMicrosecondsPerInvocation="3360" standardDeviationMicrosecondsPerInvocation="260"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="70" invocations="724" avgMicrosecondsPerInvocation="97" maxMicrosecondsPerInvocation="9555" standardDeviationMicrosecondsPerInvocation="386"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="67" invocations="3034" avgMicrosecondsPerInvocation="22" maxMicrosecondsPerInvocation="893" standardDeviationMicrosecondsPerInvocation="45"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ConstructorThrow" totalMilliseconds="65" invocations="170" avgMicrosecondsPerInvocation="382" maxMicrosecondsPerInvocation="4446" standardDeviationMicrosecondsPerInvocation="601"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantDataflowFactory" totalMilliseconds="64" invocations="1203" avgMicrosecondsPerInvocation="53" maxMicrosecondsPerInvocation="3436" standardDeviationMicrosecondsPerInvocation="148"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindImproperSynchronization" totalMilliseconds="63" invocations="170" avgMicrosecondsPerInvocation="374" maxMicrosecondsPerInvocation="7101" standardDeviationMicrosecondsPerInvocation="660"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ResourceInMultipleThreadsDetector" totalMilliseconds="53" invocations="170" avgMicrosecondsPerInvocation="317" maxMicrosecondsPerInvocation="3232" standardDeviationMicrosecondsPerInvocation="482"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CheckRelaxingNullnessAnnotation" totalMilliseconds="53" invocations="170" avgMicrosecondsPerInvocation="313" maxMicrosecondsPerInvocation="14627" standardDeviationMicrosecondsPerInvocation="1222"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.UnreadFields" totalMilliseconds="46" invocations="170" avgMicrosecondsPerInvocation="273" maxMicrosecondsPerInvocation="1997" standardDeviationMicrosecondsPerInvocation="318"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.LoadOfKnownNullValue" totalMilliseconds="44" invocations="170" avgMicrosecondsPerInvocation="263" maxMicrosecondsPerInvocation="3876" standardDeviationMicrosecondsPerInvocation="433"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.LiveLocalStoreDataflowFactory" totalMilliseconds="44" invocations="1095" avgMicrosecondsPerInvocation="40" maxMicrosecondsPerInvocation="3936" standardDeviationMicrosecondsPerInvocation="153"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.MethodReturnCheck" totalMilliseconds="41" invocations="170" avgMicrosecondsPerInvocation="242" maxMicrosecondsPerInvocation="15904" standardDeviationMicrosecondsPerInvocation="1228"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.TypeQualifierNullnessAnnotationDatabase" totalMilliseconds="40" invocations="25282" avgMicrosecondsPerInvocation="1" maxMicrosecondsPerInvocation="941" standardDeviationMicrosecondsPerInvocation="9"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.DumbMethods" totalMilliseconds="40" invocations="170" avgMicrosecondsPerInvocation="238" maxMicrosecondsPerInvocation="2238" standardDeviationMicrosecondsPerInvocation="339"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="39" invocations="170" avgMicrosecondsPerInvocation="233" maxMicrosecondsPerInvocation="7872" standardDeviationMicrosecondsPerInvocation="840"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.SharedVariableAtomicityDetector" totalMilliseconds="38" invocations="170" avgMicrosecondsPerInvocation="229" maxMicrosecondsPerInvocation="8820" standardDeviationMicrosecondsPerInvocation="913"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.obl.ObligationAnalysis" totalMilliseconds="36" invocations="275" avgMicrosecondsPerInvocation="133" maxMicrosecondsPerInvocation="890" standardDeviationMicrosecondsPerInvocation="140"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.password.ConstantPasswordDetector" totalMilliseconds="35" invocations="170" avgMicrosecondsPerInvocation="210" maxMicrosecondsPerInvocation="3827" standardDeviationMicrosecondsPerInvocation="432"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindInconsistentSync2" totalMilliseconds="35" invocations="170" avgMicrosecondsPerInvocation="210" maxMicrosecondsPerInvocation="2600" standardDeviationMicrosecondsPerInvocation="312"/>
+      <ClassProfile name="edu.umd.cs.findbugs.DetectorToDetector2Adapter" totalMilliseconds="35" invocations="46712" avgMicrosecondsPerInvocation="0" maxMicrosecondsPerInvocation="135" standardDeviationMicrosecondsPerInvocation="1"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" totalMilliseconds="34" invocations="1265" avgMicrosecondsPerInvocation="27" maxMicrosecondsPerInvocation="5735" standardDeviationMicrosecondsPerInvocation="227"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUselessObjects" totalMilliseconds="33" invocations="170" avgMicrosecondsPerInvocation="198" maxMicrosecondsPerInvocation="4640" standardDeviationMicrosecondsPerInvocation="463"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindHEmismatch" totalMilliseconds="32" invocations="170" avgMicrosecondsPerInvocation="192" maxMicrosecondsPerInvocation="4467" standardDeviationMicrosecondsPerInvocation="414"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref$CheckCallSitesAndReturnInstructions" totalMilliseconds="30" invocations="1201" avgMicrosecondsPerInvocation="25" maxMicrosecondsPerInvocation="1008" standardDeviationMicrosecondsPerInvocation="56"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="29" invocations="724" avgMicrosecondsPerInvocation="41" maxMicrosecondsPerInvocation="5198" standardDeviationMicrosecondsPerInvocation="324"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.DefaultEncodingDetector" totalMilliseconds="29" invocations="170" avgMicrosecondsPerInvocation="171" maxMicrosecondsPerInvocation="2170" standardDeviationMicrosecondsPerInvocation="356"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.RuntimeExceptionCapture" totalMilliseconds="28" invocations="170" avgMicrosecondsPerInvocation="170" maxMicrosecondsPerInvocation="3665" standardDeviationMicrosecondsPerInvocation="376"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison" totalMilliseconds="28" invocations="170" avgMicrosecondsPerInvocation="166" maxMicrosecondsPerInvocation="3165" standardDeviationMicrosecondsPerInvocation="315"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindDeadLocalStores" totalMilliseconds="28" invocations="170" avgMicrosecondsPerInvocation="165" maxMicrosecondsPerInvocation="2134" standardDeviationMicrosecondsPerInvocation="274"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPublicAttributes" totalMilliseconds="27" invocations="170" avgMicrosecondsPerInvocation="161" maxMicrosecondsPerInvocation="2336" standardDeviationMicrosecondsPerInvocation="277"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteSuppressedWarnings" totalMilliseconds="27" invocations="724" avgMicrosecondsPerInvocation="37" maxMicrosecondsPerInvocation="1902" standardDeviationMicrosecondsPerInvocation="114"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.SwitchFallthrough" totalMilliseconds="26" invocations="170" avgMicrosecondsPerInvocation="154" maxMicrosecondsPerInvocation="3155" standardDeviationMicrosecondsPerInvocation="309"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.file.PathTraversalDetector" totalMilliseconds="24" invocations="170" avgMicrosecondsPerInvocation="141" maxMicrosecondsPerInvocation="1285" standardDeviationMicrosecondsPerInvocation="195"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.injection.smtp.SmtpHeaderInjectionDetector" totalMilliseconds="23" invocations="170" avgMicrosecondsPerInvocation="138" maxMicrosecondsPerInvocation="12108" standardDeviationMicrosecondsPerInvocation="926"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref" totalMilliseconds="23" invocations="170" avgMicrosecondsPerInvocation="135" maxMicrosecondsPerInvocation="1585" standardDeviationMicrosecondsPerInvocation="184"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.MultipleInstantiationsOfSingletons" totalMilliseconds="22" invocations="170" avgMicrosecondsPerInvocation="130" maxMicrosecondsPerInvocation="1138" standardDeviationMicrosecondsPerInvocation="171"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOverridableMethodCall" totalMilliseconds="22" invocations="170" avgMicrosecondsPerInvocation="130" maxMicrosecondsPerInvocation="1285" standardDeviationMicrosecondsPerInvocation="204"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPuzzlers" totalMilliseconds="21" invocations="170" avgMicrosecondsPerInvocation="125" maxMicrosecondsPerInvocation="1303" standardDeviationMicrosecondsPerInvocation="181"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindBadCast2" totalMilliseconds="21" invocations="170" avgMicrosecondsPerInvocation="125" maxMicrosecondsPerInvocation="2460" standardDeviationMicrosecondsPerInvocation="324"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.asm.ClassReaderAnalysisEngine" totalMilliseconds="20" invocations="3203" avgMicrosecondsPerInvocation="6" maxMicrosecondsPerInvocation="3339" standardDeviationMicrosecondsPerInvocation="59"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReadReturnShouldBeChecked" totalMilliseconds="20" invocations="170" avgMicrosecondsPerInvocation="120" maxMicrosecondsPerInvocation="1459" standardDeviationMicrosecondsPerInvocation="187"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.injection.sql.SqlInjectionDetector" totalMilliseconds="20" invocations="170" avgMicrosecondsPerInvocation="120" maxMicrosecondsPerInvocation="4184" standardDeviationMicrosecondsPerInvocation="365"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindSelfComparison" totalMilliseconds="20" invocations="170" avgMicrosecondsPerInvocation="119" maxMicrosecondsPerInvocation="1631" standardDeviationMicrosecondsPerInvocation="198"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.RepeatedConditionals" totalMilliseconds="20" invocations="170" avgMicrosecondsPerInvocation="117" maxMicrosecondsPerInvocation="1282" standardDeviationMicrosecondsPerInvocation="195"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.PredictableRandomDetector" totalMilliseconds="19" invocations="170" avgMicrosecondsPerInvocation="115" maxMicrosecondsPerInvocation="1140" standardDeviationMicrosecondsPerInvocation="167"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUninitializedGet" totalMilliseconds="19" invocations="170" avgMicrosecondsPerInvocation="115" maxMicrosecondsPerInvocation="14529" standardDeviationMicrosecondsPerInvocation="1110"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.InfiniteLoop" totalMilliseconds="18" invocations="170" avgMicrosecondsPerInvocation="110" maxMicrosecondsPerInvocation="1364" standardDeviationMicrosecondsPerInvocation="173"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.WeakFilenameUtilsMethodDetector" totalMilliseconds="18" invocations="170" avgMicrosecondsPerInvocation="108" maxMicrosecondsPerInvocation="1215" standardDeviationMicrosecondsPerInvocation="158"/>
     </FindBugsProfile>
   </FindBugsSummary>
   <ClassFeatures></ClassFeatures>

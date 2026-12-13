@@ -289,7 +289,7 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppConfiguration.java",
-      "line": 193,
+      "line": 194,
       "type": "Could be refactored into a named static inner class"
     },
     {
@@ -1484,19 +1484,29 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 93,
+      "line": 141,
       "cwe": "CWE-173",
       "type": "Reliance on default encoding"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 213,
+      "line": 336,
       "cwe": "CWE-176",
       "type": "Improper handling of Unicode transformations"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 91,
+      "line": 436,
+      "type": "Found Spring endpoint"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+      "line": 460,
+      "type": "Found Spring endpoint"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+      "line": 139,
       "cwe": "CWE-918",
       "type": "URLConnection Server-Side Request Forgery (SSRF) and File Disclosure"
     },

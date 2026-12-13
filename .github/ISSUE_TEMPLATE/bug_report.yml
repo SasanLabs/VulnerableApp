@@ -1,0 +1,79 @@
+
+name: "🐛 Bug report"
+description: Create a bug report for the website
+labels:
+  - Need-To-Look
+  - bug
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!IMPORTANT]
+        > Before opening a bug report, please read our [Security Policy](https://github.com/SasanLabs/VulnerableApp/security/policy).
+        > VulnerableApp is deliberately vulnerable, so vulnerabilities in its vulnerable endpoints and levels are by design and should **not** be reported as bugs.
+
+  - type: textarea
+    id: expected-behaviour
+    attributes:
+      label: Describe the bug or Expected behaviour
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: Actual behavior
+      description: Describe what actually happened.
+    validations:
+      required: true
+
+  - type: input
+    id: problem
+    attributes:
+      label: Problem with this page
+      description: The page URL you encounter issues on. Leave blank if the issue is not related to a specific page.
+      placeholder: Enter the URL of the affected page (optional)
+    validations:
+      required: false
+
+  - type: textarea
+    id: possible-solution
+    attributes:
+      label: Possible solution
+      description: If you have suggestions on a fix for the bug, please describe it here.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Add any other context about the problem here.
+      placeholder: Add screenshots, links, or other relevant information.
+    validations:
+      required: false
+
+  - type: textarea
+    id: contributing-fix
+    attributes:
+      label: Are you interested in contributing a fix?
+      description: |
+        Indicate if this is something you would like to work on, and how we can best support you in doing so.
+        More details on [contributing](https://github.com/SasanLabs/VulnerableApp/blob/master/.github/CONTRIBUTING.md).
+    validations:
+      required: false
