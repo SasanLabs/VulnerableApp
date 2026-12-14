@@ -1,0 +1,18 @@
+<div id="RefreshHeaderBasedInjection">
+	<div>
+		Challenge content in OWASP VulnerableApp is loaded with Ajax calls, and
+		a browser only follows a Refresh header in a document it opened itself, not in an
+		Ajax response. So open the endpoint directly to see the redirect:
+		<a id="placeholder" target="_blank" rel="noopener"></a>
+		<br /><br />
+		The endpoint answers with status 200 and a <code>Refresh: 0; url=...</code>
+		header instead of a 3xx status with a <code>Location</code> header. Browsers
+		still navigate to the URL in it, so a filter that only looks for 3xx
+		redirects can miss it.
+		<br />
+		<div id="mindset">
+		Think of the URL above as a page that sends you on to another page after a
+		short notice, for example after a successful action.
+		</div>
+	</div>
+</div>
