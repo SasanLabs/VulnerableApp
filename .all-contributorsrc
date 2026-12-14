@@ -558,6 +558,33 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "vasco-branco06",
+      "name": "Vasco Branco",
+      "avatar_url": "https://avatars.githubusercontent.com/u/306218001?v=4",
+      "profile": "https://vascobranco.com/",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "flaviomartil",
+      "name": "Flávio Martil",
+      "avatar_url": "https://avatars.githubusercontent.com/u/60192455?v=4",
+      "profile": "https://flaviomartil.com",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "Beehtrix",
+      "name": "Beehtrix",
+      "avatar_url": "https://avatars.githubusercontent.com/u/26940511?v=4",
+      "profile": "https://github.com/Beehtrix",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7,
