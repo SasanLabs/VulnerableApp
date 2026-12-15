@@ -3,6 +3,31 @@
   "scanType": "SAST",
   "findings": [
     {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
+      "line": 72,
+      "cwe": "CWE-79"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
+      "line": 99,
+      "cwe": "CWE-79"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+      "line": 59,
+      "cwe": "CWE-79"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+      "line": 91,
+      "cwe": "CWE-79"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+      "line": 125,
+      "cwe": "CWE-79"
+    },
+    {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.java",
       "line": 48,
       "cwe": "CWE-90"
@@ -11,61 +36,6 @@
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.java",
       "line": 76,
       "cwe": "CWE-90"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 144,
-      "cwe": "CWE-918"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 171,
-      "cwe": "CWE-918"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 186,
-      "cwe": "CWE-918"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
-      "line": 383,
-      "cwe": "CWE-1333"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
-      "line": 383,
-      "cwe": "CWE-400"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
-      "line": 384,
-      "cwe": "CWE-1333"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
-      "line": 384,
-      "cwe": "CWE-400"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
-      "line": 86,
-      "cwe": "CWE-1333"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
-      "line": 86,
-      "cwe": "CWE-400"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
-      "line": 118,
-      "cwe": "CWE-1333"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
-      "line": 118,
-      "cwe": "CWE-400"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
@@ -118,251 +88,6 @@
       "cwe": "CWE-88"
     },
     {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 122,
-      "cwe": "CWE-611"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 122,
-      "cwe": "CWE-776"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 122,
-      "cwe": "CWE-827"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 490,
-      "cwe": "CWE-611"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 490,
-      "cwe": "CWE-776"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
-      "line": 490,
-      "cwe": "CWE-827"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
-      "line": 56,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
-      "line": 56,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
-      "line": 98,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
-      "line": 98,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
-      "line": 140,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
-      "line": 140,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
-      "line": 190,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
-      "line": 190,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 92,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 92,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 152,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 152,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 215,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 215,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
-      "line": 90,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
-      "line": 90,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 281,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 281,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
-      "line": 120,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
-      "line": 120,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
-      "line": 135,
-      "cwe": "CWE-89"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
-      "line": 135,
-      "cwe": "CWE-564"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
-      "line": 72,
-      "cwe": "CWE-79"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
-      "line": 99,
-      "cwe": "CWE-79"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
-      "line": 59,
-      "cwe": "CWE-79"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
-      "line": 91,
-      "cwe": "CWE-79"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
-      "line": 125,
-      "cwe": "CWE-79"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
-      "line": 62,
-      "cwe": "CWE-22"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
-      "line": 62,
-      "cwe": "CWE-23"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
-      "line": 62,
-      "cwe": "CWE-36"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
-      "line": 62,
-      "cwe": "CWE-73"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
-      "line": 66,
-      "cwe": "CWE-22"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
-      "line": 66,
-      "cwe": "CWE-23"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
-      "line": 66,
-      "cwe": "CWE-36"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
-      "line": 66,
-      "cwe": "CWE-73"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
-      "line": 135,
-      "cwe": "CWE-22"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
-      "line": 135,
-      "cwe": "CWE-23"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
-      "line": 135,
-      "cwe": "CWE-36"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
-      "line": 135,
-      "cwe": "CWE-73"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
-      "line": 71,
-      "cwe": "CWE-22"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
-      "line": 71,
-      "cwe": "CWE-23"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
-      "line": 71,
-      "cwe": "CWE-36"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
-      "line": 71,
-      "cwe": "CWE-73"
-    },
-    {
       "filePath": "src/main/java/org/sasanlabs/internal/utility/EncryptionUtils.java",
       "line": 93,
       "cwe": "CWE-327"
@@ -393,34 +118,279 @@
       "cwe": "CWE-328"
     },
     {
-      "filePath": "src/main/java/org/sasanlabs/benchmark/controller/BenchmarkController.java",
-      "line": 61,
-      "cwe": "CWE-117"
+      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
+      "line": 62,
+      "cwe": "CWE-22"
     },
     {
-      "filePath": "src/main/java/org/sasanlabs/benchmark/controller/BenchmarkController.java",
+      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
+      "line": 62,
+      "cwe": "CWE-23"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
+      "line": 62,
+      "cwe": "CWE-36"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
+      "line": 62,
+      "cwe": "CWE-73"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
       "line": 66,
-      "cwe": "CWE-117"
+      "cwe": "CWE-22"
     },
     {
-      "filePath": "src/main/java/org/sasanlabs/service/email/EmailServiceImpl.java",
-      "line": 50,
-      "cwe": "CWE-117"
+      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
+      "line": 66,
+      "cwe": "CWE-23"
     },
     {
-      "filePath": "src/main/java/org/sasanlabs/service/email/EmailServiceImpl.java",
-      "line": 65,
-      "cwe": "CWE-117"
+      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
+      "line": 66,
+      "cwe": "CWE-36"
     },
     {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
+      "filePath": "src/main/java/org/sasanlabs/benchmark/service/BenchmarkResultWriter.java",
+      "line": 66,
+      "cwe": "CWE-73"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+      "line": 135,
+      "cwe": "CWE-22"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+      "line": 135,
+      "cwe": "CWE-23"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+      "line": 135,
+      "cwe": "CWE-36"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+      "line": 135,
+      "cwe": "CWE-73"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
       "line": 71,
-      "cwe": "CWE-117"
+      "cwe": "CWE-22"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+      "line": 71,
+      "cwe": "CWE-23"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+      "line": 71,
+      "cwe": "CWE-36"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+      "line": 71,
+      "cwe": "CWE-73"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 105,
-      "cwe": "CWE-117"
+      "line": 144,
+      "cwe": "CWE-918"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+      "line": 171,
+      "cwe": "CWE-918"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+      "line": 186,
+      "cwe": "CWE-918"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+      "line": 122,
+      "cwe": "CWE-611"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+      "line": 122,
+      "cwe": "CWE-776"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+      "line": 122,
+      "cwe": "CWE-827"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+      "line": 490,
+      "cwe": "CWE-611"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+      "line": 490,
+      "cwe": "CWE-776"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+      "line": 490,
+      "cwe": "CWE-827"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
+      "line": 56,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
+      "line": 56,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+      "line": 98,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+      "line": 98,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+      "line": 140,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+      "line": 140,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+      "line": 190,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+      "line": 190,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+      "line": 92,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+      "line": 92,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+      "line": 152,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+      "line": 152,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+      "line": 215,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+      "line": 215,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+      "line": 281,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+      "line": 281,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+      "line": 90,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+      "line": 90,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+      "line": 120,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+      "line": 120,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+      "line": 135,
+      "cwe": "CWE-89"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+      "line": 135,
+      "cwe": "CWE-564"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
+      "line": 383,
+      "cwe": "CWE-1333"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
+      "line": 383,
+      "cwe": "CWE-400"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
+      "line": 384,
+      "cwe": "CWE-1333"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
+      "line": 384,
+      "cwe": "CWE-400"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+      "line": 86,
+      "cwe": "CWE-1333"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+      "line": 86,
+      "cwe": "CWE-400"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+      "line": 118,
+      "cwe": "CWE-1333"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+      "line": 118,
+      "cwe": "CWE-400"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
@@ -456,6 +426,36 @@
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
       "line": 154,
       "cwe": "CWE-328"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/benchmark/controller/BenchmarkController.java",
+      "line": 61,
+      "cwe": "CWE-117"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/benchmark/controller/BenchmarkController.java",
+      "line": 66,
+      "cwe": "CWE-117"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/email/EmailServiceImpl.java",
+      "line": 50,
+      "cwe": "CWE-117"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/email/EmailServiceImpl.java",
+      "line": 65,
+      "cwe": "CWE-117"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
+      "line": 71,
+      "cwe": "CWE-117"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+      "line": 105,
+      "cwe": "CWE-117"
     }
   ]
 }
