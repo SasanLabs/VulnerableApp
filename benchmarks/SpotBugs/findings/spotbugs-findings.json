@@ -289,7 +289,7 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppConfiguration.java",
-      "line": 199,
+      "line": 201,
       "type": "Could be refactored into a named static inner class"
     },
     {
@@ -1514,6 +1514,41 @@
       "line": 144,
       "cwe": "CWE-918",
       "type": "URLConnection Server-Side Request Forgery (SSRF) and File Disclosure"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/websocket/AgentLoginService.java",
+      "line": 41,
+      "cwe": "CWE-374",
+      "type": "May expose internal representation by incorporating reference to mutable object"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/websocket/ConversationResponse.java",
+      "line": 39,
+      "cwe": "CWE-374",
+      "type": "May expose internal representation by returning reference to mutable object"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/websocket/ConversationResponse.java",
+      "line": 26,
+      "cwe": "CWE-374",
+      "type": "May expose internal representation by incorporating reference to mutable object"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/websocket/WebSocketLoginController.java",
+      "line": 54,
+      "cwe": "CWE-614",
+      "type": "Cookie without the secure flag"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/websocket/WebSocketLoginController.java",
+      "line": 48,
+      "type": "Found Spring endpoint"
+    },
+    {
+      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/websocket/WebSocketVulnerability.java",
+      "line": 89,
+      "cwe": "CWE-374",
+      "type": "May expose internal representation by incorporating reference to mutable object"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
