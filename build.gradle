@@ -170,7 +170,7 @@ dependencies {
     // https://mvnrepository.com/artifact/org.apache.commons/commons-csv
     implementation 'org.apache.commons:commons-csv:1.10.0'
 
-    implementation 'io.github.sasanlabs:facade-schema:1.0.3'
+    implementation 'io.github.sasanlabs:facade-schema:1.0.4'
 
     // https://mvnrepository.com/artifact/commons-codec/commons-codec
     implementation 'commons-codec:commons-codec:1.15'

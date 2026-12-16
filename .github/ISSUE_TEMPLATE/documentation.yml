@@ -1,0 +1,41 @@
+name: '📝 Documentation'
+description: Report missing, incorrect, unclear documentation or which could be improved
+labels: 'documentation'
+
+body:
+  - type: textarea
+    attributes:
+      label: What documentation needs to be improved?
+      description: Describe the missing, incorrect, outdated, or unclear documentation.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Where is the documentation issue?
+      description: Provide the file name, page, section, or link where the issue exists.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: What changes would you suggest?
+      description: Describe how the documentation can be improved.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Additional context
+      description: Add any other context, examples, or screenshots about the documentation issue here.
+
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to help fix this issue?
+      description: We'll provide any advice and guidance you need.
+      options:
+        - 'No, I am only reporting it'
+        - 'Yes, I would like to try fixing it'
+    validations:
+      required: false
