@@ -20,8 +20,8 @@ public class BenchmarkConfiguration {
             RestTemplateBuilder builder,
             @Value("${benchmark.dast.ground-truth.connect-timeout-ms:5000}") long connectMs,
             @Value("${benchmark.dast.ground-truth.read-timeout-ms:10000}") long readMs) {
-        return builder.setConnectTimeout(Duration.ofMillis(connectMs))
-                .setReadTimeout(Duration.ofMillis(readMs))
+        return builder.connectTimeout(Duration.ofMillis(connectMs))
+                .readTimeout(Duration.ofMillis(readMs))
                 .build();
     }
 }

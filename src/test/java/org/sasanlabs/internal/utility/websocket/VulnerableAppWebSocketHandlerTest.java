@@ -93,7 +93,7 @@ class VulnerableAppWebSocketHandlerTest {
                 .isInstanceOf(WebSocketHandlingException.class)
                 .hasMessageNotContaining("boom")
                 .hasCauseInstanceOf(IOException.class)
-                .getCause()
+                .cause()
                 .hasMessage("boom");
     }
 
