@@ -8,7 +8,7 @@ package org.sasanlabs.configuration;
 import org.sasanlabs.service.vulnerability.fileupload.UnrestrictedFileUpload;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
-import org.springframework.core.io.PathResource;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -33,7 +33,8 @@ public class UnrestrictedFileUploadWebConfiguration implements WebMvcConfigurer 
         // can't be misread as part of the URL instead of the path.
         registry.addResourceHandler("/upload/**")
                 .addResourceLocations(
-                        new PathResource(
-                                UnrestrictedFileUpload.rootUploadDirectory().toAbsolutePath()));
+                        new FileSystemResource(
+                                UnrestrictedFileUpload.rootUploadDirectory().toAbsolutePath()
+                                        + "/"));
     }
 }
