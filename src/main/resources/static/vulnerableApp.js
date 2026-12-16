@@ -10,6 +10,7 @@ const variantTooltip = {
 
 let vulnerabilitySelected = "";
 let vulnerabilityLevelSelected = "";
+let vulnerabilityLevelProtocol = "HTTP";
 
 const MODE_SCANNER = "SCANNER";
 const MODE_CHALLENGE = "CHALLENGE";
@@ -98,6 +99,9 @@ function _callbackForInnerMasterOnClickEvent(
     clearSelectedInnerMaster();
     vulnerabilityLevelSelected =
       vulnerableAppEndPointData[id]["Detailed Information"][key]["Level"];
+    vulnerabilityLevelProtocol =
+      vulnerableAppEndPointData[id]["Detailed Information"][key]["Protocol"] ||
+      "HTTP";
     this.classList.add("active-item");
     let levelChallengeCards = _getChallengeCardsForLevel(
       vulnerableAppEndPointData,
@@ -299,7 +303,22 @@ function getUrlForVulnerability() {
   return "/VulnerableApp/" + vulnerabilitySelected;
 }
 
+// Returning a ws(s):// URL for a WebSocket level and an http path for everything else from
+// one method, based on hidden state, is what let LEVEL_3's own HTTP session-setup call
+// silently turn into a WebSocket URL once this method became protocol-aware. Kept for
+// consistency with the facade's version of this function and for existing HTTP-only callers,
+// but a level's own script should call getHttpUrlForVulnerabilityLevel() or
+// getWebSocketUrlForVulnerabilityLevel() instead, so the transport is explicit at the call
+// site rather than depending on the active level's protocol.
 function getUrlForVulnerabilityLevel() {
+  return vulnerabilityLevelProtocol === "WS"
+    ? getWebSocketUrlForVulnerabilityLevel()
+    : getHttpUrlForVulnerabilityLevel();
+}
+
+// Always the HTTP(S) path, even for a WebSocket level, for a companion REST endpoint such as
+// a WebSocket level's own session setup.
+function getHttpUrlForVulnerabilityLevel() {
   return (
     "/VulnerableApp/" + vulnerabilitySelected + "/" + vulnerabilityLevelSelected
   );

@@ -55,4 +55,4 @@ The project needs JDK 17. Formatting and the build also need Node.js with npm (S
 
 ## Safety
 
-Run the app only locally, in a VM or in a container, never exposed to the internet (see [SECURITY.md](../SECURITY.md)). Do not add real credentials, tokens or personal data to code, tests or logs.
+Run the app only locally, in a VM or in a container, never exposed to the internet (see [SECURITY.md](SECURITY.md)). Do not add real credentials, tokens or personal data to code, tests or logs.
