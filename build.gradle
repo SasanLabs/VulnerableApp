@@ -46,7 +46,6 @@ java {
 
 spotless {
     java {
-        // Don't enforce the license, just the format.
         clearSteps()
         googleJavaFormat('1.17.0').aosp()
         licenseHeader('''/*
