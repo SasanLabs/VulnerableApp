@@ -7,17 +7,20 @@ Run:
     python3 -m pytest benchmarks/SonarQube/scripts/ -v
 """
 
+import io
 import json
 import os
 import sys
+import urllib.error
 
 import pytest
 
 sys.path.insert(0, os.path.dirname(__file__))
 
 import convert_sonarqube_to_benchmark as converter
+import export_sonarqube_report as exporter
 from convert_sonarqube_to_benchmark import convert, convert_hotspots, relative_path, rule_cwes
-from export_sonarqube_report import export, fetch_pages
+from export_sonarqube_report import export, fetch_pages, write_files
 
 PATH = "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java"
 
@@ -186,6 +189,33 @@ def test_export_saves_the_cwe_of_active_and_reported_security_rules():
     assert {"issues-1.json", "hotspots-1.json", "rules-1.json", "profiles.json", "plugins.json"} <= set(files)
 
 
+def test_write_files_only_replaces_its_own_pages(tmp_path):
+    for name in ("issues-1.json", "issues-2.json", "package.json", "issues-notes.json"):
+        (tmp_path / name).write_text("{}", encoding="utf-8")
+    write_files(tmp_path, {"issues-1.json": {"new": True}})
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["issues-1.json", "issues-notes.json", "package.json"]
+    assert json.loads((tmp_path / "issues-1.json").read_text()) == {"new": True}
+
+
+@pytest.mark.parametrize("failure, message", [
+    (urllib.error.HTTPError("http://sonar/api", 403, "Forbidden", {},
+                            io.BytesIO(b'{"errors":[{"msg":"Insufficient privileges"}]}')),
+     "Insufficient privileges"),
+    (KeyError("paging"), "'paging' is missing"),
+])
+def test_export_main_reports_the_reason_of_a_failure(monkeypatch, tmp_path, capsys, failure, message):
+    def get(path, params):
+        raise failure
+
+    monkeypatch.setenv("SONAR_TOKEN", "unused")
+    monkeypatch.setattr(exporter, "api_client", lambda url, token: get)
+    monkeypatch.setattr(sys, "argv", ["export", "--output", str(tmp_path)])
+    with pytest.raises(SystemExit) as exit_info:
+        exporter.main()
+    assert exit_info.value.code == 1
+    assert message in capsys.readouterr().err
+
+
 # --- hotspots ---------------------------------------------------------------
 
 def _run_main(monkeypatch, tmp_path, issue_pages, hotspot_pages):
@@ -222,3 +252,12 @@ def test_main_fails_on_an_error_response(monkeypatch, tmp_path, capsys):
                   [_page("hotspots", [])])
     assert exit_info.value.code == 1
     assert "Insufficient privileges" in capsys.readouterr().err
+
+
+def test_main_reports_a_missing_field(monkeypatch, tmp_path, capsys):
+    issue = _issue()
+    del issue["component"]
+    with pytest.raises(SystemExit) as exit_info:
+        _run_main(monkeypatch, tmp_path, [_page("issues", [issue])], [_page("hotspots", [])])
+    assert exit_info.value.code == 1
+    assert "'component' is missing" in capsys.readouterr().err

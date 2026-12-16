@@ -197,6 +197,9 @@ def main() -> None:
         cwe_by_rule = json.loads((directory / "rule-cwe.json").read_text(encoding="utf-8"))
         benchmark_input = convert(_read_pages(directory, "issues"), cwe_by_rule)
         hotspots = convert_hotspots(_read_pages(directory, "hotspots"))
+    except KeyError as error:
+        print(f"ERROR: unexpected SonarQube response, {error} is missing", file=sys.stderr)
+        sys.exit(1)
     except (OSError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(1)

@@ -23,9 +23,9 @@ jobs:
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       # The analyzers and their rules are bundled in the server image, so these
-      # two tags pin everything that decides the findings
-      SONARQUBE_IMAGE: sonarqube:26.12.0.136340-community
-      SCANNER_IMAGE: sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0
+      # two references pin the server, the rules and the scanner
+      SONARQUBE_IMAGE: sonarqube:26.12.0.136340-community@sha256:94ee8e7807f7eabc591eb00000a71d6d4e13327e631a3af0cd9b8abe2d3d6be6
+      SCANNER_IMAGE: sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0@sha256:8bb84373f00346f9a579adb7ccb2999f8cd050ab7167fa9ae08a16069de03c84
       SONAR_URL: http://127.0.0.1:9000
       SONAR_PROJECT: vulnerableapp
       SCAN_DIR: benchmarks/SonarQube/.scan
@@ -95,7 +95,7 @@ jobs:
 
           echo "Waiting for SonarQube..."
           for _ in {1..60}; do
-            if curl -sf "$SONAR_URL/api/system/status" | grep -q '"status":"UP"'; then
+            if curl -sf --max-time 10 "$SONAR_URL/api/system/status" | grep -q '"status":"UP"'; then
               echo "SonarQube is ready"
               exit 0
             fi
@@ -150,17 +150,20 @@ jobs:
       - name: Wait for the analysis
         run: |
           task=$(sed -n 's/^ceTaskId=//p' "$SCAN_DIR/scannerwork/report-task.txt")
+          status=unknown
           for _ in {1..120}; do
-            curl -sS --fail-with-body -H "Authorization: Bearer $SONAR_TOKEN" \
-              "$SONAR_URL/api/ce/task?id=$task" -o "$SCAN_DIR/ce-task.json"
-            status=$(jq -r .task.status "$SCAN_DIR/ce-task.json")
+            # A single failed request is retried on the next attempt
+            if curl -sSf --max-time 10 -H "Authorization: Bearer $SONAR_TOKEN" \
+              "$SONAR_URL/api/ce/task?id=$task" -o "$SCAN_DIR/ce-task.json"; then
+              status=$(jq -r .task.status "$SCAN_DIR/ce-task.json")
+            fi
             case "$status" in
               SUCCESS) echo "Analysis processed"; exit 0 ;;
               FAILED|CANCELED) echo "Analysis $status"; cat "$SCAN_DIR/ce-task.json"; exit 1 ;;
             esac
             sleep 5
           done
-          echo "Analysis still $status after 10 minutes"
+          echo "Analysis not processed in time, last status: $status"
           exit 1
 
       # ------------------------------------------------------------------
@@ -184,7 +187,7 @@ jobs:
         run: |
           echo "Waiting for VulnerableApp..."
           for _ in {1..40}; do
-            if curl -sf http://localhost/VulnerableApp/scanner/sast >/dev/null; then
+            if curl -sf --max-time 10 http://localhost/VulnerableApp/scanner/sast >/dev/null; then
               echo "App is ready"
               exit 0
             fi
@@ -266,10 +269,10 @@ jobs:
           mkdir -p "$SCAN_DIR"
           {
             echo "Commit: $GITHUB_SHA"
-            docker image inspect --format '{{index .RepoTags 0}} {{index .RepoDigests 0}}' \
-              "$SONARQUBE_IMAGE" "$SCANNER_IMAGE"
+            echo "Server: $SONARQUBE_IMAGE"
+            echo "Scanner: $SCANNER_IMAGE"
             java -version
-          } > "$SCAN_DIR/tool-versions.txt" 2>&1 || true
+          } > "$SCAN_DIR/tool-versions.txt" 2>&1
           cp src/main/resources/scanner/sast/expectedIssues.csv "$SCAN_DIR/"
           docker logs sonarqube > "$SCAN_DIR/sonarqube.log" 2>&1 || true
           docker compose -f docker-compose.without_llm.yml logs --no-color > "$SCAN_DIR/vulnerableapp.log" 2>&1 || true

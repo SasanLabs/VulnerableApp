@@ -43,6 +43,7 @@ from typing import Callable
 
 PAGE_SIZE = 500
 SECURITY_TYPES = ("VULNERABILITY", "SECURITY_HOTSPOT")
+PAGED_FILES = ("issues", "hotspots", "rules")
 
 
 def api_client(url: str, token: str) -> Callable[[str, dict], dict]:
@@ -102,6 +103,16 @@ def export(get: Callable[[str, dict], dict], project: str, language: str) -> dic
     return files
 
 
+def write_files(output: Path, files: dict[str, dict]) -> None:
+    """Write the responses, without leaving pages of an earlier, longer export."""
+    output.mkdir(parents=True, exist_ok=True)
+    for name in PAGED_FILES:
+        for old in output.glob(f"{name}-[0-9]*.json"):
+            old.unlink()
+    for name, content in files.items():
+        (output / name).write_text(json.dumps(content, indent=2), encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Save the SonarQube Web API responses of an analysed project."
@@ -120,17 +131,19 @@ def main() -> None:
 
     try:
         files = export(api_client(args.url, token), args.project, args.language)
-    except (urllib.error.URLError, ValueError) as error:
+    except urllib.error.HTTPError as error:
+        body = error.read().decode("utf-8", "replace")
+        print(f"ERROR: {error} for {error.url}: {body}", file=sys.stderr)
+        sys.exit(1)
+    except KeyError as error:
+        print(f"ERROR: unexpected SonarQube response, {error} is missing", file=sys.stderr)
+        sys.exit(1)
+    except (OSError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(1)
 
     output = Path(args.output)
-    output.mkdir(parents=True, exist_ok=True)
-    # Pages of an earlier, longer export would be read as part of this one
-    for old in output.glob("*.json"):
-        old.unlink()
-    for name, content in files.items():
-        (output / name).write_text(json.dumps(content, indent=2), encoding="utf-8")
+    write_files(output, files)
     print(f"Saved {len(files)} file(s) -> {output}")
 
 
