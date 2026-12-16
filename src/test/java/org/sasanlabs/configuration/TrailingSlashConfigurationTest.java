@@ -1,3 +1,8 @@
+/*
+ * Copyright 2026 SasanLabs
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package org.sasanlabs.configuration;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
