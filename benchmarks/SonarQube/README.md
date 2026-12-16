@@ -40,11 +40,11 @@ To run it locally, from the repository root:
 
    ```bash
    ./gradlew bootJar
-   unzip -q build/libs/VulnerableApp-1.0.0.jar 'BOOT-INF/lib/*' -d build/sonar-libs
+   unzip -qo build/libs/VulnerableApp-1.0.0.jar 'BOOT-INF/lib/*' -d build/sonar-libs
    ```
 
 2. Start the server and wait until `http://127.0.0.1:9000/api/system/status`
-   says `UP`:
+   says `UP`. If an earlier run was not cleaned up, do step 7 first:
 
    ```bash
    docker network create sonarqube
@@ -82,23 +82,31 @@ To run it locally, from the repository root:
        -o benchmarks/SonarQube/sonarqube-results.json
    ```
 
+7. Remove the server and its data:
+
+   ```bash
+   docker rm -f -v sonarqube
+   docker network rm sonarqube
+   ```
+
 ## Pinned versions and limits
 
-| Item                    | Value                                                                                          |
-|-------------------------|------------------------------------------------------------------------------------------------|
-| Server                  | `sonarqube:26.12.0.136340-community`                                                           |
-| Scanner                 | `sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0`                                              |
-| Analyzers and rules     | Bundled in the server image: Java `9.0.0.60184`, PHP `4.3.0.27406`                             |
-| Quality profile                   | Results file                                                            |
-| Scanned sources         | `src/main/java`, with the compiled classes and the dependency jars                             |
-| Source and ground truth | The same checkout: the image served by the app is built from it                                |
-| Bounds                  | 4 GB each for server and scanner, 5 minutes to start, 20 to scan, 10 to process, 60 per job    |
+| Item                    | Value                                                                                                   |
+|-------------------------|---------------------------------------------------------------------------------------------------------|
+| Server                  | `sonarqube:26.12.0.136340-community`                                                                    |
+| Scanner                 | `sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0`                                                       |
+| Analyzers and rules     | Bundled in the server image: Java `9.0.0.60184`, PHP `4.3.0.27406`                                      |
+| Quality profile         | `Sonar way core`, the default Java profile: 263 active rules, 59 of them of type Vulnerability          |
+| Scanned sources         | `src/main/java`, with the compiled classes and the dependency jars                                      |
+| Source and ground truth | The same checkout: the image served by the app is built from it                                         |
+| Bounds                  | 4 GB each for server and scanner, about 5 minutes to start, 20 to scan, about 10 to process, 60 per job |
 
-The image holds 63 Java rules of type Vulnerability. The 59 active ones are the
-same in the three "Sonar way" profiles, so a larger profile would not add any
-scored finding.
+The workflow also pins both images by digest. To update, change the two
+references (tag and digest) at the top of the workflow and the tags in this file.
 
-To update, change the two tags at the top of the workflow and in this file.
+The image holds 63 Java rules of type Vulnerability. `Sonar way core`,
+`Sonar way extended` and `Sonar way comprehensive` activate the same 59, so a
+larger one of these profiles would not add any scored finding.
 
 ## Scripts
 
@@ -127,7 +135,43 @@ type Vulnerability: the path, the line SonarQube reports, and the CWE.
   artifacts, and never sent to the benchmark. See below for why that file is
   empty with the pinned version.
 
+## Rules and benchmark categories
+
+The table maps the benchmark categories to the active rules that declare the same
+CWE, which a finding needs to match. It says that a rule exists, not that it
+detects the issue: several of them target other code, such as Android
+(`java:S6288`, `java:S6363`) or template engines (`java:S5247`).
+
+| Benchmark category                           | Expected CWE | SonarQube rules                                        |
+|----------------------------------------------|--------------|--------------------------------------------------------|
+| SQL injection                                | CWE-89       | `java:S2077`                                           |
+| Cross-site scripting (reflected, persistent) | CWE-79       | `java:S5247`, `java:S6363`                             |
+| Cryptographic failures                       | CWE-326      | `java:S2245`, `java:S4423`, `java:S4426`, `java:S5547` |
+| Cryptographic failures                       | CWE-327      | `java:S2257`, `java:S4423`, `java:S5542`, `java:S5547` |
+| Weak randomness, predictable session IDs     | CWE-330      | `java:S2245`, `java:S4347`                             |
+| Plaintext password storage                   | CWE-256      | `java:S5344`                                           |
+| Weak password hashing                        | CWE-916      | `java:S5344`                                           |
+| JWT, server side                             | CWE-347      | `java:S5659`                                           |
+| JWT, client side                             | CWE-522      | `java:S6288`                                           |
+| Password reset token exposed via referrer    | CWE-200      | `java:S5689`, `java:S5804`                             |
+| Insecure password reset link                 | CWE-319      | `java:S5332`                                           |
+| Session fixation                             | CWE-384      | `java:S5876`                                           |
+| Uncontrolled resource consumption            | CWE-400      | `java:S5693`                                           |
+
+No active rule declares the CWE of the other categories, so their rows always
+appear in `missedItems`: path traversal (CWE-22), command injection (CWE-77), LDAP
+injection (CWE-90), header injection (CWE-113), username enumeration (CWE-204),
+missing login rate limiting (CWE-307), web cache poisoning (CWE-349), file upload
+(CWE-434), open redirect (CWE-601), XXE (CWE-611), missing logout invalidation
+(CWE-613), IDOR (CWE-639), password reset tokens (CWE-640), denial of service
+(CWE-730), SSRF (CWE-918), clickjacking (CWE-1021) and insecure JWT configuration
+(CWE-1188).
+
 ## Reading the results
+
+The figures below come from a local run of the workflow steps on 2026-12-16 (UTC),
+on the sources of commit `21b47d8`. The results file is newer once the workflow
+has run.
 
 - **No taint analysis.** Community Build does not include injection vulnerability
   detection, which follows user input through the code, nor the OWASP/CWE
@@ -135,25 +179,29 @@ type Vulnerability: the path, the line SonarQube reports, and the CWE.
   [commercial features](https://docs.sonarsource.com/sonarqube-community-build/feature-comparison-table/),
   and nothing here depends on them. The free rules look at code patterns, so
   these results say nothing about the commercial editions.
-- **Former hotspots count as vulnerabilities.** Sonar is phasing out security
-  hotspots, and the pinned version has no Java or PHP hotspot rule left: they
-  are now of type Vulnerability, with the tag `former-hotspot`. The converter
-  follows the type SonarQube reports. In the first run, 33 of the 38 issues came
-  from such rules, including all 9 detected rows: `java:S2077` flags SQL queries
-  that are built dynamically, without checking that user input reaches them.
-  `api/hotspots/search` is deprecated since 2026.4; the export still calls it,
-  so any hotspot of another version would be kept apart.
+- **Former hotspots count as vulnerabilities.** SonarQube deprecated security
+  hotspots in 2026.4, and the rules that raised them
+  [now raise vulnerabilities](https://docs.sonarsource.com/sonarqube-server/server-update-and-maintenance/release-notes).
+  The pinned version has no Java or PHP hotspot rule left. The converter follows
+  the type that SonarQube reports today. In this run, 33 of the 38 issues came
+  from rules with the tag `former-hotspot`, including all 9 detected rows:
+  `java:S2077` flags SQL queries that are built dynamically, without checking that
+  user input reaches them. The API reference of the pinned server also marks
+  `api/hotspots/search` as deprecated since 2026.4. The export still calls it, so
+  any hotspot of another version would be kept apart.
 - **Supported rules versus the whole benchmark.** `coverage` is over all the
-  expected rows. In the first run (106 rows), 38 rows had a CWE that no active
-  rule declares, such as command injection (CWE-77), path traversal (CWE-22),
-  XXE (CWE-611), SSRF (CWE-918), open redirect (CWE-601) and IDOR (CWE-639), so
-  they could not be detected. The other 68 rows are an upper bound, not a
-  promise: for CWE-79, for example, the only rules are about template engines and
-  Android WebViews.
-- **Matching is exact on the line and the CWE.** `java:S4036` reports two
-  expected command injection lines, but as CWE-426 and CWE-427 (search path),
-  not CWE-77, so they get no credit. `java:S4790` (weak hashes)
-  declares CWE-1240, while the ground truth uses CWE-916 for weak password hashing.
+  expected rows. In this run, 38 of the 106 rows had a CWE that no active rule
+  declares (see the list above), so they could not be detected. The other 68 rows
+  are an upper bound, not a promise.
+- **The line must be in the row's range and the CWE must be the same.** A finding
+  matches from `Line` to `Line + LineCount - 1`, as described in the
+  [SAST matching rules](../README.md#sast-matching-rules). For example, the SQL
+  injection expected at `AuthLoginService.java:55` spans 2 lines, and SonarQube
+  reports line 56. `java:S4036` reports two expected command injection lines, but
+  as CWE-426 and CWE-427 (search path), not CWE-77, so they get no credit.
+- **Weak hashes have another CWE.** `java:S4790` declares CWE-1240, while the
+  ground truth uses CWE-916 for weak password hashing, so it could not match those
+  rows. It reported no issue in this run.
 - **Unmatched is not false positive.** A rule with several CWEs gives one finding
   per CWE, so each detected SQL injection (CWE-89) leaves its sibling CWE-943 in
   `unmatchedItems`. Findings on `Variant.SECURE` levels, on classes without
@@ -162,12 +210,14 @@ type Vulnerability: the path, the line SonarQube reports, and the CWE.
 
 ## PHP
 
-PHP is a feasibility check only. It is not part of the workflow and has no score.
+PHP is a local feasibility check only. The workflow does not scan it, and it has
+no score.
 
 The same server and scanner can analyse
 [VulnerableApp-php](https://github.com/SasanLabs/VulnerableApp-php) without a
-build (`-Dsonar.sources=. -Dsonar.inclusions='**/*.php'`). A local run on commit
-`0c16dc9` analysed 25 files and reported 5 issues of type Vulnerability:
+build (`-Dsonar.sources=. -Dsonar.inclusions='**/*.php'`). A local run on
+2026-12-16 (UTC), on commit `0c16dc9`, analysed 25 files and reported 5 issues of
+type Vulnerability:
 hard-coded credentials (`php:S2068`, 2), clear-text protocols (`php:S5332`, 2)
 and a weak hash (`php:S4790`, 1). None of them is about the NoSQL injection, file
 upload or remote file inclusion flaws themselves.
