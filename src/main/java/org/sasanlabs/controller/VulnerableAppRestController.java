@@ -1,3 +1,8 @@
+/*
+ * Copyright 2026 SasanLabs
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package org.sasanlabs.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -59,8 +64,7 @@ public class VulnerableAppRestController {
      * @return Entire information for the application.
      * @throws JsonProcessingException if the information cannot be serialized to JSON
      */
-    @GetMapping
-    @RequestMapping("/allEndPoint")
+    @GetMapping("/allEndPoint")
     public String allEndPoints() throws JsonProcessingException {
         return "<pre>"
                 + JSONSerializationUtils.serializeWithPrettyPrintJSON(
@@ -74,8 +78,7 @@ public class VulnerableAppRestController {
      * @return List of {@link VulnerabilityDefinition}s.
      * @throws JsonProcessingException if the definitions cannot be processed
      */
-    @GetMapping
-    @RequestMapping("/VulnerabilityDefinitions")
+    @GetMapping("/VulnerabilityDefinitions")
     public List<VulnerabilityDefinition> getVulnerabilityDefinitions()
             throws JsonProcessingException {
         return getAllSupportedEndPoints.getVulnerabilityDefinitions();
@@ -92,8 +95,7 @@ public class VulnerableAppRestController {
      * @return Entire information for the application.
      * @throws JsonProcessingException if the information cannot be processed
      */
-    @GetMapping
-    @RequestMapping("/allEndPointJson")
+    @GetMapping("/allEndPointJson")
     public List<AllEndPointsResponseBean> allEndPointsJsonResponse()
             throws JsonProcessingException {
         return getAllSupportedEndPoints.getSupportedEndPoints();
@@ -113,8 +115,7 @@ public class VulnerableAppRestController {
      *     header identifying the successor.
      */
     @Deprecated(forRemoval = true)
-    @GetMapping
-    @RequestMapping("/scanner")
+    @GetMapping("/scanner")
     public ResponseEntity<List<ScannerResponseBean>> getScannerRelatedInformation(
             HttpServletRequest request) throws JsonProcessingException, UnknownHostException {
         String appUrl = applicationUrl(request);
@@ -135,8 +136,7 @@ public class VulnerableAppRestController {
      * @throws JsonProcessingException if the scanner information cannot be processed
      * @throws UnknownHostException if the host of the application cannot be resolved
      */
-    @GetMapping
-    @RequestMapping("/scanner/dast")
+    @GetMapping("/scanner/dast")
     public List<ScannerResponseBean> getDastScannerRelatedInformation(HttpServletRequest request)
             throws JsonProcessingException, UnknownHostException {
         return getAllSupportedEndPoints.getScannerRelatedEndPointInformation(
@@ -151,8 +151,7 @@ public class VulnerableAppRestController {
      * @return the parsed expected issues; cached after the first read
      * @throws IOException if the ground truth cannot be read
      */
-    @GetMapping
-    @RequestMapping("/scanner/sast")
+    @GetMapping("/scanner/sast")
     public List<ExpectedIssue> getSastScannerRelatedInformation() throws IOException {
         return expectedIssuesProvider.getExpectedIssues();
     }
@@ -184,8 +183,7 @@ public class VulnerableAppRestController {
      *
      * @return {@link ScannerMetaResponseBean}
      */
-    @GetMapping
-    @RequestMapping("/scanner/metadata")
+    @GetMapping("/scanner/metadata")
     public ScannerMetaResponseBean getScannerRelatedMetaInformation() {
         return new ScannerMetaResponseBean(
                 Arrays.asList(VulnerabilityType.values()),
