@@ -90,6 +90,7 @@ Thanks to these wonderful people 🎉
     </tr>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Beehtrix"><img src="https://avatars.githubusercontent.com/u/26940511?v=4&size=100" width="100px" height="100px" alt="Beehtrix"/><br /><sub><b>Beehtrix</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=Beehtrix" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Sanica467"><img src="https://avatars.githubusercontent.com/u/220457564?v=4&size=100" width="100px" height="100px" alt="Amal Sanica X"/><br /><sub><b>Amal Sanica X</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=Sanica467" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
