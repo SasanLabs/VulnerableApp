@@ -1,4 +1,4 @@
-[English](README.md) | [Русский](docs/i18n/ru/README.md) | [中文](docs/i18n/zh-CN/README.md) | [हिन्दी](docs/i18n/hi/README.md) | [ਪੰਜਾਬੀ](docs/i18n/pu/README.md) | [한국어](docs/i18n/ko/README.md) | [Português (Brasil)](docs/i18n/pt-BR/README.md)
+[English](README.md) | [Русский](docs/i18n/ru/README.md) | [中文](docs/i18n/zh-CN/README.md) | [हिन्दी](docs/i18n/hi/README.md) | [ਪੰਜਾਬੀ](docs/i18n/pu/README.md) | [한국어](docs/i18n/ko/README.md) | [Português (Brasil)](docs/i18n/pt-BR/README.md) | [Français](docs/i18n/fr/README.md)
 
 # ![OWASP VulnerableApp](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Coloured/iconColoured.png) OWASP VulnerableApp
 
@@ -62,7 +62,7 @@ New to the project? Watch this OWASP Spotlight session for a high-level overview
 ### Running the project
 
 > [!WARNING]
-> VulnerableApp is deliberately vulnerable. Run it only on your own machine, in a VM, or in a Docker container, and never expose it to the internet. See the [Security Policy](SECURITY.md) for what to report, what not to report, and how to run it safely.
+> VulnerableApp is deliberately vulnerable. Run it only on your own machine, in a VM, or in a Docker container, and never expose it to the internet. See the [Security Policy](.github/SECURITY.md) for what to report, what not to report, and how to run it safely.
 
 There are 2 ways to run the project:
 1. The simplest way to run the project is using Docker containers which will run the full-fleged VulnerableApplication with all the components. For running as Docker application, follow following steps:
@@ -76,7 +76,7 @@ There are 2 ways to run the project:
     **Note**: The above steps will run the latest unreleased VulnerableApp version. If you want to run the latest released version, please use docker **latest** tag.
 2. Another way to run the VulnerableApp is as standalone Vulnerable Application is:
     1. Navigate to [Releases Section](https://github.com/SasanLabs/VulnerableApp/releases) in github and download the Jar for the latest released version
-    2. Open the terminal and navigate to the project root directory
+    2. Move the downloaded JAR into the project root directory, then open the terminal in that directory
     3. Run the command ```java -jar VulnerableApp-*```
     4. Navigate to browser and visit `http://localhost:9090/VulnerableApp`. This will give the Legacy User Interface for the VulnerableApp.
 
@@ -153,7 +153,7 @@ Password: hacker
 16. [Insecure Deserialisation](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/deserialization)
 17. [Session Management](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/sessionManagement)
 18. [OTP Based Vulnerability](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/otp)
-19. [Cache Poisioning](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning)
+19. [Cache Poisoning](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning)
 
 > **New to security?** To learn what these vulnerabilities are, see the
 > [OWASP Vulnerabilities list](https://community.owasp.org/vulnerabilities/)
@@ -180,7 +180,7 @@ schemas, matching rules, canonical vulnerability-type vocabulary, and `curl`
 examples.
 
 ## Contact
-In case you are stuck with any of the steps or understanding anything related to project and its goals, read [Security Policy](SECURITY.md) if then also it is not resolved
+In case you are stuck with any of the steps or understanding anything related to project and its goals, read [Security Policy](.github/SECURITY.md) if then also it is not resolved
 feel free to shoot a mail at karan.sasan@owasp.org or raise an [issue](https://github.com/SasanLabs/VulnerableApp/issues), and we will try our best to help you.
 
 ## External Usage, Research & Integrations

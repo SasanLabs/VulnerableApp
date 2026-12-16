@@ -21,7 +21,7 @@ Examples of version change considering the current version is 1.10.0:
 
 More information can be found at [Semantic
    Versioning
-   Specifiction](https://semver.org/)
+   Specification](https://semver.org/)
 
 The second workflow automates release creation. Using <code>workflow_dispatch</code>, this will get the latest 
 repository tag, create a GitHub release, build and deploy as latest to DockerHub. When initializing this workflow, 

@@ -1,0 +1,46 @@
+# Typo configuration for OWASP VulnerableApp.
+# This project includes deliberate attack payloads, encoded tokens, and
+# non-English copy, so those paths and identifiers are excluded or allow-listed.
+
+[files]
+extend-exclude = [
+    # Generated scanner reports and raw tool output.
+    "benchmarks/**",
+    # Institution logos and other binary/image assets typo misreads as text.
+    "docs/logos/**",
+    "*.png",
+    "*.jpg",
+    "*.jpeg",
+    "*.gif",
+    "*.svg",
+    "*.avif",
+    "*.ico",
+    "*.webp",
+    # Generated JAXB sources.
+    "src/main/java/org/sasanlabs/service/vulnerability/xxe/bean/**",
+    # Non-English documentation and resource bundles.
+    "docs/i18n/**",
+    "src/main/resources/i18n/messages_*.properties",
+    "!src/main/resources/i18n/messages_en_US.properties",
+]
+
+[default]
+# Ignore quoted JWT / base64url fragments, including ones split across
+# concatenated Java strings. Do not ignore unquoted text, so comments
+# and docs are still checked.
+extend-ignore-re = [
+    "\"[A-Za-z0-9_./+%\\-]*[0-9][A-Za-z0-9_./+%\\-]*\"",
+]
+
+[default.extend-identifiers]
+# Contributor and institution names.
+Parth = "Parth"
+Instituto = "Instituto"
+# OTP domain terms typo otherwise splits (e.g. OTPs -> OT).
+OTP = "OTP"
+OTPs = "OTPs"
+recentOTPs = "recentOTPs"
+
+[default.extend-words]
+# Existing i18n key segment; renaming INVALID_AGRUMENTS would break lookups.
+AGRUMENTS = "AGRUMENTS"

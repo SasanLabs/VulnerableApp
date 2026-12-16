@@ -558,6 +558,60 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "vasco-branco06",
+      "name": "Vasco Branco",
+      "avatar_url": "https://avatars.githubusercontent.com/u/306218001?v=4",
+      "profile": "https://vascobranco.com/",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "flaviomartil",
+      "name": "Flávio Martil",
+      "avatar_url": "https://avatars.githubusercontent.com/u/60192455?v=4",
+      "profile": "https://flaviomartil.com",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "Beehtrix",
+      "name": "Beehtrix",
+      "avatar_url": "https://avatars.githubusercontent.com/u/26940511?v=4",
+      "profile": "https://github.com/Beehtrix",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "Sanica467",
+      "name": "Amal Sanica X",
+      "avatar_url": "https://avatars.githubusercontent.com/u/220457564?v=4",
+      "profile": "https://github.com/Sanica467",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "goldenEAGL3",
+      "name": "Todor Filev",
+      "avatar_url": "https://avatars.githubusercontent.com/u/48495509?v=4",
+      "profile": "https://github.com/goldenEAGL3",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "Prantov",
+      "name": "Prantovius1271",
+      "avatar_url": "https://avatars.githubusercontent.com/u/142204518?v=4",
+      "profile": "https://github.com/Prantov",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7,
