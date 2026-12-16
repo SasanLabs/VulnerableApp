@@ -50,7 +50,7 @@ Please share as much of the following as is practical:
 - The project version, browser, operating system, and device, if known.
 - Any relevant input method or assistive technology, such as keyboard navigation or a screen reader, including versions if helpful.
 
-**Screenshots and recordings are optional. You do not need to disclose a disability.** Please do not include real passwords, tokens, or other sensitive information in a public report. For security-related reporting and safe use of this deliberately vulnerable application, see [SECURITY.md](../SECURITY.md).
+**Screenshots and recordings are optional. You do not need to disclose a disability.** Please do not include real passwords, tokens, or other sensitive information in a public report. For security-related reporting and safe use of this deliberately vulnerable application, see [SECURITY.md](SECURITY.md).
 
 ### Severity
 
