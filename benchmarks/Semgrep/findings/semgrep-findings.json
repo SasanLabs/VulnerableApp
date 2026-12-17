@@ -4,61 +4,19 @@
   "findings": [
     {
       "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppConfiguration.java",
-      "line": 135,
+      "line": 134,
       "cwe": "CWE-89",
       "type": "SQL Injection"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppConfiguration.java",
-      "line": 136,
+      "line": 135,
       "cwe": "CWE-89",
       "type": "SQL Injection"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 68,
-      "cwe": "CWE-352",
-      "type": "Cross-Site Request Forgery (CSRF)"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 83,
-      "cwe": "CWE-352",
-      "type": "Cross-Site Request Forgery (CSRF)"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 101,
-      "cwe": "CWE-352",
-      "type": "Cross-Site Request Forgery (CSRF)"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 122,
-      "cwe": "CWE-352",
-      "type": "Cross-Site Request Forgery (CSRF)"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 144,
-      "cwe": "CWE-352",
-      "type": "Cross-Site Request Forgery (CSRF)"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 160,
-      "cwe": "CWE-352",
-      "type": "Cross-Site Request Forgery (CSRF)"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 193,
-      "cwe": "CWE-352",
-      "type": "Cross-Site Request Forgery (CSRF)"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 211,
+      "line": 204,
       "cwe": "CWE-352",
       "type": "Cross-Site Request Forgery (CSRF)"
     },
@@ -70,7 +28,7 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
-      "line": 56,
+      "line": 57,
       "cwe": "CWE-89",
       "type": "SQL Injection"
     },
@@ -142,25 +100,25 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 92,
+      "line": 93,
       "cwe": "CWE-89",
       "type": "SQL Injection"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 152,
+      "line": 153,
       "cwe": "CWE-89",
       "type": "SQL Injection"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 215,
+      "line": 216,
       "cwe": "CWE-89",
       "type": "SQL Injection"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 281,
+      "line": 282,
       "cwe": "CWE-89",
       "type": "SQL Injection"
     },
