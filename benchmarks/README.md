@@ -506,7 +506,17 @@ The output schema is the same for DAST and SAST. The fields inside each
   "unmatched": 147,
   "detectedItems":   [ { "url": "/...", "type": "..." } ],
   "missedItems":     [ { "url": "/...", "type": "..." } ],
-  "unmatchedItems":  [ { "url": "/...", "cwe": "..." } ]
+  "unmatchedItems":  [ { "url": "/...", "cwe": "..." } ],
+  "metrics": {
+    "truePositives": 6,
+    "falseNegatives": 134,
+    "falsePositives": 1,
+    "trueNegatives": 19,
+    "precision": 0.8571,
+    "recall": 0.0429,
+    "falsePositiveRate": 0.05,
+    "f1Score": 0.0816
+  }
 }
 ```
 
@@ -526,7 +536,21 @@ For SAST runs, items look like:
   this field existed omit it.
 - `missedItems` — expected items the scanner did not report.
 - `unmatchedItems` — items the scanner reported that don't line up with any
-  expected ground-truth row.
+  expected vulnerable (`UNSECURE`) or secure (`SECURE` / `LEVEL_SECURE`)
+  ground-truth row.
+- `metrics` — classification summary (`truePositives`, `falseNegatives`,
+  `falsePositives`, `trueNegatives`, `precision`, `recall`, `falsePositiveRate`,
+  and `f1Score`), scoring findings against `SECURE` and `LEVEL_SECURE` entries
+  (DAST emits `SECURE`; both DAST and SAST strategies recognize `SECURE` and
+  `LEVEL_SECURE`). `falsePositives` (`FP`) counts the number of **distinct
+  secure ground-truth rows** matched (not raw scanner findings — multiple
+  findings matching the same secure row count as one FP), and `trueNegatives`
+  (`TN`) counts the unflagged secure rows. Zero-denominator cases are reported
+  as `0.0`. Note: the shipped default `scanner/sast/expectedIssues.csv`
+  contains only vulnerable (`UNSECURE`) rows, so default SAST runs report
+  `falsePositives: 0` and `trueNegatives: 0` (`falsePositiveRate: 0.0`) unless
+  a custom CSV with a `Variant` column (`SECURE` / `LEVEL_SECURE`) is
+  configured via `benchmark.sast.ground-truth.path`.
 
 ## Configuration
 
