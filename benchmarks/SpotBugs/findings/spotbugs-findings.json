@@ -270,12 +270,6 @@
       "type": "Untrusted servlet parameter"
     },
     {
-      "filePath": "src/main/java/org/sasanlabs/configuration/H2ConsoleJdbcUrlFilter.java",
-      "line": 63,
-      "cwe": "CWE-79",
-      "type": "Potential XSS in Servlet"
-    },
-    {
       "filePath": "src/main/java/org/sasanlabs/configuration/PasswordResetReferrerPolicyFilter.java",
       "line": 45,
       "cwe": "CWE-20",
@@ -283,14 +277,9 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppConfiguration.java",
-      "line": 135,
+      "line": 134,
       "cwe": "CWE-89",
       "type": "Potential JDBC Injection (Spring JDBC)"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppConfiguration.java",
-      "line": 201,
-      "type": "Could be refactored into a named static inner class"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppProperties.java",
@@ -305,112 +294,70 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 236,
+      "line": 229,
       "type": "An unsafe string is potentially injected into an XML string"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 179,
+      "line": 173,
       "cwe": "CWE-807",
       "type": "Untrusted Hostname header"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 217,
+      "line": 210,
       "cwe": "CWE-807",
       "type": "Untrusted Hostname header"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 70,
+      "line": 207,
       "cwe": "CWE-352",
       "type": "Spring CSRF unrestricted RequestMapping"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 104,
-      "cwe": "CWE-352",
-      "type": "Spring CSRF unrestricted RequestMapping"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 147,
-      "cwe": "CWE-352",
-      "type": "Spring CSRF unrestricted RequestMapping"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 162,
-      "cwe": "CWE-352",
-      "type": "Spring CSRF unrestricted RequestMapping"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 125,
-      "cwe": "CWE-352",
-      "type": "Spring CSRF unrestricted RequestMapping"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 195,
-      "cwe": "CWE-352",
-      "type": "Spring CSRF unrestricted RequestMapping"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 86,
-      "cwe": "CWE-352",
-      "type": "Spring CSRF unrestricted RequestMapping"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 214,
-      "cwe": "CWE-352",
-      "type": "Spring CSRF unrestricted RequestMapping"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 70,
+      "line": 69,
       "type": "Found Spring endpoint"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 104,
+      "line": 101,
       "type": "Found Spring endpoint"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 147,
+      "line": 142,
       "type": "Found Spring endpoint"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 162,
+      "line": 156,
       "type": "Found Spring endpoint"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 125,
+      "line": 121,
       "type": "Found Spring endpoint"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 195,
+      "line": 188,
       "type": "Found Spring endpoint"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 86,
+      "line": 84,
       "type": "Found Spring endpoint"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 275,
+      "line": 268,
       "type": "Found Spring endpoint"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/controller/VulnerableAppRestController.java",
-      "line": 214,
+      "line": 207,
       "type": "Found Spring endpoint"
     },
     {
@@ -585,25 +532,25 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
-      "line": 39,
+      "line": 40,
       "cwe": "CWE-374",
       "type": "May expose internal representation by incorporating reference to mutable object"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
-      "line": 156,
+      "line": 157,
       "cwe": "CWE-176",
       "type": "Improper handling of Unicode transformations"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
-      "line": 56,
+      "line": 57,
       "cwe": "CWE-89",
       "type": "Potential JDBC Injection (Spring JDBC)"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthLoginService.java",
-      "line": 191,
+      "line": 192,
       "cwe": "CWE-374",
       "type": "May expose internal representation by returning reference to mutable object"
     },
@@ -735,12 +682,6 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/deserialization/InsecureDeserializationCookieController.java",
-      "line": 137,
-      "cwe": "CWE-113",
-      "type": "Potential HTTP Response Splitting"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/deserialization/InsecureDeserializationCookieController.java",
       "line": 43,
       "cwe": "CWE-176",
       "type": "Improper handling of Unicode transformations"
@@ -863,24 +804,6 @@
       "line": 137,
       "cwe": "CWE-1004",
       "type": "Cookie without the HttpOnly flag"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java",
-      "line": 162,
-      "cwe": "CWE-113",
-      "type": "Potential HTTP Response Splitting"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java",
-      "line": 146,
-      "cwe": "CWE-113",
-      "type": "Potential HTTP Response Splitting"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java",
-      "line": 127,
-      "cwe": "CWE-113",
-      "type": "Potential HTTP Response Splitting"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java",
@@ -1411,43 +1334,43 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 59,
+      "line": 60,
       "cwe": "CWE-374",
       "type": "May expose internal representation by incorporating reference to mutable object"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 280,
+      "line": 281,
       "cwe": "CWE-89",
       "type": "Potential JDBC Injection"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 91,
+      "line": 92,
       "cwe": "CWE-89",
       "type": "Potential JDBC Injection (Spring JDBC)"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 151,
+      "line": 152,
       "cwe": "CWE-89",
       "type": "Potential JDBC Injection (Spring JDBC)"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 214,
+      "line": 215,
       "cwe": "CWE-89",
       "type": "Potential JDBC Injection (Spring JDBC)"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 383,
+      "line": 384,
       "cwe": "CWE-89",
       "type": "Potential JDBC Injection (Spring JDBC)"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
-      "line": 280,
+      "line": 281,
       "cwe": "CWE-89",
       "type": "A prepared statement is generated from a nonconstant String"
     },
