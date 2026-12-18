@@ -84,7 +84,7 @@ jobs:
           mkdir -p benchmarks/sqlmap/artifacts-metadata
           git rev-parse HEAD > benchmarks/sqlmap/artifacts-metadata/workflow-revision.txt
           git -C .tools/sqlmap rev-parse HEAD > benchmarks/sqlmap/artifacts-metadata/sqlmap-revision.txt
-          docker compose -f docker-compose.without_llm.yml up -d
+          docker compose -f docker/compose/docker-compose.without_llm.yml up -d
           docker image inspect sasanlabs/owasp-vulnerableapp:latest \
             sasanlabs/owasp-vulnerableapp-facade:latest \
             sasanlabs/owasp-vulnerableapp-jsp:latest sasanlabs/owasp-vulnerableapp-php:latest \
@@ -201,9 +201,9 @@ jobs:
       - name: Collect stack logs and stop containers
         if: always()
         run: |
-          docker compose -f docker-compose.without_llm.yml logs --no-color \
+          docker compose -f docker/compose/docker-compose.without_llm.yml logs --no-color \
             > benchmarks/sqlmap/artifacts-metadata/stack.log
-          docker compose -f docker-compose.without_llm.yml down -v --remove-orphans
+          docker compose -f docker/compose/docker-compose.without_llm.yml down -v --remove-orphans
 
       - name: Upload reports and provenance
         if: always()

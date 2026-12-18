@@ -29,7 +29,7 @@ for the full workflow definition.
 
 The workflow runs the scan itself, so there are no manual console steps to
 follow. It brings VulnerableApp up with
-`docker compose -f docker-compose.without_llm.yml up -d` and scans the facade
+`docker compose -f docker/compose/docker-compose.without_llm.yml up -d` and scans the facade
 container on port 80 -- the standalone (9090) deployment is not used.
 
 `json_file` is the output plugin this converter reads; the older `console` and
