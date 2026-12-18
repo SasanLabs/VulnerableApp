@@ -67,6 +67,8 @@ Automation, reproducibility మరియు నిరంతర అభివృ�
 
 ### ప్రాజెక్ట్‌ను ఎలా రన్ చేయాలి (Running the project)
 
+> **భద్రతా హెచ్చరిక:** VulnerableApp ఉద్దేశపూర్వకంగా భద్రతా లోపాలు కలిగిన అప్లికేషన్. దీన్ని ఎప్పుడూ పబ్లిక్ ఇంటర్నెట్‌కు అందుబాటులో ఉంచవద్దు. స్థానిక మరియు నియంత్రిత పరీక్షా వాతావరణంలో మాత్రమే ఉపయోగించండి. మరిన్ని వివరాలకు [Security Policy](https://github.com/SasanLabs/VulnerableApp/security/policy) చూడండి.
+
 ఈ ప్రాజెక్ట్‌ను రన్ చేయడానికి రెండు మార్గాలు ఉన్నాయి:
 
 **1. Docker ఉపయోగించి రన్ చేయడం**
@@ -87,7 +89,7 @@ Docker application గా రన్ చేయడానికి ఈ దశలన
 5. Browser తెరిచి `http://localhost` ను సందర్శించండి. అక్కడ VulnerableApp User Interface కనిపిస్తుంది.
 6. Local SMTP server ద్వారా అందుకున్న emails చూడటానికి Mailpit కూడా `http://localhost/mailpit/` వద్ద అందుబాటులో ఉంటుంది.
 
-**గమనిక:** పై దశలను అనుసరిస్తే ఇంకా విడుదల కాని తాజా VulnerableApp version రన్ అవుతుంది. తాజా విడుదలైన version ను రన్ చేయాలనుకుంటే Docker `latest` tag ఉపయోగించండి.
+**గమనిక:** పై `docker-compose pull && docker-compose up` command `sasanlabs/owasp-vulnerableapp:latest` Docker image ను ఉపయోగిస్తుంది. స్థానికంగా Build చేసిన ఇంకా విడుదల కాని version ను పరీక్షించడానికి, క్రింది Modern UI తో Testing చేయడం విభాగంలో ఇచ్చిన సూచనలను అనుసరించండి.
 
 **2. Standalone VulnerableApp గా రన్ చేయడం**
 
@@ -107,21 +109,20 @@ Docker application గా రన్ చేయడానికి ఈ దశలన
 
 **1. Docker application గా**
 
-పూర్తి VulnerableApp application ను రన్ చేయడానికి Docker ఉపయోగించవచ్చు.
+స్థానికంగా Build చేసిన VulnerableApp image ను Modern UI తో పరీక్షించడానికి క్రింది scripts ను ఉపయోగించండి:
 
-1. ఈ command రన్ చేసి Docker image ను Build చేయండి:
+1. మీ కంప్యూటర్‌లో Docker మరియు Docker Compose ఇన్‌స్టాల్ అయి ఉన్నాయని నిర్ధారించుకోండి.
 
-   ```bash
-   ./gradlew jibDockerBuild
-   ```
+2. Project root directory నుండి ఈ script ను Run చేయండి:
 
-2. [Docker-Compose](https://github.com/SasanLabs/VulnerableApp-facade/blob/main/docker-compose.yml) ను Download చేసి, అదే directory లో ఈ command రన్ చేయండి:
+   - Windows: `.\scripts\testWithModernUI.bat`
+   - Linux/Mac: `./scripts/testWithModernUI.sh`
 
-   ```bash
-   docker-compose up
-   ```
+ఈ script స్థానిక మార్పులతో `sasanlabs/owasp-vulnerableapp:unreleased` Docker image ను Build చేసి, `docker-compose.local.yml` ఉపయోగించి పూర్తి application stack ను ప్రారంభిస్తుంది.
 
-3. Browser తెరిచి `http://localhost` ను సందర్శించండి. అక్కడ VulnerableApp User Interface కనిపిస్తుంది.
+3. Browser లో `http://localhost` ను సందర్శించండి.
+
+4. Mailpit కోసం `http://localhost/mailpit/` ను సందర్శించండి.
 
 **2. Spring Boot application గా**
 
@@ -155,6 +156,7 @@ VulnerableApp-facade అనేది VulnerableApp కోసం ఆధుని�
 1. **ముందస్తు అవసరాలు (Prerequisites):** మీ కంప్యూటర్‌లో Docker మరియు Docker Compose ఇన్‌స్టాల్ అయి ఉన్నాయని నిర్ధారించుకోండి.
 
 2. **Testing Script ను Run చేయండి:**
+
    - Windows లో: `.\scripts\testWithModernUI.bat`
    - Linux/Mac లో: `./scripts/testWithModernUI.sh`
 
@@ -201,7 +203,7 @@ Password: hacker
    2. [Reflected XSS](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected)
 8. [XXE](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/xxe)
 9. [Open Redirect](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/openRedirect)
-   1. [HTTP 3xx Status code based](https://github.com/SasanLabs/VulnerableApp/blob/master/src/main/java/org/sasanlabs/service/vulnerability/urlRedirection/Http3xxStatusCodeBasedInjection.java)
+   1. [HTTP 3xx Status code based](https://github.com/SasanLabs/VulnerableApp/blob/master/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java)
 10. [SSRF](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/ssrf)
 11. [IDOR](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/idor)
 12. [Clickjacking](https://github.com/SasanLabs/VulnerableApp/tree/master/src/main/java/org/sasanlabs/service/vulnerability/clickjacking)
@@ -216,7 +218,6 @@ Password: hacker
 > **భద్రతా రంగంలో కొత్తవారా?** ఈ Vulnerabilities గురించి తెలుసుకోవడానికి:
 > [OWASP Vulnerabilities list](https://community.owasp.org/vulnerabilities/)
 > మరియు [CWE Top N lists](https://cwe.mitre.org/scoring/index.html#top_n_lists) చూడండి.
-
 
 ## మీ Scanner ను Benchmark చేయడం (Benchmarking your scanner)
 
@@ -236,12 +237,11 @@ DAST మరియు SAST Scanner లు రెండింటికీ ఒక�
 
 Scanner ను స్వయంగా Run చేయడం ఈ ప్రక్రియలో భాగం కాదు. మీరు JSON data ను అందించాలి.
 
-పూర్తి Input/Output schemas, matching rules, canonical vulnerability-type vocabulary మరియు `curl` ఉదాహరణల కోసం [`benchmarks/README.md`](benchmarks/README.md) చూడండి.
+పూర్తి Input/Output schemas, matching rules, canonical vulnerability-type vocabulary మరియు `curl` ఉదాహరణల కోసం [`benchmarks/README.md`](../../../benchmarks/README.md) చూడండి.
 
 ## సంప్రదించండి (Contact)
 
 ప్రాజెక్ట్‌కు సంబంధించిన ఏవైనా దశలను అనుసరించడంలో లేదా ప్రాజెక్ట్ లక్ష్యాలను అర్థం చేసుకోవడంలో మీకు ఇబ్బంది ఎదురైతే, karan.sasan@owasp.org కు Email పంపండి లేదా [Issue](https://github.com/SasanLabs/VulnerableApp/issues) నమోదు చేయండి. మీకు సహాయం చేయడానికి మేము మా వంతు ప్రయత్నం చేస్తాము.
-
 
 ## డాక్యుమెంటేషన్ మరియు ఇతర సూచనలు (Documentation and References)
 
@@ -262,7 +262,7 @@ Scanner ను స్వయంగా Run చేయడం ఈ ప్రక్ర�
 
 ### OWASP VulnerableApp వినియోగం (Usage of OWASP VulnerableApp)
 
-1. [ప్రపంచవ్యాప్తంగా విద్యా రంగంలో ఉన్న ఆసక్తిని చూడండి](./docs/Usage.md)
+1. [ప్రపంచవ్యాప్తంగా విద్యా రంగంలో ఉన్న ఆసక్తిని చూడండి](../../Usage.md)
 
 ### సమస్యల పరిష్కారానికి సూచనలు (Troubleshooting references)
 
