@@ -1,4 +1,3 @@
-
 ---
 layout: default
 title: Telugu
@@ -73,7 +72,7 @@ Automation, reproducibility మరియు నిరంతర అభివృ�
 
 **1. Docker ఉపయోగించి రన్ చేయడం**
 
-Docker containers ఉపయోగించడం అత్యంత సులభమైన మార్గం. దీని ద్వారా అన్ని components తో కూడిన పూర్తి VulnerableApp application రన్ అవుతుంది.
+Docker containers ఉపయోగించడం అత్యంత సులభమైన మార్గం. దీని ద్వారా VulnerableApp application మరియు దానికి అవసరమైన services ను రన్ చేయవచ్చు.
 
 Docker application గా రన్ చేయడానికి ఈ దశలను అనుసరించండి:
 
@@ -89,7 +88,7 @@ Docker application గా రన్ చేయడానికి ఈ దశలన
 5. Browser తెరిచి `http://localhost` ను సందర్శించండి. అక్కడ VulnerableApp User Interface కనిపిస్తుంది.
 6. Local SMTP server ద్వారా అందుకున్న emails చూడటానికి Mailpit కూడా `http://localhost/mailpit/` వద్ద అందుబాటులో ఉంటుంది.
 
-**గమనిక:** పై `docker-compose pull && docker-compose up` command `sasanlabs/owasp-vulnerableapp:latest` Docker image ను ఉపయోగిస్తుంది. స్థానికంగా Build చేసిన ఇంకా విడుదల కాని version ను పరీక్షించడానికి, క్రింది Modern UI తో Testing చేయడం విభాగంలో ఇచ్చిన సూచనలను అనుసరించండి.
+**గమనిక:** పై `docker-compose pull` command Docker Hub నుండి `latest` image ను Download చేస్తుంది. ఇది స్థానికంగా Build చేసిన `unreleased` image ను ఉపయోగించదు.
 
 **2. Standalone VulnerableApp గా రన్ చేయడం**
 
@@ -111,17 +110,16 @@ Docker application గా రన్ చేయడానికి ఈ దశలన
 
 స్థానికంగా Build చేసిన VulnerableApp image ను Modern UI తో పరీక్షించడానికి క్రింది scripts ను ఉపయోగించండి:
 
-1. మీ కంప్యూటర్‌లో Docker మరియు Docker Compose ఇన్‌స్టాల్ అయి ఉన్నాయని నిర్ధారించుకోండి.
+1. మీ కంప్యూటర్‌లో JDK 17, Docker మరియు Docker Compose ఇన్‌స్టాల్ అయి ఉన్నాయని నిర్ధారించుకోండి.
 
 2. Project root directory నుండి ఈ script ను Run చేయండి:
 
    - Windows: `.\scripts\testWithModernUI.bat`
    - Linux/Mac: `./scripts/testWithModernUI.sh`
 
-ఈ script స్థానిక మార్పులతో `sasanlabs/owasp-vulnerableapp:unreleased` Docker image ను Build చేసి, `docker-compose.local.yml` ఉపయోగించి పూర్తి application stack ను ప్రారంభిస్తుంది.
+ఈ script స్థానిక మార్పులతో `sasanlabs/owasp-vulnerableapp:unreleased` Docker image ను Build చేసి, `docker-compose.local.yml` ఉపయోగించి స్థానిక application stack ను ప్రారంభిస్తుంది. అయితే, ఈ workflow లో JSP మరియు PHP services చేర్చబడలేదు. కాబట్టి, ఈ services ను ఈ విధానంతో పరీక్షించలేరు.
 
 3. Browser లో `http://localhost` ను సందర్శించండి.
-
 4. Mailpit కోసం `http://localhost/mailpit/` ను సందర్శించండి.
 
 **2. Spring Boot application గా**
@@ -153,14 +151,14 @@ VulnerableApp-facade అనేది VulnerableApp కోసం ఆధుని�
 
 మీరు చేసిన Local changes ను Modern UI తో పరీక్షించడానికి ఈ దశలను అనుసరించండి:
 
-1. **ముందస్తు అవసరాలు (Prerequisites):** మీ కంప్యూటర్‌లో Docker మరియు Docker Compose ఇన్‌స్టాల్ అయి ఉన్నాయని నిర్ధారించుకోండి.
+1. **ముందస్తు అవసరాలు (Prerequisites):** మీ కంప్యూటర్‌లో JDK 17, Docker మరియు Docker Compose ఇన్‌స్టాల్ అయి ఉన్నాయని నిర్ధారించుకోండి.
 
 2. **Testing Script ను Run చేయండి:**
 
    - Windows లో: `.\scripts\testWithModernUI.bat`
    - Linux/Mac లో: `./scripts/testWithModernUI.sh`
 
-   ఈ Script మీ Local changes ను Docker image (`sasanlabs/owasp-vulnerableapp:unreleased`) గా Build చేస్తుంది. అలాగే `docker-compose.local.yml` ఉపయోగించి facade, jsp మరియు php services తో కూడిన పూర్తి stack ను ప్రారంభిస్తుంది.
+   ఈ Script మీ Local changes ను Docker image (`sasanlabs/owasp-vulnerableapp:unreleased`) గా Build చేస్తుంది. అలాగే `docker-compose.local.yml` ఉపయోగించి స్థానిక application stack ను ప్రారంభిస్తుంది. అయితే, ఈ workflow లో JSP మరియు PHP services చేర్చబడలేదు. కాబట్టి, ఈ services ను ఈ విధానంతో పరీక్షించలేరు.
 
 3. **UI ను Access చేయడం:** Modern UI లో మీ మార్పులను చూడటానికి `http://localhost` ను సందర్శించండి.
 
