@@ -5,7 +5,6 @@
 
 package org.sasanlabs.benchmark;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Duration;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.restclient.RestTemplateBuilder;
@@ -24,14 +23,5 @@ public class BenchmarkConfiguration {
         return builder.connectTimeout(Duration.ofMillis(connectMs))
                 .readTimeout(Duration.ofMillis(readMs))
                 .build();
-    }
-
-    /**
-     * Boot 4 auto-configures a Jackson 3 mapper only. The benchmark result files are written with
-     * Jackson 2, as before, so their committed JSON stays byte-identical.
-     */
-    @Bean
-    public ObjectMapper benchmarkObjectMapper() {
-        return new ObjectMapper();
     }
 }

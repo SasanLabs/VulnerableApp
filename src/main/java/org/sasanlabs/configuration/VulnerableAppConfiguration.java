@@ -5,6 +5,7 @@
 
 package org.sasanlabs.configuration;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zaxxer.hikari.HikariDataSource;
 import jakarta.servlet.MultipartConfigElement;
 import java.io.IOException;
@@ -209,5 +210,15 @@ public class VulnerableAppConfiguration {
         registration.setName("unlimitedUploadDispatcherServlet");
         registration.setMultipartConfig(new MultipartConfigElement("", -1, -1, 0));
         return registration;
+    }
+
+    /**
+     * Boot 4 auto-configures a Jackson 3 mapper only. This Jackson 2 mapper is for any bean that
+     * needs one; the benchmark result files are written with it, so their committed JSON stays
+     * byte-identical.
+     */
+    @Bean
+    public ObjectMapper objectMapper() {
+        return new ObjectMapper();
     }
 }
