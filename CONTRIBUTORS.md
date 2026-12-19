@@ -93,6 +93,7 @@ Thanks to these wonderful people 🎉
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Sanica467"><img src="https://avatars.githubusercontent.com/u/220457564?v=4&size=100" width="100px" height="100px" alt="Amal Sanica X"/><br /><sub><b>Amal Sanica X</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=Sanica467" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/goldenEAGL3"><img src="https://avatars.githubusercontent.com/u/48495509?v=4&size=100" width="100px" height="100px" alt="Todor Filev"/><br /><sub><b>Todor Filev</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=goldenEAGL3" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Prantov"><img src="https://avatars.githubusercontent.com/u/142204518?v=4&size=100" width="100px" height="100px" alt="Prantovius1271"/><br /><sub><b>Prantovius1271</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=Prantov" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/surya123836"><img src="https://avatars.githubusercontent.com/u/69729275?v=4&size=100" width="100px" height="100px" alt="surya123836"/><br /><sub><b>surya123836</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=surya123836" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
