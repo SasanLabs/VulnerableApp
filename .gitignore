@@ -54,5 +54,6 @@ __pycache__/
 /benchmarks/Semgrep/semgrep-raw-report.json
 !/benchmarks/Wapiti/wapiti-results.json
 !/benchmarks/sqlmap/sqlmap-results.json
+!/benchmarks/Nuclei/nuclei-results.json
 /benchmarks/Wapiti/wapiti-raw-report.json
 

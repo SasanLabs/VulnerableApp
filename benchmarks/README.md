@@ -233,6 +233,14 @@ See [`benchmarks/Wapiti/README.md`](Wapiti/README.md) for local scan and reprodu
 
 ---
 
+## Nuclei
+
+Nuclei is benchmarked in **DAST** mode using `/sitemap.xml` target discovery and
+Nuclei's JSONL output (`-jsonl`). See [`benchmarks/Nuclei/README.md`](Nuclei/README.md)
+for scan setup, target generation, conversion, and results.
+
+---
+
 ## Choosing a scan type
 
 The optional `scanType` field on the request body selects the strategy. When
