@@ -169,8 +169,8 @@ missing login rate limiting (CWE-307), web cache poisoning (CWE-349), file uploa
 
 ## Reading the results
 
-The figures below come from a local run of the workflow steps on 2026-12-16 (UTC),
-on the sources of commit `21b47d8`. The results file is newer once the workflow
+The figures below come from a local run of the workflow steps on 2026-12-20 (UTC),
+on the sources of commit `de31446`. The results file is newer once the workflow
 has run.
 
 - **No taint analysis.** Community Build does not include injection vulnerability
@@ -183,7 +183,7 @@ has run.
   hotspots in 2026.4, and the rules that raised them
   [now raise vulnerabilities](https://docs.sonarsource.com/sonarqube-server/server-update-and-maintenance/release-notes).
   The pinned version has no Java or PHP hotspot rule left. The converter follows
-  the type that SonarQube reports today. In this run, 33 of the 38 issues came
+  the type that SonarQube reports today. In this run, 26 of the 31 issues came
   from rules with the tag `former-hotspot`, including all 9 detected rows:
   `java:S2077` flags SQL queries that are built dynamically, without checking that
   user input reaches them. The API reference of the pinned server also marks
@@ -196,8 +196,8 @@ has run.
 - **The line must be in the row's range and the CWE must be the same.** A finding
   matches from `Line` to `Line + LineCount - 1`, as described in the
   [SAST matching rules](../README.md#sast-matching-rules). For example, the SQL
-  injection expected at `AuthLoginService.java:55` spans 2 lines, and SonarQube
-  reports line 56. `java:S4036` reports two expected command injection lines, but
+  injection expected at `AuthLoginService.java:56` spans 2 lines, and SonarQube
+  reports line 57. `java:S4036` reports two expected command injection lines, but
   as CWE-426 and CWE-427 (search path), not CWE-77, so they get no credit.
 - **Weak hashes have another CWE.** `java:S4790` declares CWE-1240, while the
   ground truth uses CWE-916 for weak password hashing, so it could not match those
