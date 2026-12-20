@@ -220,7 +220,7 @@ def test_export_main_reports_the_reason_of_a_failure(monkeypatch, tmp_path, caps
 
 def _run_main(monkeypatch, tmp_path, issue_pages, hotspot_pages):
     api = tmp_path / "api"
-    api.mkdir()
+    api.mkdir(exist_ok=True)
     for name, pages in (("issues", issue_pages), ("hotspots", hotspot_pages)):
         for number, page in enumerate(pages, start=1):
             (api / f"{name}-{number}.json").write_text(json.dumps(page), encoding="utf-8")
@@ -261,3 +261,14 @@ def test_main_reports_a_missing_field(monkeypatch, tmp_path, capsys):
         _run_main(monkeypatch, tmp_path, [_page("issues", [issue])], [_page("hotspots", [])])
     assert exit_info.value.code == 1
     assert "'component' is missing" in capsys.readouterr().err
+
+
+def test_main_ignores_files_that_are_not_numbered_pages(monkeypatch, tmp_path):
+    # The exporter keeps other files in its output directory, such as issues-notes.json
+    (tmp_path / "api").mkdir()
+    (tmp_path / "api" / "issues-notes.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "api" / "hotspots-old.json").write_text("{}", encoding="utf-8")
+    findings, hotspots = _run_main(monkeypatch, tmp_path, [_page("issues", [_issue()])],
+                                   [_page("hotspots", [_hotspot()])])
+    assert [f["line"] for f in findings["findings"]] == [56]
+    assert [h["line"] for h in hotspots] == [114]

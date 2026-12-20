@@ -64,6 +64,7 @@ Notes
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Optional
@@ -162,8 +163,13 @@ def convert_hotspots(hotspot_pages: list[dict]) -> list[dict]:
 
 
 def _read_pages(directory: Path, name: str) -> list[dict]:
-    paths = sorted(directory.glob(f"{name}-*.json"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
-    return [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+    # Only numbered pages: other files, such as issues-notes.json, are not part of the export
+    pages = {}
+    for path in directory.glob(f"{name}-*.json"):
+        match = re.fullmatch(rf"{name}-(\d+)\.json", path.name)
+        if match:
+            pages[int(match.group(1))] = path
+    return [json.loads(pages[number].read_text(encoding="utf-8")) for number in sorted(pages)]
 
 
 def _write_json(path: Path, content) -> None:

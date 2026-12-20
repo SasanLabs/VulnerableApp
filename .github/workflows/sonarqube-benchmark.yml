@@ -273,7 +273,8 @@ jobs:
             echo "Scanner: $SCANNER_IMAGE"
             java -version
           } > "$SCAN_DIR/tool-versions.txt" 2>&1
-          cp src/main/resources/scanner/sast/expectedIssues.csv "$SCAN_DIR/"
+          # The commit step rebases on master, so take the CSV of the scanned commit
+          git show "$GITHUB_SHA:src/main/resources/scanner/sast/expectedIssues.csv" > "$SCAN_DIR/expectedIssues.csv"
           docker logs sonarqube > "$SCAN_DIR/sonarqube.log" 2>&1 || true
           docker compose -f docker-compose.without_llm.yml logs --no-color > "$SCAN_DIR/vulnerableapp.log" 2>&1 || true
 
