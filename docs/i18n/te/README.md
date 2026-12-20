@@ -235,7 +235,7 @@ DAST మరియు SAST Scanner లు రెండింటికీ ఒక�
 
 Scanner ను స్వయంగా Run చేయడం ఈ ప్రక్రియలో భాగం కాదు. మీరు JSON data ను అందించాలి.
 
-పూర్తి Input/Output schemas, matching rules, canonical vulnerability-type vocabulary మరియు `curl` ఉదాహరణల కోసం [`benchmarks/README.md`](../../../benchmarks/README.md) చూడండి.
+పూర్తి Input/Output schemas, matching rules, canonical vulnerability-type vocabulary మరియు `curl` ఉదాహరణల కోసం [benchmarks/README.md](https://github.com/SasanLabs/VulnerableApp/blob/master/benchmarks/README.md) చూడండి.
 
 ## సంప్రదించండి (Contact)
 
