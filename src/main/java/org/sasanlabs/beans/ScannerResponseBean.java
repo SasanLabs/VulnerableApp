@@ -6,8 +6,10 @@
 package org.sasanlabs.beans;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import org.sasanlabs.internal.utility.Protocol;
 import org.sasanlabs.vulnerability.types.VulnerabilityType;
@@ -46,6 +48,9 @@ public class ScannerResponseBean {
     @JsonProperty("wascIds")
     private List<Integer> wascIds;
 
+    @JsonProperty("vulnerabilities")
+    private final List<Vulnerability> vulnerabilities;
+
     public ScannerResponseBean(
             String url,
             String variant,
@@ -60,6 +65,29 @@ public class ScannerResponseBean {
 
         this.cweIds = extractCweIds(vulnerabilityTypes);
         this.wascIds = extractWascIds(vulnerabilityTypes);
+        this.vulnerabilities = extractVulnerabilities(vulnerabilityTypes);
+    }
+
+    private List<Vulnerability> extractVulnerabilities(List<VulnerabilityType> types) {
+        if (types == null) {
+            return Collections.emptyList();
+        }
+
+        return Collections.unmodifiableList(
+                types.stream()
+                        .filter(Objects::nonNull)
+                        .distinct()
+                        .map(
+                                type ->
+                                        new Vulnerability(
+                                                type.name(),
+                                                positiveSingleton(type.getCweID()),
+                                                positiveSingleton(type.getWascID())))
+                        .collect(Collectors.toList()));
+    }
+
+    private static List<Integer> positiveSingleton(Integer id) {
+        return (id != null && id > 0) ? Collections.singletonList(id) : Collections.emptyList();
     }
 
     private List<Integer> extractCweIds(List<VulnerabilityType> types) {
@@ -114,5 +142,46 @@ public class ScannerResponseBean {
 
     public List<Integer> getWascIds() {
         return wascIds;
+    }
+
+    public List<Vulnerability> getVulnerabilities() {
+        return vulnerabilities;
+    }
+
+    /** One expected vulnerability on an endpoint, pairing its label with its own CWE/WASC IDs. */
+    public static class Vulnerability {
+
+        @JsonProperty("label")
+        private final String label;
+
+        @JsonProperty("cweIds")
+        private final List<Integer> cweIds;
+
+        @JsonProperty("wascIds")
+        private final List<Integer> wascIds;
+
+        public Vulnerability(String label, List<Integer> cweIds, List<Integer> wascIds) {
+            this.label = label;
+            this.cweIds =
+                    cweIds == null
+                            ? Collections.emptyList()
+                            : Collections.unmodifiableList(new ArrayList<>(cweIds));
+            this.wascIds =
+                    wascIds == null
+                            ? Collections.emptyList()
+                            : Collections.unmodifiableList(new ArrayList<>(wascIds));
+        }
+
+        public String getLabel() {
+            return label;
+        }
+
+        public List<Integer> getCweIds() {
+            return cweIds;
+        }
+
+        public List<Integer> getWascIds() {
+            return wascIds;
+        }
     }
 }

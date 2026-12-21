@@ -1,3 +1,8 @@
+/*
+ * Copyright 2026 SasanLabs
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package org.sasanlabs.benchmark.service;
 
 import com.fasterxml.jackson.core.JsonParser;
@@ -20,6 +25,7 @@ import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.sasanlabs.benchmark.model.DastGroundTruthEntry;
+import org.sasanlabs.benchmark.model.DastVulnerability;
 import org.sasanlabs.benchmark.model.ExpectedIssue;
 import org.sasanlabs.benchmark.model.SastGroundTruthEntry;
 import org.sasanlabs.benchmark.model.ScanType;
@@ -279,20 +285,20 @@ public class BenchmarkGroundTruthProvider {
             if (entry.getVariant() == null) {
                 throw new IOException("DAST ground truth requires a SECURE or UNSECURE variant");
             }
-            if (entry.getVariant() == Variant.UNSECURE) {
-                List<String> types = entry.getVulnerabilityTypes();
-                if (types == null || types.isEmpty()) {
+            List<DastVulnerability> vulnerabilities = entry.getVulnerabilities();
+            if (vulnerabilities != null) {
+                if (entry.getVariant() == Variant.UNSECURE && vulnerabilities.isEmpty()) {
                     throw new IOException(
-                            "UNSECURE DAST ground truth requires a url and at least one type");
+                            "UNSECURE DAST ground truth vulnerabilities cannot be empty");
                 }
-                for (String label : types) {
-                    if (label == null || label.isBlank()) {
-                        throw new IOException("DAST vulnerability type must be a nonempty string");
+                for (DastVulnerability vuln : vulnerabilities) {
+                    if (vuln == null) {
+                        throw new IOException("DAST vulnerability entry must be an object");
                     }
+                    validateIds(vuln.getCweIds(), DastVulnerability.FIELD_CWE_IDS);
+                    validateIds(vuln.getWascIds(), DastVulnerability.FIELD_WASC_IDS);
                 }
             }
-            validateIds(entry.getCweIds(), DastGroundTruthEntry.FIELD_CWE_IDS);
-            validateIds(entry.getWascIds(), DastGroundTruthEntry.FIELD_WASC_IDS);
             validated.add(entry);
         }
         return validated;

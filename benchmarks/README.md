@@ -250,20 +250,16 @@ applications adopt it.
 
 | Field | Contract |
 |-------|----------|
-| `cweIds` | Always present. JSON array of unique positive CWE integers, sorted in ascending numeric order. |
-| `wascIds` | Always present. JSON array of unique positive WASC integers, sorted in ascending numeric order. |
-| `vulnerabilityTypes` | Keep the existing field and values until consumers have migrated. |
+| `vulnerabilities` | Array of expected vulnerability objects for the endpoint. Each object has an optional `label` string plus `cweIds` and `wascIds` integer arrays holding only the positive IDs for that vulnerability. |
+| `cweIds` | Legacy top-level array of unique positive CWE integers, kept on `/scanner/dast` while other consumers migrate. |
+| `wascIds` | Legacy top-level array of unique positive WASC integers, kept on `/scanner/dast` while other consumers migrate. |
+| `vulnerabilityTypes` | Legacy field, kept on `/scanner/dast` while other consumers migrate. |
 | `protocol` | Always present as `"HTTP"` or `"WS"`. Preserve the endpoint's protocol. |
 
-Derive both ID arrays from the application's existing vulnerability metadata
-(`VulnerabilityType` in Java). Combine the IDs for all types in the row,
-omitting missing mappings and non-positive IDs such as `0` and `-1`. Use
-`[]` when a field has no valid IDs. Serialize IDs as numbers, for example
-`79`. Deduplicate each array independently. The two arrays have no positional
-relationship, so their indexes cannot be used to pair a CWE with a WASC.
-
-The following example has two XSS types with the same IDs. File upload
-contributes CWE `434` and has no WASC mapping.
+Each object inside `vulnerabilities` pairs its optional `label` with its own
+`cweIds` and `wascIds` arrays. Omit missing mappings and non-positive IDs such
+as `0` and `-1`, use `[]` when an object has no valid IDs, and serialize IDs as
+numbers (for example `79`).
 
 ```json
 {
@@ -273,15 +269,21 @@ contributes CWE `434` and has no WASC mapping.
   "protocol": "HTTP",
   "vulnerabilityTypes": ["UNRESTRICTED_FILE_UPLOAD", "PERSISTENT_XSS", "REFLECTED_XSS", "PATH_TRAVERSAL"],
   "cweIds": [22, 79, 434],
-  "wascIds": [8, 33]
+  "wascIds": [8, 33],
+  "vulnerabilities": [
+    { "label": "UNRESTRICTED_FILE_UPLOAD", "cweIds": [434], "wascIds": [] },
+    { "label": "PERSISTENT_XSS", "cweIds": [79], "wascIds": [8] },
+    { "label": "REFLECTED_XSS", "cweIds": [79], "wascIds": [8] },
+    { "label": "PATH_TRAVERSAL", "cweIds": [22], "wascIds": [33] }
+  ]
 }
 ```
 
-The Java and PHP applications share this row format. PHP converts its stored
-string IDs to integers and uses `"HTTP"` for its HTTP endpoints. The facade
-groups responses by application and passes through the fields each application
-returns. During rollout, a legacy row can omit the new fields. An empty array
-from an updated application means the row has no mapping for that ID system.
+The comparator reads only `vulnerabilities` and does not depend on
+`VulnerabilityType`. Unmigrated apps behind the facade that omit
+`vulnerabilities` are accepted without triggering a fallback and contribute `0`
+expected items until they adopt the field. The facade groups responses by
+application and passes through each application's fields unchanged.
 
 ## DAST input format
 
@@ -290,7 +292,6 @@ from an updated application means the row has no mapping for that ID system.
   "tool": "ZAP",
   "scanType": "DAST",
   "findings": [
-    { "url": "/BlindSQLInjectionVulnerability/LEVEL_1", "type": "BLIND_SQL_INJECTION" },
     { "url": "/ErrorBasedSQLInjectionVulnerability/LEVEL_1", "cwe": "CWE-89" },
     { "url": "/PathTraversal/LEVEL_1", "wascId": "33" }
   ]
@@ -301,28 +302,27 @@ from an updated application means the row has no mapping for that ID system.
   (`http://localhost:9090/VulnerableApp/SQLInjection/LEVEL_1`); the comparator
   normalises both. Query strings, the `/VulnerableApp` context path, and
   trailing slashes are stripped.
-- `findings[].type` — case-insensitive match against
-  [`VulnerabilityType`](../src/main/java/org/sasanlabs/vulnerability/types/VulnerabilityType.java)
-  enum names. See the canonical values below.
+- `findings[].type` — optional label kept in unmatched reports. The DAST
+  comparator currently matches by CWE or WASC ID only (label matching is
+  deferred until an application emits ID-less `vulnerabilities` entries).
 - `findings[].cwe` — optional. Numeric (`89`) or `CWE-`-prefixed (`CWE-89`);
-  matches against `VulnerabilityType.getCweID()`.
-- `findings[].wascId` — optional. Numeric; matches against
-  `VulnerabilityType.getWascID()`.
+  matches against a `vulnerabilities[].cweIds` entry.
+- `findings[].wascId` — optional. Numeric; matches against a
+  `vulnerabilities[].wascIds` entry.
 - `findings[].method` — optional. HTTP method (`GET`, `POST`, …); matches
   against the ground-truth row's request method. See "DAST matching rules"
   below for the omitted-method semantics.
 
 ### DAST matching rules
 
-A scanner finding matches a ground-truth row when **all three** of these hold:
+A scanner finding matches an expected object inside `vulnerabilities` when **all
+three** of these hold:
 
 1. The URL agrees, AND
 2. The HTTP method check passes (opt-in — see below for the omitted-method
    semantics), AND
-3. **Any one of** these axes agrees:
-   - `type` matches the `VulnerabilityType` enum name (case-insensitive), OR
-   - `cwe` matches the type's `cweID`, OR
-   - `wascId` matches the type's `wascID`.
+3. **Either** `cwe` matches one of that object's `cweIds` **or** `wascId`
+   matches one of its `wascIds`.
 
 The method check is opt-in: if your scanner emits a `method` field, it is
 matched strictly (`POST` vs ground-truth `GET` becomes unmatched). If
@@ -333,13 +333,16 @@ the stricter check.
 
 The ground truth says whether each entry is HTTP or WebSocket (`protocol`;
 entries without it are HTTP). The method check applies to HTTP entries only. A
-WebSocket entry is matched on its URL and one of the axes, whatever `method`
+WebSocket entry is matched on its URL and a CWE or WASC ID, whatever `method`
 the finding carries, since a WebSocket level is always opened with a GET
 handshake. WebSocket items in the report have no `method`.
 
-A scanner that emits multiple axes (type + cwe, etc.) for the same alert is
-counted once. A finding that matches no axis on any expected URL ends up in
-`unmatchedItems`.
+Each finding credits at most one expected `vulnerabilities` object, and each
+expected object is counted at most once (so on endpoints where
+`PERSISTENT_XSS` and `REFLECTED_XSS` share CWE `79` and WASC `8`, one XSS
+finding counts as `1/2`, not `2/2`). Duplicate findings with the same URL,
+method, CWE, and WASC collapse to one finding. A finding that matches no
+expected object ends up in `unmatchedItems`.
 
 ### Canonical DAST vulnerability type values
 
@@ -535,7 +538,7 @@ For SAST runs, items look like:
 - `coverage` — `detected / totalExpected * 100`. Reported as `0.0` when ground
   truth is empty.
 - `totalExpected` — number of unique ground-truth items. For DAST, count of
-  `(URL, vulnerabilityType)` pairs across all `UNSECURE` ground-truth entries,
+  unique `vulnerabilities` objects across all `UNSECURE` ground-truth entries,
   HTTP and WebSocket alike (SECURE entries are intentionally clean and don't
   count). For SAST, count of rows in the CSV.
 - `detectedItems` — expected items the scanner reported. Results written before
@@ -592,10 +595,11 @@ whole response, whereas a bad CSV `LineCount` skips only its row.
 A `/scanner/dast` row's `protocol` must be missing, `null`, `"HTTP"` or `"WS"`;
 any other value, such as `"ws"` or `1`, also triggers local fallback for the
 whole response.
-When a `/scanner/dast` row provides `cweIds` and `wascIds`, the comparator uses
-them directly (and falls back to `VulnerabilityType` only for legacy rows that
-omit them). Multi-type Java rows keep each type scoped to its own mapping so
-unrelated types on the same endpoint do not cross-match.
+The comparator reads only `vulnerabilities` from each `/scanner/dast` row and
+matches findings by CWE or WASC ID without consulting `VulnerabilityType`.
+Rows that omit `vulnerabilities` (for example, unmigrated applications behind
+the facade) are skipped without triggering a fallback and report `0` expected
+items until migrated.
 
 ```properties
 benchmark.dast.ground-truth.url=http://facade/scanner/dast

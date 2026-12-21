@@ -292,7 +292,18 @@ class VulnerableAppRestControllerTest {
                 .andExpect(jsonPath("$[0].cweIds[0]").value(79))
                 .andExpect(jsonPath("$[0].cweIds[1]").value(89))
                 .andExpect(jsonPath("$[0].wascIds[0]").value(8))
-                .andExpect(jsonPath("$[0].wascIds[1]").value(19));
+                .andExpect(jsonPath("$[0].wascIds[1]").value(19))
+                .andExpect(jsonPath("$[0].vulnerabilities").isArray())
+                .andExpect(jsonPath("$[0].vulnerabilities.length()").value(3))
+                .andExpect(jsonPath("$[0].vulnerabilities[0].label").value("BLIND_SQL_INJECTION"))
+                .andExpect(jsonPath("$[0].vulnerabilities[0].cweIds[0]").value(89))
+                .andExpect(jsonPath("$[0].vulnerabilities[0].wascIds[0]").value(19))
+                .andExpect(jsonPath("$[0].vulnerabilities[1].label").value("REFLECTED_XSS"))
+                .andExpect(jsonPath("$[0].vulnerabilities[1].cweIds[0]").value(79))
+                .andExpect(jsonPath("$[0].vulnerabilities[1].wascIds[0]").value(8))
+                .andExpect(jsonPath("$[0].vulnerabilities[2].label").value("PERSISTENT_XSS"))
+                .andExpect(jsonPath("$[0].vulnerabilities[2].cweIds[0]").value(79))
+                .andExpect(jsonPath("$[0].vulnerabilities[2].wascIds[0]").value(8));
     }
 
     @Test
@@ -308,7 +319,28 @@ class VulnerableAppRestControllerTest {
                 .andExpect(jsonPath("$[0].wascIds").isArray())
                 .andExpect(jsonPath("$[0].cweIds.length()").value(1))
                 .andExpect(jsonPath("$[0].cweIds[0]").value(434))
-                .andExpect(jsonPath("$[0].wascIds.length()").value(0));
+                .andExpect(jsonPath("$[0].wascIds.length()").value(0))
+                .andExpect(jsonPath("$[0].vulnerabilities.length()").value(2))
+                .andExpect(jsonPath("$[0].vulnerabilities[0].label").value("SAMPLE_VULNERABILITY"))
+                .andExpect(jsonPath("$[0].vulnerabilities[0].cweIds.length()").value(0))
+                .andExpect(jsonPath("$[0].vulnerabilities[0].wascIds.length()").value(0))
+                .andExpect(
+                        jsonPath("$[0].vulnerabilities[1].label").value("UNRESTRICTED_FILE_UPLOAD"))
+                .andExpect(jsonPath("$[0].vulnerabilities[1].cweIds[0]").value(434))
+                .andExpect(jsonPath("$[0].vulnerabilities[1].wascIds.length()").value(0));
+    }
+
+    @Test
+    void dastEndpoint_deduplicatesRepeatedVulnerabilityTypes() throws Exception {
+        givenDastGroundTruth(
+                Arrays.asList(VulnerabilityType.REFLECTED_XSS, VulnerabilityType.REFLECTED_XSS));
+
+        mockMvc.perform(get("/scanner/dast"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].vulnerabilities.length()").value(1))
+                .andExpect(jsonPath("$[0].vulnerabilities[0].label").value("REFLECTED_XSS"))
+                .andExpect(jsonPath("$[0].vulnerabilities[0].cweIds[0]").value(79))
+                .andExpect(jsonPath("$[0].vulnerabilities[0].wascIds[0]").value(8));
     }
 
     @Test
@@ -332,7 +364,9 @@ class VulnerableAppRestControllerTest {
                 .andExpect(jsonPath("$[0].cweIds").isArray())
                 .andExpect(jsonPath("$[0].wascIds").isArray())
                 .andExpect(jsonPath("$[0].cweIds.length()").value(0))
-                .andExpect(jsonPath("$[0].wascIds.length()").value(0));
+                .andExpect(jsonPath("$[0].wascIds.length()").value(0))
+                .andExpect(jsonPath("$[0].vulnerabilities").isArray())
+                .andExpect(jsonPath("$[0].vulnerabilities.length()").value(0));
     }
 
     @Test
