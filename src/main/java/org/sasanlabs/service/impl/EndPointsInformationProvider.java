@@ -1,3 +1,8 @@
+/*
+ * Copyright 2026 SasanLabs
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package org.sasanlabs.service.impl;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -45,11 +50,11 @@ import org.springframework.web.bind.annotation.RequestMethod;
 @Service
 public class EndPointsInformationProvider implements IEndPointsInformationProvider {
 
-    private EnvUtils envUtils;
+    private final EnvUtils envUtils;
 
-    private MessageBundle messageBundle;
+    private final MessageBundle messageBundle;
 
-    private VulnerableAppProperties vulnerableAppProperties;
+    private final VulnerableAppProperties vulnerableAppProperties;
 
     int port;
 
@@ -274,7 +279,8 @@ public class EndPointsInformationProvider implements IEndPointsInformationProvid
                                                 method,
                                                 vulnLevel.value(),
                                                 vulnLevel.variant(),
-                                                vulnLevel.htmlTemplate()));
+                                                vulnLevel.htmlTemplate(),
+                                                Protocol.HTTP));
                     }
                 }
                 vulnerabilityDefinitions.add(facadeVulnerabilityDefinition);
@@ -301,7 +307,8 @@ public class EndPointsInformationProvider implements IEndPointsInformationProvid
                                                 method,
                                                 vulnLevel.value(),
                                                 vulnLevel.variant(),
-                                                vulnLevel.htmlTemplate()));
+                                                vulnLevel.htmlTemplate(),
+                                                Protocol.WS));
                     }
                 }
                 vulnerabilityDefinitions.add(facadeVulnerabilityDefinition);
@@ -326,12 +333,15 @@ public class EndPointsInformationProvider implements IEndPointsInformationProvid
             Method method,
             String level,
             org.sasanlabs.internal.utility.Variant variant,
-            String htmlTemplate) {
+            String htmlTemplate,
+            Protocol protocol) {
         AttackVector[] attackVectors = method.getAnnotationsByType(AttackVector.class);
         VulnerabilityLevelDefinition facadeVulnerabilityLevelDefinition =
                 new VulnerabilityLevelDefinition();
         facadeVulnerabilityLevelDefinition.setLevel(level);
         facadeVulnerabilityLevelDefinition.setVariant(Variant.valueOf(variant.name()));
+        facadeVulnerabilityLevelDefinition.setProtocol(
+                org.sasanlabs.vulnerableapp.facade.schema.Protocol.valueOf(protocol.name()));
         addFacadeResourceInformation(
                 facadeVulnerabilityDefinition, facadeVulnerabilityLevelDefinition, htmlTemplate);
 

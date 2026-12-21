@@ -1,0 +1,37 @@
+name: Python Validation and Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          for req in requirements.txt requirements-dev.txt; do [ -f "$req" ] && pip install -r "$req"; done
+          pip install pytest pyyaml
+
+      - name: Validate Python syntax
+        run: |
+          python -m compileall -q .
+
+      - name: Run unit tests
+        run: |
+          pytest benchmarks .github/scripts

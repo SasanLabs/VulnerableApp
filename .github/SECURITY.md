@@ -4,7 +4,7 @@ VulnerableApp is a deliberately vulnerable application built for learning,
 for practicing how to find and exploit common vulnerabilities in a safe environment, and for testing security tools.
 Many of its weaknesses are intentional, so this policy explains what to report and what not to.
 
-For more information, see [Documentation and References](README.md#documentation-and-references).
+For more information, see [Documentation and References](../README.md#project-documentation--resources).
 
 ## Supported Versions ✅
 
@@ -22,7 +22,7 @@ Please make sure you are using the [latest release](https://github.com/SasanLabs
 > The vulnerabilities in the application's vulnerable endpoints and levels are by design. 
 If a scanner or a manual test finds them, **please do not report them**. They are the purpose of the project.
 
-Check out all the vulnerabilities here [Currently handled Vulnerability types](README.md#currently-handled-vulnerability-types)
+Check out all the vulnerabilities here [Currently handled Vulnerability types](../README.md#currently-handled-vulnerability-types)
 
 ### Unintended problems 🐞
 
@@ -32,7 +32,7 @@ If you find a genuine, unintended problem, please report it. How you report it d
 
 **Everything else** (non-sensitive bugs, build problems, hardening suggestions): please
 [open a new issue](https://github.com/SasanLabs/VulnerableApp/issues/new/choose).
-Don't know how to report a bug? Read [bug_report.md](.github/ISSUE_TEMPLATE/bug_report.md).
+Don't know how to report a bug? Read [bug_report.md](ISSUE_TEMPLATE/bug_report.yml).
 
 This covers problems in:
 

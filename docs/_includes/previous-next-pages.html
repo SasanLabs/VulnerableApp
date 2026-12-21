@@ -1,0 +1,26 @@
+{%- comment -%}
+  Recursively collects child page URLs in the same order as Just the Docs.
+  The parent page URL is added by the calling template.
+{%- endcomment -%}
+
+{%- include components/nav/children.html
+    node=include.node
+    ancestors=include.ancestors
+    all=false -%}
+
+{%- assign previous_next_children = nav_children -%}
+
+{%- if include.node.child_nav_order == 'desc'
+    or include.node.child_nav_order == 'reversed' -%}
+  {%- assign previous_next_children = previous_next_children | reverse -%}
+{%- endif -%}
+
+{%- assign previous_next_ancestors = include.ancestors
+    | push: include.node.title -%}
+
+{%- for child in previous_next_children -%}
+  {{- child.url -}}|#|
+  {%- include previous-next-pages.html
+      node=child
+      ancestors=previous_next_ancestors -%}
+{%- endfor -%}
