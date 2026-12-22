@@ -59,11 +59,11 @@ Note: [VulnerabilityTypes](https://github.com/SasanLabs/VulnerableApp/blob/maste
 VulnerableApp ships a comparator that grades a scanner's findings against either ground-truth source above and writes a coverage / missed / unmatched report. Both DAST and SAST scanners are supported via the same endpoint:
 - Endpoint: `POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - Request body — pick the shape that matches your scanner:
-   - DAST: `{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }` (the `scanType` field is optional and defaults to `DAST`; `type` / `cwe` / `wascId` are individually optional — any one axis matching is enough)
+   - DAST: `{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }` (the `scanType` field is optional and defaults to `DAST`; a finding matches on its URL plus `cwe` or `wascId`, and `method` is optional)
    - SAST: `{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`
 - Response body and `benchmarks/<tool>-results.json` on disk: coverage report
 
-Running the scanner itself is out of scope — you supply the JSON. See [`benchmarks/README.md`](https://github.com/SasanLabs/VulnerableApp/blob/master/benchmarks/README.md) for the full input/output schemas, matching rules, canonical vulnerability type vocabulary, and `curl` examples.
+Running the scanner itself is out of scope — you supply the JSON. See [`benchmarks/README.md`](https://github.com/SasanLabs/VulnerableApp/blob/master/benchmarks/README.md) for the full input/output schemas, matching rules, and `curl` examples.
 
 ## Details about ExpectedIssues.csv
 `GET /VulnerableApp/scanner/sast` returns the expected issues as JSON, one object per row of the checked-in [ExpectedIssues.csv](https://github.com/SasanLabs/VulnerableApp/blob/master/src/main/resources/scanner/sast/expectedIssues.csv). Each object carries the following fields:

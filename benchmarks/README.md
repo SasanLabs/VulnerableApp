@@ -3,7 +3,7 @@
 This framework grades a security scanner against the ground truth that
 VulnerableApp already ships. It supports two scan modes today:
 
-- **DAST** — graded against the live `/scanner/dast` endpoint (URL + vulnerability type).
+- **DAST** — graded against the live `/scanner/dast` endpoint (URL + HTTP method + CWE or WASC ID).
 - **SAST** — graded against the expected-issues ground truth served by `/scanner/sast`
   (file path + line + CWE / vulnerability type).
 
@@ -240,7 +240,7 @@ omitted, it defaults to `DAST` so existing payloads keep working.
 
 | `scanType`       | Ground truth                                | Per-finding fields                           |
 |------------------|---------------------------------------------|----------------------------------------------|
-| `DAST` (default) | live `/scanner/dast` endpoint               | `url`, `type`                                |
+| `DAST` (default) | live `/scanner/dast` endpoint               | `url`, plus `cwe` and/or `wascId`            |
 | `SAST`           | `/scanner/sast` (from `expectedIssues.csv`) | `filePath`, `line`, plus `cwe` and/or `type` |
 
 ## DAST ground-truth schema
@@ -302,9 +302,8 @@ application and passes through each application's fields unchanged.
   (`http://localhost:9090/VulnerableApp/SQLInjection/LEVEL_1`); the comparator
   normalises both. Query strings, the `/VulnerableApp` context path, and
   trailing slashes are stripped.
-- `findings[].type` — optional label kept in unmatched reports. The DAST
-  comparator currently matches by CWE or WASC ID only (label matching is
-  deferred until an application emits ID-less `vulnerabilities` entries).
+- `findings[].type` — optional. Not used for matching; it is copied into
+  `unmatchedItems`. A finding with neither `cwe` nor `wascId` is always unmatched.
 - `findings[].cwe` — optional. Numeric (`89`) or `CWE-`-prefixed (`CWE-89`);
   matches against a `vulnerabilities[].cweIds` entry.
 - `findings[].wascId` — optional. Numeric; matches against a
@@ -343,25 +342,6 @@ expected object is counted at most once (so on endpoints where
 finding counts as `1/2`, not `2/2`). Duplicate findings with the same URL,
 method, CWE, and WASC collapse to one finding. A finding that matches no
 expected object ends up in `unmatchedItems`.
-
-### Canonical DAST vulnerability type values
-
-If you choose to match by `type`, the full set lives in
-[`VulnerabilityType.java`](../src/main/java/org/sasanlabs/vulnerability/types/VulnerabilityType.java);
-common values:
-
-```text
-BLIND_SQL_INJECTION, ERROR_BASED_SQL_INJECTION, UNION_BASED_SQL_INJECTION,
-REFLECTED_XSS, PERSISTENT_XSS, DOM_BASED_XSS,
-COMMAND_INJECTION, PATH_TRAVERSAL, HEADER_INJECTION, XXE,
-OPEN_REDIRECT_3XX_STATUS_CODE, SIMPLE_SSRF, BLIND_SSRF,
-LDAP_INJECTION, INSECURE_DIRECT_OBJECT_REFERENCE,
-UNRESTRICTED_FILE_UPLOAD, UNCONTROLLED_RESOURCE_CONSUMPTION,
-WEAK_CRYPTOGRAPHIC_HASH, INSECURE_CRYPTOGRAPHIC_STORAGE,
-USE_OF_BROKEN_CRYPTOGRAPHIC_ALGORITHM, CLICKJACKING,
-PLAINTEXT_PASSWORD_STORAGE, WEAK_PASSWORD_HASHING, USERNAME_ENUMERATION,
-WEB_CACHE_POISONING
-```
 
 ## SAST input format
 
@@ -595,11 +575,6 @@ whole response, whereas a bad CSV `LineCount` skips only its row.
 A `/scanner/dast` row's `protocol` must be missing, `null`, `"HTTP"` or `"WS"`;
 any other value, such as `"ws"` or `1`, also triggers local fallback for the
 whole response.
-The comparator reads only `vulnerabilities` from each `/scanner/dast` row and
-matches findings by CWE or WASC ID without consulting `VulnerabilityType`.
-Rows that omit `vulnerabilities` (for example, unmigrated applications behind
-the facade) are skipped without triggering a fallback and report `0` expected
-items until migrated.
 
 ```properties
 benchmark.dast.ground-truth.url=http://facade/scanner/dast
