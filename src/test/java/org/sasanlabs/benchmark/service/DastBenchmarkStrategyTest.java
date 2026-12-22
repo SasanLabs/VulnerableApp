@@ -457,6 +457,62 @@ class DastBenchmarkStrategyTest {
     }
 
     @Test
+    void sharedIdAlertsWithDifferentTypes_creditBothObjects() throws Exception {
+        stubGroundTruth(
+                unsecure(
+                        "http://localhost:9090/VulnerableApp/UnrestrictedFileUpload/LEVEL_2",
+                        RequestMethod.POST,
+                        VulnerabilityType.PERSISTENT_XSS,
+                        VulnerabilityType.REFLECTED_XSS));
+
+        BenchmarkResult result =
+                strategy.compare(
+                        input(
+                                "ZAP",
+                                finding(
+                                        "/UnrestrictedFileUpload/LEVEL_2",
+                                        "Cross Site Scripting (Reflected)",
+                                        "CWE-79",
+                                        "8",
+                                        "POST"),
+                                finding(
+                                        "/UnrestrictedFileUpload/LEVEL_2",
+                                        "Cross Site Scripting (Persistent)",
+                                        "CWE-79",
+                                        "8",
+                                        "POST")));
+
+        assertThat(result.getTotalExpected()).isEqualTo(2);
+        assertThat(result.getDetected()).isEqualTo(2);
+        assertThat(result.getMissed()).isZero();
+        assertThat(result.getUnmatched()).isZero();
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void oneObjectPerFinding_doesNotDependOnFindingOrder(boolean wascFirst) throws Exception {
+        stubGroundTruth(
+                unsecure(
+                        "http://localhost:9090/VulnerableApp/UnrestrictedFileUpload/LEVEL_9",
+                        RequestMethod.POST,
+                        VulnerabilityType.UNCONTROLLED_RESOURCE_CONSUMPTION,
+                        VulnerabilityType.DENIAL_OF_SERVICE));
+        Finding wascOnly = finding("/UnrestrictedFileUpload/LEVEL_9", null, null, "10", "POST");
+        Finding cwe400 = finding("/UnrestrictedFileUpload/LEVEL_9", null, "CWE-400", null, "POST");
+
+        BenchmarkResult result =
+                strategy.compare(
+                        wascFirst
+                                ? input("ZAP", wascOnly, cwe400)
+                                : input("ZAP", cwe400, wascOnly));
+
+        assertThat(result.getTotalExpected()).isEqualTo(2);
+        assertThat(result.getDetected()).isEqualTo(2);
+        assertThat(result.getMissed()).isZero();
+        assertThat(result.getUnmatched()).isZero();
+    }
+
+    @Test
     void methodStrictMatch_whenScannerEmitsMatchingMethod() throws Exception {
         stubGroundTruth(
                 unsecure(

@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -72,7 +73,7 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
         List<Finding> expectedRows = new ArrayList<>();
         Map<String, Set<Integer>> keyToExpected = buildExpectedIndex(groundTruth, expectedRows);
 
-        Set<Integer> detectedIndices = new LinkedHashSet<>();
+        List<List<Integer>> findingHits = new ArrayList<>();
         List<Finding> unmatchedItems = new ArrayList<>();
         Set<String> seenFindingSignatures = new HashSet<>();
 
@@ -96,10 +97,7 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
             if (cwe.isEmpty() && wasc.isEmpty() && type.isEmpty()) {
                 continue;
             }
-            String signature =
-                    (!cwe.isEmpty() || !wasc.isEmpty())
-                            ? url + "|" + method + "|" + cwe + "|" + wasc
-                            : url + "|" + method + "|TYPE|" + type;
+            String signature = url + "|" + method + "|" + cwe + "|" + wasc + "|" + type;
             if (!seenFindingSignatures.add(signature)) {
                 continue;
             }
@@ -123,14 +121,10 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
                                 finding.getWascId(),
                                 finding.getMethod()));
             } else {
-                // One finding credits at most one expected vulnerability object.
-                for (Integer rowIndex : hits) {
-                    if (detectedIndices.add(rowIndex)) {
-                        break;
-                    }
-                }
+                findingHits.add(new ArrayList<>(hits));
             }
         }
+        Set<Integer> detectedIndices = creditOneObjectPerFinding(findingHits);
 
         List<Finding> detectedItems = new ArrayList<>();
         List<Finding> missedItems = new ArrayList<>();
@@ -164,6 +158,37 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
                 detectedItems,
                 missedItems,
                 unmatchedItems);
+    }
+
+    /**
+     * Credits each finding with at most one expected object, crediting as many objects as possible
+     * so the score does not depend on the order of the findings.
+     */
+    private static Set<Integer> creditOneObjectPerFinding(List<List<Integer>> findingHits) {
+        Map<Integer, Integer> findingByObject = new HashMap<>();
+        for (int finding = 0; finding < findingHits.size(); finding++) {
+            credit(finding, findingHits, findingByObject, new HashSet<>());
+        }
+        return findingByObject.keySet();
+    }
+
+    /** Augmenting-path step: moves an earlier finding to another object if that frees one up. */
+    private static boolean credit(
+            int finding,
+            List<List<Integer>> findingHits,
+            Map<Integer, Integer> findingByObject,
+            Set<Integer> visited) {
+        for (Integer object : findingHits.get(finding)) {
+            if (!visited.add(object)) {
+                continue;
+            }
+            Integer holder = findingByObject.get(object);
+            if (holder == null || credit(holder, findingHits, findingByObject, visited)) {
+                findingByObject.put(object, finding);
+                return true;
+            }
+        }
+        return false;
     }
 
     private Map<String, Set<Integer>> buildExpectedIndex(

@@ -339,9 +339,11 @@ handshake. WebSocket items in the report have no `method`.
 Each finding credits at most one expected `vulnerabilities` object, and each
 expected object is counted at most once (so on endpoints where
 `PERSISTENT_XSS` and `REFLECTED_XSS` share CWE `79` and WASC `8`, one XSS
-finding counts as `1/2`, not `2/2`). Duplicate findings with the same URL,
-method, CWE, and WASC collapse to one finding. A finding that matches no
-expected object ends up in `unmatchedItems`.
+finding counts as `1/2`, not `2/2`). When findings overlap, the comparator
+credits as many objects as it can, so the order of the findings does not
+change the score. Duplicate findings with the same URL, method, CWE, WASC, and
+`type` collapse to one finding. A finding that matches no expected object ends
+up in `unmatchedItems`.
 
 ## SAST input format
 
