@@ -28,7 +28,7 @@ scanner as its vendor writes it (`CodeQL`, `Semgrep`, `SpotBugs`, `sqlmap`,
 | `tests/` | Automated tests for those scripts. Test files are named `test_*.py`. |
 | `tests/fixtures/` | Sample inputs, JSONL files and other data the tests read. |
 | `findings/` | Converted scanner output submitted to `/scanner/benchmark`. |
-| `<tool>-results.json` | The benchmark response for the committed run. Raw scanner reports sit beside it. |
+| `<tool>-results.json` | The benchmark response for the committed run. Raw scanner reports usually sit beside it, but w3af writes its live report to `benchmarks/w3af/.scan/` (the checked-in `benchmarks/w3af/w3af-raw.json` is a trimmed sample) and sqlmap writes run artifacts to `benchmarks/sqlmap/artifacts/`. |
 
 Workflows, tests and READMEs refer to these paths, so update every reference
 when a file moves. The `*-sast-sample.json` files at this level are
