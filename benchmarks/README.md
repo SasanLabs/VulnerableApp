@@ -16,6 +16,24 @@ reported that don't line up with any ground-truth row), and writes a JSON report
 > running ZAP / Burp / Semgrep / your tool against VulnerableApp (or its source
 > tree) and converting its output into the input format below.
 
+## Directory layout
+
+Every scanner integration lives in `benchmarks/<Tool>/`, named after the
+scanner as its vendor writes it (`CodeQL`, `Semgrep`, `SpotBugs`, `sqlmap`,
+`w3af`, `Wapiti`, `ZAP`), and keeps the same layout:
+
+| Path | Contents |
+|------|----------|
+| `scripts/` | Executable benchmark and utility scripts, such as the converter from the scanner's report to benchmark input. |
+| `tests/` | Automated tests for those scripts. Test files are named `test_*.py`. |
+| `tests/fixtures/` | Sample inputs, JSONL files and other data the tests read. |
+| `findings/` | Converted scanner output submitted to `/scanner/benchmark`. |
+| `<tool>-results.json` | The benchmark response for the committed run. Raw scanner reports sit beside it. |
+
+Workflows, tests and READMEs refer to these paths, so update every reference
+when a file moves. The `*-sast-sample.json` files at this level are
+documentation examples for the benchmark endpoint, not integration test data.
+
 ---
  
 ## sqlmap
