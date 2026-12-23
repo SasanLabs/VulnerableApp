@@ -133,6 +133,48 @@ Open:
 
 This allows you to inspect emails generated during application testing.
 
+## Running VulnerableApp without LLM Containers
+
+If you want to explore the core VulnerableApp functionality without starting the LLM-related containers, you can use the `docker-compose.without_llm.yml` configuration file.
+
+This configuration starts the main VulnerableApp services without enabling LLMForge integration.
+
+### Step 1: Start VulnerableApp without LLM containers
+
+From the project root directory, run:
+
+```bash
+docker compose -f docker-compose.without_llm.yml up -d
+```
+
+### Step 2: Check the running containers
+
+Verify that the services have started successfully:
+
+```bash
+docker compose -f docker-compose.without_llm.yml ps
+```
+
+### Step 3: Access the application
+
+Open your web browser and visit:
+
+**http://localhost**
+
+You can also access Mailpit at:
+
+**http://localhost/mailpit/**
+
+### Step 4: Stop the application
+
+When you have finished exploring VulnerableApp, run:
+
+```bash
+docker compose -f docker-compose.without_llm.yml down
+```
+
+**Note:** Use the same `-f docker-compose.without_llm.yml` option when running Docker Compose commands for this configuration.
+
 ## Stopping VulnerableApp
 
 When you have finished exploring VulnerableApp, you can stop the running containers.
