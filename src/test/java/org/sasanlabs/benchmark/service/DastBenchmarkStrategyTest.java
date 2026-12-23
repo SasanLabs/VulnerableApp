@@ -513,6 +513,43 @@ class DastBenchmarkStrategyTest {
     }
 
     @Test
+    void findingWithCweAndWascOfDifferentObjects_stillLetsEveryObjectBeCredited() throws Exception {
+        stubGroundTruth(
+                unsecure(
+                        "http://localhost:9090/VulnerableApp/UnrestrictedFileUpload/LEVEL_1",
+                        RequestMethod.POST,
+                        VulnerabilityType.UNRESTRICTED_FILE_UPLOAD,
+                        VulnerabilityType.PERSISTENT_XSS,
+                        VulnerabilityType.REFLECTED_XSS,
+                        VulnerabilityType.PATH_TRAVERSAL));
+        String url = "/UnrestrictedFileUpload/LEVEL_1";
+
+        BenchmarkResult result =
+                strategy.compare(
+                        input(
+                                "ZAP",
+                                finding(url, null, "CWE-434", "33", "POST"),
+                                finding(url, null, "CWE-434", "8", "POST"),
+                                finding(
+                                        url,
+                                        "Cross Site Scripting (Reflected)",
+                                        "CWE-79",
+                                        "8",
+                                        "POST"),
+                                finding(
+                                        url,
+                                        "Cross Site Scripting (Persistent)",
+                                        "CWE-79",
+                                        "8",
+                                        "POST")));
+
+        assertThat(result.getTotalExpected()).isEqualTo(4);
+        assertThat(result.getDetected()).isEqualTo(4);
+        assertThat(result.getMissed()).isZero();
+        assertThat(result.getUnmatched()).isZero();
+    }
+
+    @Test
     void methodStrictMatch_whenScannerEmitsMatchingMethod() throws Exception {
         stubGroundTruth(
                 unsecure(

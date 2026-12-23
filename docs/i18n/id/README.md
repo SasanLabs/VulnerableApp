@@ -165,7 +165,7 @@ VulnerableApp menyediakan comparator yang menilai temuan scanner terhadap ground
 
 - Endpoint: `POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - Request body, pilih bentuk yang sesuai dengan scanner Anda:
-  - DAST: `{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }` (`scanType` opsional dan nilai bawaannya `DAST`; `type`/`cwe`/`wascId` masing-masing opsional, cukup salah satu yang cocok)
+  - DAST: `{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }` (`scanType` opsional dan nilai bawaannya `DAST`; finding cocok lewat URL-nya ditambah `cwe` atau `wascId`, dan `method` opsional)
   - SAST: `{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`
 - Response body dan file `benchmarks/<tool>-results.json` di disk: laporan coverage
 - Ground truth: `GET http://<baseurl>/VulnerableApp/scanner/dast` untuk DAST dan `GET http://<baseurl>/VulnerableApp/scanner/sast` untuk SAST. Path `/scanner` saja sudah deprecated dan tetap tersedia sampai 30 September 2027.
