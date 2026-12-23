@@ -101,7 +101,7 @@ jobs:
             -v "$(pwd)/benchmarks/Nuclei/.scan:/nuclei-out:rw" \
             -v "$RUNNER_TEMP/nuclei-templates:/nuclei-templates:ro" \
             projectdiscovery/nuclei:v3.11.1 \
-            -no-stdin -duc -ni -nmhe -dast -fuzz-param-frequency 1000 \
+            -no-stdin -duc -nmhe -dast -fuzz-param-frequency 1000 \
             -l /nuclei-out/targets.txt \
             -t /nuclei-templates/dast/vulnerabilities/ \
             -etags csp-bypass,headless \

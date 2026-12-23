@@ -80,7 +80,7 @@ python3 benchmarks/Nuclei/scripts/build_targets.py \
 With the local `nuclei` binary:
 
 ```bash
-nuclei -no-stdin -duc -ni -nmhe -dast -fuzz-param-frequency 1000 \
+nuclei -no-stdin -duc -nmhe -dast -fuzz-param-frequency 1000 \
     -l benchmarks/Nuclei/.scan/targets.txt \
     -t dast/vulnerabilities/ \
     -etags csp-bypass,headless \
@@ -99,12 +99,16 @@ docker run --rm --network "$NETWORK" \
     -v "$(pwd)/benchmarks/Nuclei/.scan:/nuclei-out:rw" \
     -v "/tmp/nuclei-templates:/nuclei-templates:ro" \
     projectdiscovery/nuclei:v3.11.1 \
-    -no-stdin -duc -ni -nmhe -dast -fuzz-param-frequency 1000 \
+    -no-stdin -duc -nmhe -dast -fuzz-param-frequency 1000 \
     -l /nuclei-out/targets.txt \
     -t /nuclei-templates/dast/vulnerabilities/ \
     -etags csp-bypass,headless \
     -jsonl -o /nuclei-out/nuclei-raw.jsonl
 ```
+
+> By default, Nuclei uses the public Interactsh server (`oast.online`) for
+> out-of-band checks (such as blind SSRF). Pass `-ni` when running in an
+> offline environment.
 
 ### 4. Convert findings and submit to `/scanner/benchmark`
 
@@ -126,11 +130,10 @@ curl -fsS -X POST http://127.0.0.1:9090/VulnerableApp/scanner/benchmark \
 
 - `convert_nuclei_to_benchmark.py` accepts Nuclei JSONL (`-jsonl`) or JSON
   arrays (`-json-export`).
-- Every valid ID in `info.classification.cwe-id` emits one finding. When a
-  Nuclei DAST template omits `classification.cwe-id`, well-known vulnerability
-  tags (`sqli`, `xss`, `redirect`, `lfi`, `ssrf`, `xxe`, `crlf`) map to their
-  canonical CWE IDs; otherwise a prefixed `NUCLEI:<template-id>` `type` is
-  emitted so unclassified findings appear under `unmatchedItems`.
+- Every valid ID in `info.classification.cwe-id` emits one finding. Only
+  classifications reported by Nuclei are preserved (no tag-to-CWE mapping or
+  custom `type` is synthesized). When `classification.cwe-id` is absent, only
+  `url` (and `method` when present) is emitted, matching the ZAP converter.
 - Run the unit tests (which also validate [`fixtures/sample-nuclei.jsonl`](fixtures/sample-nuclei.jsonl)):
 
 ```bash

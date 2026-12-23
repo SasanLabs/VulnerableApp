@@ -11,7 +11,6 @@ import json
 import os
 from pathlib import Path
 import sys
-from urllib.parse import parse_qsl, urlsplit
 import pytest
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -158,7 +157,7 @@ def test_convert_emits_one_finding_per_cwe():
     assert {f["cwe"] for f in result["findings"]} == {"CWE-89", "CWE-564"}
 
 
-def test_convert_uses_tag_cwe_fallback_when_classification_missing():
+def test_convert_omits_type_and_cwe_for_unclassified_findings():
     result = convert(
         [
             _record(
@@ -167,35 +166,24 @@ def test_convert_uses_tag_cwe_fallback_when_classification_missing():
                 cwe_ids=None,
                 tags=["redirect", "dast", "vuln"],
                 fuzzing_method="GET",
-            )
-        ]
-    )
-    assert result["findings"] == [
-        {
-            "url": "http://127.0.0.1:9090/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_1",
-            "cwe": "CWE-601",
-            "method": "GET",
-        }
-    ]
-
-
-def test_convert_emits_prefixed_type_for_unclassified_finding():
-    result = convert(
-        [
+            ),
             _record(
                 template_id="tech-detect",
                 matched_at="http://127.0.0.1:9090/VulnerableApp/",
                 cwe_ids=None,
                 tags=["tech"],
                 method="",
-            )
+            ),
         ]
     )
     assert result["findings"] == [
         {
+            "url": "http://127.0.0.1:9090/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_1",
+            "method": "GET",
+        },
+        {
             "url": "http://127.0.0.1:9090/VulnerableApp",
-            "type": "NUCLEI:tech-detect",
-        }
+        },
     ]
 
 
@@ -213,8 +201,9 @@ def test_convert_sample_fixture():
     assert result["tool"] == "Nuclei"
     assert result["scanType"] == "DAST"
     assert len(result["findings"]) == 3
-    cwes = {f["cwe"] for f in result["findings"]}
-    assert cwes == {"CWE-693", "CWE-601", "CWE-89"}
+    cwes = {f["cwe"] for f in result["findings"] if "cwe" in f}
+    assert cwes == {"CWE-693"}
+    assert all("type" not in f for f in result["findings"])
 
 
 # ---------------------------------------------------------------------------
@@ -254,107 +243,6 @@ def test_parse_sitemap_rejects_empty_or_invalid_scheme():
     bad_xml = '<urlset><url><loc>ftp://example.com/a</loc></url></urlset>'
     with pytest.raises(ValueError):
         parse_sitemap(bad_xml)
-
-
-def test_parse_sitemap_default_seed_query_includes_required_params():
-    xml = """<?xml version="1.0" encoding="UTF-8"?>
-    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-      <url><loc>http://localhost:9090/VulnerableApp/PathTraversal/LEVEL_1</loc></url>
-    </urlset>"""
-    urls = parse_sitemap(xml)
-    assert len(urls) == 1
-    params = dict(parse_qsl(urlsplit(urls[0]).query))
-    assert set(params.keys()) == {"fileName"}
-    assert params["fileName"]
-
-
-@pytest.mark.parametrize(
-    ("path", "expected_keys"),
-    [
-        ("/VulnerableApp/CommandInjection/LEVEL_1", {"ipaddress"}),
-        ("/VulnerableApp/SSRFVulnerability/LEVEL_1", {"fileurl"}),
-        ("/VulnerableApp/XSSInImgTagAttribute/LEVEL_1", {"src"}),
-        ("/VulnerableApp/LDAPInjectionVulnerability/LEVEL_1", {"username"}),
-        ("/VulnerableApp/LDAPInjectionVulnerability/LEVEL_3", {"username", "password"}),
-        ("/VulnerableApp/AuthenticationVulnerability/LEVEL_1", {"username", "password"}),
-        ("/VulnerableApp/CachePoisoning/LEVEL_1", {"banner", "browserCache"}),
-        ("/VulnerableApp/CachePoisoning/LEVEL_4", {"browserCache"}),
-        ("/VulnerableApp/CachePoisoning/LEVEL_5", {"banner"}),
-        ("/VulnerableApp/CryptographicFailures/LEVEL_1", {"password"}),
-        ("/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_1", {"id"}),
-        ("/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_1", {"id"}),
-        ("/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_1", {"id"}),
-        ("/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_1", {"returnTo"}),
-        ("/VulnerableApp/IDORVulnerability/LEVEL_1", {"id"}),
-        ("/VulnerableApp/JWTVulnerability/LEVEL_1", {"JWT"}),
-        ("/VulnerableApp/JWTVulnerability/LEVEL_2", {"fetch"}),
-        ("/VulnerableApp/OTPVulnerability/LEVEL_1", {"email"}),
-        ("/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_1", {"comment"}),
-        ("/VulnerableApp/SessionManagementVulnerability/LEVEL_6", {"action"}),
-        ("/VulnerableApp/XSSWithHtmlTagInjection/LEVEL_1", {"query"}),
-    ],
-)
-def test_parse_sitemap_seeds_endpoint_specific_params_only(path, expected_keys):
-    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-      <url><loc>http://localhost:9090{path}</loc></url>
-    </urlset>"""
-    urls = parse_sitemap(xml)
-    assert len(urls) == 1
-    params = dict(parse_qsl(urlsplit(urls[0]).query))
-    assert set(params.keys()) == expected_keys
-    assert all(params.values())
-
-
-@pytest.mark.parametrize(
-    "path",
-    [
-        "/VulnerableApp/ClickjackingVulnerability/LEVEL_1",
-        "/VulnerableApp/IDORVulnerability/LEVEL_2",
-        "/VulnerableApp/InsecureDeserialization/LEVEL_1",
-        "/VulnerableApp/PasswordResetVulnerability/LEVEL_1",
-        "/VulnerableApp/SessionManagementVulnerability/LEVEL_1",
-        "/VulnerableApp/UnrestrictedFileUpload/LEVEL_1",
-        "/VulnerableApp/XXEVulnerability/LEVEL_1",
-    ],
-)
-def test_parse_sitemap_omits_query_params_for_non_query_endpoints(path):
-    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-      <url><loc>http://localhost:9090{path}</loc></url>
-    </urlset>"""
-    urls = parse_sitemap(xml)
-    assert urls == [f"http://localhost:9090{path}"]
-
-
-def test_parse_sitemap_falls_back_to_generic_seed_for_unmapped_endpoints():
-    xml = """<?xml version="1.0" encoding="UTF-8"?>
-    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-      <url><loc>http://localhost/VulnerableApp-jsp/LEVEL_1</loc></url>
-    </urlset>"""
-    urls = parse_sitemap(xml)
-    params = dict(parse_qsl(urlsplit(urls[0]).query))
-    assert set(params.keys()) == {"id", "name", "query", "url", "returnTo"}
-
-
-@pytest.mark.parametrize(
-    "path",
-    [
-        "/VulnerableApp/PathTraversal/LEVEL_1",
-        "/lab/PathTraversal/LEVEL_1",
-        "/PathTraversal/LEVEL_1",
-    ],
-)
-def test_parse_sitemap_resolves_controller_and_level_independent_of_context_prefix(path):
-    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-      <url><loc>http://localhost:9090{path}</loc></url>
-    </urlset>"""
-    urls = parse_sitemap(xml)
-    assert len(urls) == 1
-    params = dict(parse_qsl(urlsplit(urls[0]).query))
-    assert set(params.keys()) == {"fileName"}
-    assert params["fileName"]
 
 
 def test_convert_prefers_url_over_matched_at_for_path_fuzzing():

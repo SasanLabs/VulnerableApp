@@ -56,15 +56,11 @@ Notes
 -----
 - When info.classification.cwe-id lists multiple CWEs, one finding is emitted per
   CWE ID so every applicable ground-truth row can be scored.
-- Many official Nuclei DAST templates (e.g. sqli-error-based, open-redirect,
-  reflected-xss) omit info.classification.cwe-id and carry vulnerability-class
-  tags instead. When cwe-id is absent, well-known vulnerability tags are mapped
-  to their canonical CWE IDs.
-- If neither cwe-id nor a known vulnerability tag is present, a prefixed
-  non-enum type ("NUCLEI:<template-id>") is emitted so unclassified findings
-  still appear in unmatchedItems rather than being silently skipped.
+- Only classifications reported by Nuclei are preserved (no tag-to-CWE inference
+  or synthetic vulnerability types). When info.classification.cwe-id is absent,
+  only url (and method when present) is emitted, matching the ZAP converter.
 - Query strings, fragments, and trailing slashes are stripped from URLs, and
-  duplicate (url, cwe, type, method) tuples are de-duplicated.
+  duplicate (url, cwe, method) tuples are de-duplicated.
 """
 
 import argparse
@@ -75,22 +71,6 @@ from pathlib import Path
 from typing import Optional
 
 VALID_HTTP_METHODS = {"GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"}
-
-# Fallback CWE mapping for Nuclei DAST templates that omit classification.cwe-id.
-TAG_TO_CWE = {
-    "sqli": "CWE-89",
-    "xss": "CWE-79",
-    "rxss": "CWE-79",
-    "dom-xss": "CWE-79",
-    "redirect": "CWE-601",
-    "open-redirect": "CWE-601",
-    "lfi": "CWE-22",
-    "pathtraversal": "CWE-22",
-    "path-traversal": "CWE-22",
-    "ssrf": "CWE-918",
-    "xxe": "CWE-611",
-    "crlf": "CWE-113",
-}
 
 
 def _normalise_id(raw: Optional[str]) -> Optional[str]:
@@ -126,25 +106,6 @@ def _cwe_tags(raw: object) -> list[str]:
         if tag and tag not in tags:
             tags.append(tag)
     return tags
-
-
-def _cwe_tags_from_info_tags(raw_tags: object) -> list[str]:
-    """Map Nuclei info.tags to canonical CWE IDs when classification.cwe-id is absent."""
-    if not raw_tags:
-        return []
-    if isinstance(raw_tags, str):
-        items = [t.strip().lower() for t in raw_tags.split(",")]
-    elif isinstance(raw_tags, (list, tuple)):
-        items = [str(t).strip().lower() for t in raw_tags]
-    else:
-        return []
-
-    cwes: list[str] = []
-    for tag in items:
-        cwe = TAG_TO_CWE.get(tag)
-        if cwe and cwe not in cwes:
-            cwes.append(cwe)
-    return cwes
 
 
 def _clean_url(raw_url: str) -> str:
@@ -225,15 +186,11 @@ def convert(nuclei_results: list[dict]) -> dict:
             info.get("classification") if isinstance(info.get("classification"), dict) else {}
         )
         cwes = _cwe_tags(classification.get("cwe-id"))
-        if not cwes:
-            cwes = _cwe_tags_from_info_tags(info.get("tags"))
-
         method = _extract_method(result)
-        template_id = str(result.get("template-id") or info.get("name") or "").strip()
 
         if cwes:
             for cwe in cwes:
-                key = (url, cwe, None, method)
+                key = (url, cwe, method)
                 if key in seen:
                     continue
                 seen.add(key)
@@ -242,14 +199,13 @@ def convert(nuclei_results: list[dict]) -> dict:
                 if method:
                     finding["method"] = method
                 findings.append(finding)
-        elif template_id:
-            fallback_type = f"NUCLEI:{template_id}"
-            key = (url, None, fallback_type, method)
+        else:
+            key = (url, None, method)
             if key in seen:
                 continue
             seen.add(key)
 
-            finding = {"url": url, "type": fallback_type}
+            finding = {"url": url}
             if method:
                 finding["method"] = method
             findings.append(finding)
