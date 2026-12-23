@@ -150,7 +150,7 @@ VulnerableApp ਵਿੱਚ ਇੱਕ comparator ਸ਼ਾਮਲ ਹੈ ਜੋ �
 
 - Endpoint: `POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - Request body — ਆਪਣੇ ਸਕੈਨਰ ਦੇ ਅਨੁਸਾਰ ਫਾਰਮੈਟ ਚੁਣੋ:
-  - DAST: `{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }` (`scanType` ਵਿਕਲਪਿਕ ਹੈ ਅਤੇ ਡਿਫਾਲਟ `DAST` ਹੈ; `type`/`cwe`/`wascId` ਵੱਖ-ਵੱਖ ਵਿਕਲਪਿਕ ਹਨ — ਕਿਸੇ ਇੱਕ ਧੁਰੇ 'ਤੇ ਮੇਲ ਕਾਫ਼ੀ ਹੈ)
+  - DAST: `{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }` (`scanType` ਵਿਕਲਪਿਕ ਹੈ ਅਤੇ ਡਿਫਾਲਟ `DAST` ਹੈ; `cwe`/`wascId` ਵੱਖ-ਵੱਖ ਵਿਕਲਪਿਕ ਹਨ — ਕਿਸੇ ਇੱਕ ਧੁਰੇ 'ਤੇ ਮੇਲ ਕਾਫ਼ੀ ਹੈ)
   - SAST: `{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`
 - Response body ਅਤੇ ਡਿਸਕ 'ਤੇ `benchmarks/<tool>-results.json`: coverage ਰਿਪੋਰਟ
 

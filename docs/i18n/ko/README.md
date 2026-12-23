@@ -155,7 +155,7 @@ VulnerableApp은 스캐너가 찾아낸 결과를 프로젝트에 내장된 정�
 
 - 엔드포인트: `POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - 요청 본문 — 사용하는 스캐너에 맞는 형태를 선택하세요:
-  - DAST: `{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }` (`scanType`은 선택 항목이며 기본값은 `DAST`입니다. `type`/`cwe`/`wascId`도 각각 선택 항목이며, 이 중 하나만 일치해도 충분합니다)
+  - DAST: `{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }` (`scanType`은 선택 항목이며 기본값은 `DAST`입니다. `cwe`/`wascId`도 각각 선택 항목이며, 이 중 하나만 일치해도 충분합니다)
   - SAST: `{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`
 - 응답 본문과 디스크에 저장되는 `benchmarks/<tool>-results.json`: 커버리지 리포트
 

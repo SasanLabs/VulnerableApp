@@ -279,11 +279,8 @@ numbers (for example `79`).
 }
 ```
 
-The comparator reads only `vulnerabilities` and does not depend on
-`VulnerabilityType`. Unmigrated apps behind the facade that omit
-`vulnerabilities` are accepted without triggering a fallback and contribute `0`
-expected items until they adopt the field. The facade groups responses by
-application and passes through each application's fields unchanged.
+Only `vulnerabilities` is scored. A row without it contributes `0` expected
+items.
 
 ## DAST input format
 
@@ -563,19 +560,9 @@ benchmarking works out of the box in standalone mode. In a facade-composed
 deployment, set `BENCHMARK_DAST_GROUNDTRUTH_URL` and
 `BENCHMARK_SAST_GROUNDTRUTH_URL` (or `benchmark.dast.ground-truth.url` and
 `benchmark.sast.ground-truth.url`) to the facade's `/scanner/dast` and
-`/scanner/sast`. Each benchmark fetches its selected endpoint once, without
-per-app requests. Both standalone arrays and facade objects keyed by application
-are accepted. Unavailable apps omitted by a successful facade response are
-outside that run's scope; the comparator does not discover them separately.
-An empty facade object (`{}`), emitted when every backing endpoint fails,
-triggers local fallback. Named applications with empty arrays remain valid.
-A `/scanner/sast` row without `lineCount`, or with `null`, gets `1`, as a CSV row
-without `LineCount` does. Any other value that is not a plain integer from 1 to
-`Integer.MAX_VALUE` (`3`, not `3.0` or `"3"`) triggers local fallback for the
-whole response, whereas a bad CSV `LineCount` skips only its row.
-A `/scanner/dast` row's `protocol` must be missing, `null`, `"HTTP"` or `"WS"`;
-any other value, such as `"ws"` or `1`, also triggers local fallback for the
-whole response.
+`/scanner/sast`. Both standalone arrays and facade objects keyed by application
+are accepted. If a configured URL cannot be reached or returns an invalid
+response, the benchmark logs a warning and uses the local ground truth instead.
 
 ```properties
 benchmark.dast.ground-truth.url=http://facade/scanner/dast

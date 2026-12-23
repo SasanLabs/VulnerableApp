@@ -154,7 +154,7 @@ VulnerableApp 内置了一个比较器，可将扫描器发现的问题与项目
 
 - 接口：`POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - 请求体 —— 根据你的扫描器选择相应格式：
-  - DAST：`{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }`（`scanType` 可选，默认值为 `DAST`；`type`、`cwe`、`wascId` 均为可选字段——任意一个维度匹配即可）
+  - DAST：`{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }`（`scanType` 可选，默认值为 `DAST`；`cwe`、`wascId` 均为可选字段——任意一个维度匹配即可）
   - SAST：`{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`
 - 响应体以及磁盘上的 `benchmarks/<tool>-results.json`：覆盖率报告
 

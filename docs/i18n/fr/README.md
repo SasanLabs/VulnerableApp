@@ -166,7 +166,7 @@ Les scanners DAST et SAST sont pris en charge via le même point de terminaison 
 
 - Point de terminaison : `POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - Corps de la requête — choisissez le format correspondant à votre scanner :
-  - DAST : `{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }` (`scanType` est optionnel et vaut `DAST` par défaut ; `type`/`cwe`/`wascId` sont chacun optionnels — la correspondance sur un seul axe suffit)
+  - DAST : `{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }` (`scanType` est optionnel et vaut `DAST` par défaut ; `cwe`/`wascId` sont chacun optionnels — la correspondance sur un seul axe suffit)
   - SAST : `{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`
 - Corps de la réponse et fichier `benchmarks/<tool>-results.json` sur le disque : rapport de couverture
 - Vérité terrain : `GET http://<baseurl>/VulnerableApp/scanner/dast` pour DAST et `GET http://<baseurl>/VulnerableApp/scanner/sast` pour SAST. Le chemin `/scanner` nu est déprécié et restera disponible jusqu'au 30 septembre 2027.
