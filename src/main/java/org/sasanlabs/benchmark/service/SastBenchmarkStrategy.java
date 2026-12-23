@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.sasanlabs.benchmark.model.BenchmarkMetrics;
 import org.sasanlabs.benchmark.model.BenchmarkResult;
 import org.sasanlabs.benchmark.model.ExpectedIssue;
 import org.sasanlabs.benchmark.model.Finding;
@@ -53,14 +54,19 @@ public class SastBenchmarkStrategy implements BenchmarkStrategy {
 
     @Override
     public BenchmarkResult compare(ScannerFindings input) throws IOException {
-        List<ExpectedIssue> expected = expectedIssuesProvider.getExpectedIssues();
-
-        Map<String, List<ExpectedIssue>> expectedByKey = new HashMap<>();
-        for (ExpectedIssue ei : expected) {
-            for (String key : buildKeys(ei.getFilePath(), ei.getCwe(), ei.getVulnerabilityType())) {
-                expectedByKey.computeIfAbsent(key, k -> new ArrayList<>()).add(ei);
+        List<ExpectedIssue> allIssues = expectedIssuesProvider.getExpectedIssues();
+        List<ExpectedIssue> expected = new ArrayList<>();
+        List<ExpectedIssue> secureExpected = new ArrayList<>();
+        for (ExpectedIssue ei : allIssues) {
+            if (ei.isSecure()) {
+                secureExpected.add(ei);
+            } else {
+                expected.add(ei);
             }
         }
+
+        Map<String, List<ExpectedIssue>> expectedByKey = indexByKey(expected);
+        Map<String, List<ExpectedIssue>> secureByKey = indexByKey(secureExpected);
 
         List<Finding> rawFindings =
                 (input.getFindings() != null) ? input.getFindings() : new ArrayList<>();
@@ -81,6 +87,7 @@ public class SastBenchmarkStrategy implements BenchmarkStrategy {
         Map<String, Finding> firstFindingOfGroup = new LinkedHashMap<>();
         Set<String> matchedGroups = new HashSet<>();
         Set<ExpectedIssue> detectedSet = new HashSet<>();
+        Set<ExpectedIssue> falsePositiveSet = new HashSet<>();
         for (Finding f : rawFindings) {
             if (!isLocated(f)) {
                 continue;
@@ -97,6 +104,12 @@ public class SastBenchmarkStrategy implements BenchmarkStrategy {
             for (ExpectedIssue ei : candidateRows(f, expectedByKey)) {
                 if (covers(ei, f.getLine())) {
                     detectedSet.add(ei);
+                    matchedGroups.add(lineKey);
+                }
+            }
+            for (ExpectedIssue ei : candidateRows(f, secureByKey)) {
+                if (covers(ei, f.getLine())) {
+                    falsePositiveSet.add(ei);
                     matchedGroups.add(lineKey);
                 }
             }
@@ -133,6 +146,11 @@ public class SastBenchmarkStrategy implements BenchmarkStrategy {
             coverage = detected * 100.0 / totalExpected;
         }
 
+        int falsePositives = falsePositiveSet.size();
+        int trueNegatives = secureExpected.size() - falsePositives;
+        BenchmarkMetrics metrics =
+                BenchmarkMetrics.of(detected, missedItems.size(), falsePositives, trueNegatives);
+
         return new BenchmarkResult(
                 input.getTool(),
                 coverage,
@@ -142,7 +160,18 @@ public class SastBenchmarkStrategy implements BenchmarkStrategy {
                 unmatchedItems.size(),
                 detectedItems,
                 missedItems,
-                unmatchedItems);
+                unmatchedItems,
+                metrics);
+    }
+
+    private static Map<String, List<ExpectedIssue>> indexByKey(List<ExpectedIssue> issues) {
+        Map<String, List<ExpectedIssue>> byKey = new HashMap<>();
+        for (ExpectedIssue ei : issues) {
+            for (String key : buildKeys(ei.getFilePath(), ei.getCwe(), ei.getVulnerabilityType())) {
+                byKey.computeIfAbsent(key, k -> new ArrayList<>()).add(ei);
+            }
+        }
+        return byKey;
     }
 
     /**
