@@ -105,7 +105,7 @@ for attempt in {1..40}; do
   curl --fail --silent --max-time 2 http://127.0.0.1/VulnerableApp/ > /dev/null && break
   sleep 2
 done
-python3 -m unittest discover -s benchmarks/sqlmap/scripts -v
+python3 -m unittest discover -s benchmarks/sqlmap/tests -v
 
 mkdir -p benchmarks/sqlmap/artifacts
 curl --fail http://127.0.0.1/sitemap.xml -o benchmarks/sqlmap/artifacts/sitemap.xml
