@@ -279,8 +279,8 @@ numbers (for example `79`).
 }
 ```
 
-Only `vulnerabilities` is scored. A row without it contributes `0` expected
-items.
+Only `vulnerabilities` is scored. A row without it, or an object with no CWE or
+WASC ID, contributes `0` expected items.
 
 ## DAST input format
 
@@ -516,9 +516,9 @@ For SAST runs, items look like:
 - `coverage` — `detected / totalExpected * 100`. Reported as `0.0` when ground
   truth is empty.
 - `totalExpected` — number of unique ground-truth items. For DAST, count of
-  unique `vulnerabilities` objects across all `UNSECURE` ground-truth entries,
-  HTTP and WebSocket alike (SECURE entries are intentionally clean and don't
-  count). For SAST, count of rows in the CSV.
+  unique `vulnerabilities` objects with a CWE or WASC ID across all `UNSECURE`
+  ground-truth entries, HTTP and WebSocket alike (SECURE entries are
+  intentionally clean and don't count). For SAST, count of rows in the CSV.
 - `detectedItems` — expected items the scanner reported. Results written before
   this field existed omit it.
 - `schemaVersion` — `2` identifies reports with per-application scope. Existing

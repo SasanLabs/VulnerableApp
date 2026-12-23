@@ -214,6 +214,10 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
             for (DastVulnerability vulnerability : vulnerabilities) {
                 List<Integer> cweIds = positiveIds(vulnerability.getCweIds());
                 List<Integer> wascIds = positiveIds(vulnerability.getWascIds());
+                if (cweIds.isEmpty() && wascIds.isEmpty()) {
+                    // No finding can match an object without IDs, so it is not expected.
+                    continue;
+                }
                 String label =
                         (vulnerability.getLabel() != null
                                         && !vulnerability.getLabel().trim().isEmpty())
