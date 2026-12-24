@@ -59,7 +59,7 @@ jobs:
       - name: Test CodeQL converter
         run: |
           python -m pip install --quiet pytest
-          python -m pytest benchmarks/CodeQL/scripts -q
+          python -m pytest benchmarks/CodeQL/tests -q
 
 
       # ------------------------------------------------------------------
