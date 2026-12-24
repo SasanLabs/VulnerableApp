@@ -1,4 +1,4 @@
-[en-US](README.md) | [ru](docs/i18n/ru/README.md) | [zh](docs/i18n/zh-CN/README.md) | [hi](docs/i18n/hi/README.md) | [pa](docs/i18n/pu/README.md) | [ko](docs/i18n/ko/README.md) | [pt-BR](docs/i18n/pt-BR/README.md) | [fr](docs/i18n/fr/README.md) | [id](docs/i18n/id/README.md)
+[en-US](README.md) | [ru](docs/i18n/ru/README.md) | [zh-CN](docs/i18n/zh-CN/README.md) | [hi](docs/i18n/hi/README.md) | [pa](docs/i18n/pu/README.md) | [ko](docs/i18n/ko/README.md) | [pt-BR](docs/i18n/pt-BR/README.md) | [fr](docs/i18n/fr/README.md) | [id](docs/i18n/id/README.md)
 
 # ![OWASP VulnerableApp](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Coloured/iconColoured.png) OWASP VulnerableApp
 
