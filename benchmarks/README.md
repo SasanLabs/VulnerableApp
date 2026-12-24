@@ -377,7 +377,7 @@ WEB_CACHE_POISONING
 }
 ```
 
-The full sample at `benchmarks/semgrep-sast-sample.json` includes one
+The full sample at `benchmarks/Semgrep/tests/fixtures/semgrep-sast-sample.json` includes one
 deliberately invalid entry so a successful run produces a non-empty
 `unmatchedItems` list.
 
@@ -485,7 +485,7 @@ curl -X POST http://localhost/VulnerableApp/scanner/benchmark \
 # SAST
 curl -X POST http://localhost/VulnerableApp/scanner/benchmark \
   -H "Content-Type: application/json" \
-  -d @benchmarks/semgrep-sast-sample.json
+  -d @benchmarks/Semgrep/tests/fixtures/semgrep-sast-sample.json
 ```
 
 The HTTP response contains the same JSON that gets persisted to disk.
