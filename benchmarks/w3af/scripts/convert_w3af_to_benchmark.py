@@ -7,7 +7,7 @@ format expected by VulnerableApp's POST /scanner/benchmark endpoint.
 
 Usage
 -----
-    python3 convert_w3af_to_benchmark.py \\
+    python3 benchmarks/w3af/scripts/convert_w3af_to_benchmark.py \\
         --input  benchmarks/w3af/tests/fixtures/w3af-raw.json \\
         --output benchmarks/w3af/w3af-benchmark-input.json
 
