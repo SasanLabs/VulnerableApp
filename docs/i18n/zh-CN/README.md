@@ -4,7 +4,7 @@ title: Chinese
 parent: Locale
 ---
 
-[英语](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [俄语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [简体中文](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [印地语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [旁遮普语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pu/README.md) | [韩语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [葡萄牙语(巴西)](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md) | [法语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/fr/README.md) | [印度尼西亚语](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/id/README.md)
+[en-US](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [ru](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ru/README.md) | [zh](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/zh-CN/README.md) | [hi](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/hi/README.md) | [pa](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pu/README.md) | [ko](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/ko/README.md) | [pt-BR](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/pt-BR/README.md) | [fr](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/fr/README.md) | [id](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/id/README.md)
 
 # ![OWASP VulnerableApp](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Coloured/iconColoured.png) OWASP VulnerableApp
 

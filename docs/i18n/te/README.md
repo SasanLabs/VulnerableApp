@@ -4,7 +4,7 @@ title: Telugu
 parent: Locale
 ---
 
-[English](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [తెలుగు](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/te/README.md) | [Bahasa Indonesia](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/id/README.md)
+[en-US](https://github.com/SasanLabs/VulnerableApp/blob/master/docs/index.md) | [te](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/te/README.md) | [id](https://github.com/SasanLabs/VulnerableApp/tree/master/docs/i18n/id/README.md)
 
 # ![OWASP VulnerableApp](https://raw.githubusercontent.com/SasanLabs/VulnerableApp/master/docs/logos/Coloured/iconColoured.png) OWASP VulnerableApp
 
