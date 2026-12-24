@@ -1,21 +1,21 @@
 DROP TABLE IF EXISTS idor_users;
 
--- type tells which levels a user belongs to: ID users to levels 1 to 5 and UUID users, the only
--- ones with a uuid, to levels 6 to 10. Levels 1 to 5 only read their users, so they share them and
--- the ID users have no level. Levels 6 to 10 each have their own copy of the UUID users, named by
--- level, so an update in one level never shows up in another one and every level can give its
--- users a different kind of UUID. Every query filters on type or level, so a level only ever reads
--- or updates its own users.
+-- Every level has its own copy of its users, named by level, and the ids and UUIDs are unique
+-- across all levels. type tells which group of levels a user belongs to: ID users to levels 1 to 5
+-- and UUID users, the only ones with a uuid, to levels 6 to 10. A user can only log in to its own
+-- level. Levels 1 to 5 only read, and look profiles up among all ID users. Levels 6 to 10 only read
+-- or update their own users, so an update in one level never shows up in another one and every
+-- level can give its users a different kind of UUID.
 CREATE TABLE idor_users (
-    id INT NOT NULL,
+    id INT PRIMARY KEY,
     uuid VARCHAR(36),
     username VARCHAR(50),
     password VARCHAR(500),
     salary INT, 
     role VARCHAR(20),
     type VARCHAR(10),
-    level VARCHAR(50),
-    CONSTRAINT UK_IDOR_USERS_ID_LEVEL UNIQUE (id, level)
+    level VARCHAR(50) NOT NULL,
+    CONSTRAINT UK_IDOR_USERS_UUID UNIQUE (uuid)
 );
 
 GRANT SELECT, UPDATE ON idor_users TO application;
