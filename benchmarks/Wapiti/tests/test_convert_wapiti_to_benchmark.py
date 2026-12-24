@@ -4,7 +4,7 @@ test_convert_wapiti_to_benchmark.py
 Unit tests for the Wapiti -> VulnerableApp benchmark conversion script.
 
 Run:
-    python -m pytest benchmarks/Wapiti/scripts/ -v
+    python -m pytest benchmarks/Wapiti/tests/ -v
 """
 
 import json
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 # Add scripts directory to sys.path
-SCRIPTS_DIR = Path(__file__).resolve().parent
+SCRIPTS_DIR = Path(__file__).resolve().parents[1] / 'scripts'
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
