@@ -101,7 +101,7 @@ VulnerableApp-facade 为 VulnerableApp 提供了现代化用户界面。如需�
    - Windows：`.\scripts\testWithModernUI.bat`
    - Linux/Mac：`./scripts/testWithModernUI.sh`
 
-该脚本会将你的本地修改构建为 Docker 镜像（`sasanlabs/owasp-vulnerableapp:unreleased`），并使用 `docker-compose.local.yml` 启动完整的技术栈（包括 facade、jsp 和 php 服务）。
+该脚本会将你的本地修改构建为 Docker 镜像（`sasanlabs/owasp-vulnerableapp:unreleased`），并使用 `docker/compose/docker-compose.local.yml` 启动完整的技术栈（包括 facade、jsp 和 php 服务）。
 
 3. **访问 UI**：打开 `http://localhost` 查看包含你修改内容的现代 UI。
 

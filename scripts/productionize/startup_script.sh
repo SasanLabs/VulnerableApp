@@ -93,4 +93,4 @@ else
     log "Docker Compose already installed."
 fi
 
-sudo docker compose --env-file .env -f ../../docker-compose.prod.yml up -d
+sudo docker compose --env-file .env -f ../../docker/compose/docker-compose.prod.yml up -d

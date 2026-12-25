@@ -31,13 +31,13 @@ jobs:
           set -euo pipefail
 
           cleanup() {
-            docker compose -f docker-compose.local.yml down -v --remove-orphans
+            docker compose -f docker/compose/docker-compose.local.yml down -v --remove-orphans
           }
           trap cleanup EXIT
 
-          if ! docker compose -f docker-compose.local.yml up -d; then
+          if ! docker compose -f docker/compose/docker-compose.local.yml up -d; then
             echo "docker compose up failed"
-            docker compose -f docker-compose.local.yml logs --no-color || true
+            docker compose -f docker/compose/docker-compose.local.yml logs --no-color || true
             exit 1
           fi
 
@@ -51,7 +51,7 @@ jobs:
           done
 
           echo "Docker mode failed to start in time"
-          docker compose -f docker-compose.local.yml logs --no-color
+          docker compose -f docker/compose/docker-compose.local.yml logs --no-color
           exit 1
 
       - name: Build executable JAR
