@@ -1,0 +1,228 @@
+name: SekuScan Benchmark
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'            # weekly, Monday 03:00 UTC
+  workflow_run:                     # after a release's images are pushed
+    workflows: ["Release project"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read                    # results are pushed with GH_TRAFFIC_TOKEN
+
+jobs:
+  sekuscan-benchmark:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    # Initial cap based on an estimated scan; may be raised up to 360 (6 hours)
+    # once the actual duration of a licensed run is known.
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify SekuScan API key is configured
+        env:
+          SEKUSCAN_API_KEY: ${{ secrets.SEKUSCAN_API_KEY }}
+        run: |
+          if [ -z "$SEKUSCAN_API_KEY" ]; then
+            echo "::error::SEKUSCAN_API_KEY secret is not configured; cannot run SekuScan."
+            exit 1
+          fi
+
+      - name: Pull latest SekuScan agent
+        run: docker pull ghcr.io/sekuripy/sekuscan-agent:latest
+
+      - name: Start VulnerableApp Stack
+        run: docker compose -f docker-compose.without_llm.yml up -d
+
+      - name: Wait for VulnerableApp
+        run: |
+          echo "Waiting for VulnerableApp..."
+          for i in {1..40}; do
+            if curl -sf http://localhost/VulnerableApp/scanner/dast >/dev/null; then
+              echo "VulnerableApp is ready"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "App failed to start"
+          docker compose -f docker-compose.without_llm.yml logs --no-color
+          exit 1
+
+      - name: Run SekuScan
+        timeout-minutes: 165
+        env:
+          SEKUSCAN_API_KEY: ${{ secrets.SEKUSCAN_API_KEY }}
+        run: |
+          set -o pipefail
+          mkdir -p sekuscan-report
+          docker run --rm --network host --user "$(id -u):$(id -g)" -e SEKUSCAN_API_KEY \
+            -v "$PWD/sekuscan-report:/report" \
+            -v "$PWD/benchmarks/SekuScan/sekuscan-auth.json:/auth.json:ro" \
+            ghcr.io/sekuripy/sekuscan-agent:latest run \
+            --engine https://api.sekuscan.com --target http://127.0.0.1/VulnerableApp/ \
+            --allow-internal-targets --risk 3 --allow-destructive --max-safety-incidents 0 \
+            --max-seconds 9000 \
+            --mailbox http://127.0.0.1:8025 --mailbox-address 'level{level}_user1@sasanlabs.org' \
+            --auth-file /auth.json \
+            --secondary-username Alice --secondary-password 'P@ssw0rd!2026' \
+            --secondary-login-url http://127.0.0.1/VulnerableApp/IDORVulnerability/LEVEL_1 \
+            --secondary-login-fields '{"username":"{username}","password":"{password}"}' \
+            --secondary-additional-login-url http://127.0.0.1/VulnerableApp/IDORVulnerability/LEVEL_2 \
+            --secondary-additional-login-url http://127.0.0.1/VulnerableApp/IDORVulnerability/LEVEL_3 \
+            --secondary-additional-login-url http://127.0.0.1/VulnerableApp/IDORVulnerability/LEVEL_4 \
+            --deny /scanner/dast --deny /scanner/benchmark --deny /scanner/sast --out /report \
+            2>&1 | tee sekuscan-report/sekuscan-agent.log
+          if [ ! -s sekuscan-report/report.json ]; then
+            echo "::error::SekuScan did not produce sekuscan-report/report.json"
+            exit 1
+          fi
+
+      - name: Convert SekuScan report
+        run: |
+          set -o pipefail
+          mkdir -p benchmarks/SekuScan/findings
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/sekuscan-report:/report" \
+            ghcr.io/sekuripy/sekuscan-agent:latest vulnerableapp-findings /report/report.json \
+            > benchmarks/SekuScan/findings/sekuscan-findings.json
+          python3 -c "
+          import json
+          with open('benchmarks/SekuScan/findings/sekuscan-findings.json', encoding='utf-8') as f:
+              data = json.load(f)
+          assert data.get('tool') == 'sekuscan' and isinstance(data.get('findings'), list)
+          print('Tool:', data['tool'], 'Scan type:', data.get('scanType'), 'Total findings:', len(data['findings']))
+          "
+
+      - name: Submit to Benchmark Endpoint
+        run: |
+          if ! curl --fail-with-body --show-error -s -X POST http://localhost/VulnerableApp/scanner/benchmark \
+            -H 'Content-Type: application/json' \
+            --data @benchmarks/SekuScan/findings/sekuscan-findings.json \
+            -o benchmarks/SekuScan/sekuscan-results.json; then
+            echo "::error::Benchmark submission failed"
+            cat benchmarks/SekuScan/sekuscan-results.json || true
+            exit 1
+          fi
+          python3 -c "
+          import json
+          with open('benchmarks/SekuScan/sekuscan-results.json', encoding='utf-8') as f:
+              d = json.load(f)
+          print(f'  Tool: {d.get(\"tool\")}  Coverage: {d.get(\"coverage\", 0):.2f}%')
+          print(f'  Detected: {d.get(\"detected\")}/{d.get(\"totalExpected\")}  Missed: {d.get(\"missed\")}  Unmatched: {d.get(\"unmatched\")}')
+          "
+
+      - name: Commit Benchmark Results
+        if: github.ref == 'refs/heads/master'
+        env:
+          TOKEN: ${{ secrets.GH_TRAFFIC_TOKEN }}
+        run: |
+          set -e
+          if [ -z "$TOKEN" ]; then
+            echo "GH_TRAFFIC_TOKEN not configured; skipping push of benchmark results."
+            exit 0
+          fi
+          git config user.name "preetkaran20"
+          git config user.email "preetkaran20@gmail.com"
+          git add benchmarks/SekuScan/sekuscan-results.json benchmarks/SekuScan/findings/sekuscan-findings.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "chore: update SekuScan benchmark results [$(date -u '+%Y-%m-%d')]"
+          success=false
+          for i in {1..5}; do
+            echo "Push attempt $i..."
+            if git pull --rebase origin master && git push "https://preetkaran20:${TOKEN}@github.com/SasanLabs/VulnerableApp.git" HEAD:master; then
+              success=true
+              break
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          if [ "$success" != "true" ]; then
+            echo "::error::Failed to push benchmark results"
+            exit 1
+          fi
+
+      - name: Dump compose logs on failure
+        if: failure()
+        run: |
+          mkdir -p sekuscan-report
+          docker compose -f docker-compose.without_llm.yml logs --no-color > sekuscan-report/compose-logs.txt || true
+
+      - name: Sanitise scan reports before upload
+        if: always()
+        env:
+          SEKUSCAN_API_KEY: ${{ secrets.SEKUSCAN_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          report_dir = Path("sekuscan-report")
+          out_dir = report_dir / "sanitized"
+          out_dir.mkdir(parents=True, exist_ok=True)
+          secret = os.environ.get("SEKUSCAN_API_KEY", "")
+          sensitive = ("password", "token", "secret", "cookie", "authorization",
+                       "apikey", "api_key", "session", "credential")
+
+          def redact_text(text):
+              if secret:
+                  text = text.replace(secret, "[REDACTED]")
+              text = re.sub(r"(?i)(bearer\s+)[A-Za-z0-9._~+/=-]+", r"\1[REDACTED]", text)
+              text = re.sub(r"\beyJ[A-Za-z0-9_-]*\.eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*\b", "[REDACTED]", text)
+              text = re.sub(r"(?i)((?:set-cookie|cookie|authorization)(\s*[:=]\s*))[^\r\n;,\"']+",
+                            r"\1[REDACTED]", text)
+              return text
+
+          def redact_json(value):
+              if isinstance(value, dict):
+                  return {
+                      key: ("[REDACTED]" if any(s in key.lower() for s in sensitive)
+                            else redact_json(item))
+                      for key, item in value.items()
+                  }
+              if isinstance(value, list):
+                  return [redact_json(item) for item in value]
+              if isinstance(value, str):
+                  return redact_text(value)
+              return value
+
+          for source in sorted(report_dir.iterdir()):
+              if not source.is_file():
+                  continue
+              dest = out_dir / source.name
+              if source.suffix == ".json":
+                  try:
+                      data = json.loads(source.read_text(encoding="utf-8", errors="replace"))
+                  except json.JSONDecodeError:
+                      dest = out_dir / (source.name + ".txt")
+                      dest.write_text(redact_text(source.read_text(encoding="utf-8", errors="replace")),
+                                      encoding="utf-8")
+                      continue
+                  dest.write_text(json.dumps(redact_json(data), indent=2), encoding="utf-8")
+              else:
+                  dest.write_text(redact_text(source.read_text(encoding="utf-8", errors="replace")),
+                                  encoding="utf-8")
+          print("Sanitised reports:", ", ".join(p.name for p in sorted(out_dir.iterdir())))
+          PY
+
+      - name: Upload Scan Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sekuscan-benchmark-artifacts
+          path: |
+            sekuscan-report/sanitized/
+            benchmarks/SekuScan/findings/sekuscan-findings.json
+            benchmarks/SekuScan/sekuscan-results.json
+          if-no-files-found: warn
+          retention-days: 90
