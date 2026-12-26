@@ -16,6 +16,30 @@ reported that don't line up with any ground-truth row), and writes a JSON report
 > running ZAP / Burp / Semgrep / your tool against VulnerableApp (or its source
 > tree) and converting its output into the input format below.
 
+## Directory structure
+
+Each benchmark integration follows a common directory structure to keep
+scripts, automated tests, and test data separate.
+
+```text
+benchmarks/
+└── <tool>/
+    ├── scripts/
+    └── tests/
+        └── fixtures/
+```
+
+- `scripts/` contains executable benchmark scripts, converters, and utilities.
+- `tests/` contains automated tests named `test_*.py`.
+- `tests/fixtures/` contains sample inputs, JSONL files, and other test data.
+
+Use the tool's official name and capitalization for the integration directory
+(e.g., `CodeQL`, `Semgrep`, `Wapiti`, `sqlmap`, and `w3af`).
+
+Create directories only when needed. When adding or reorganizing an
+integration, update the corresponding imports, test references,
+documentation, and GitHub Actions workflows.
+
 ---
  
 ## sqlmap
@@ -377,7 +401,7 @@ WEB_CACHE_POISONING
 }
 ```
 
-The full sample at `benchmarks/semgrep-sast-sample.json` includes one
+The full sample at `benchmarks/Semgrep/tests/fixtures/semgrep-sast-sample.json` includes one
 deliberately invalid entry so a successful run produces a non-empty
 `unmatchedItems` list.
 
@@ -485,7 +509,7 @@ curl -X POST http://localhost/VulnerableApp/scanner/benchmark \
 # SAST
 curl -X POST http://localhost/VulnerableApp/scanner/benchmark \
   -H "Content-Type: application/json" \
-  -d @benchmarks/semgrep-sast-sample.json
+  -d @benchmarks/Semgrep/tests/fixtures/semgrep-sast-sample.json
 ```
 
 The HTTP response contains the same JSON that gets persisted to disk.

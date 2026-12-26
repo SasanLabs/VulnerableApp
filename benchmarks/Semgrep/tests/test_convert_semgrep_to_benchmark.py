@@ -4,14 +4,14 @@ test_convert_semgrep_to_benchmark.py
 Unit tests for the Semgrep to benchmark conversion script.
 
 Run:
-    python3 -m pytest benchmarks/Semgrep/scripts/test_convert_semgrep_to_benchmark.py -v
+    python3 -m pytest benchmarks/Semgrep/tests/test_convert_semgrep_to_benchmark.py -v
     # or from repo root:
-    python3 -m pytest benchmarks/Semgrep/scripts/ -v
+    python3 -m pytest benchmarks/Semgrep/tests/ -v
 """
 
 import sys
 import os
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'scripts'))
 
 from convert_semgrep_to_benchmark import convert, _cwe_tags
 
