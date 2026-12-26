@@ -1,0 +1,34 @@
+{
+  "tool": "Nuclei",
+  "scanType": "DAST",
+  "findings": [
+    {
+      "url": "http://VulnerableApp-facade/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_10",
+      "method": "GET"
+    },
+    {
+      "url": "http://VulnerableApp-facade/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_1",
+      "method": "GET"
+    },
+    {
+      "url": "http://VulnerableApp-facade/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_9",
+      "method": "GET"
+    },
+    {
+      "url": "http://VulnerableApp-facade/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_1",
+      "method": "GET"
+    },
+    {
+      "url": "http://VulnerableApp-facade/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_2",
+      "method": "GET"
+    },
+    {
+      "url": "http://VulnerableApp-facade/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_3",
+      "method": "GET"
+    },
+    {
+      "url": "http://VulnerableApp-facade/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_4",
+      "method": "GET"
+    }
+  ]
+}
