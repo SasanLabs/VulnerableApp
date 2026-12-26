@@ -1,0 +1,200 @@
+name: Dalfox Benchmark
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'benchmarks/Dalfox/**'
+      - '.github/workflows/dalfox-benchmark.yml'
+
+# The results commit pushes with GH_TRAFFIC_TOKEN, so the job token only needs to read
+permissions:
+  contents: read
+
+jobs:
+  dalfox-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout application
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test report conversion
+        run: python3 -m unittest discover -s benchmarks/Dalfox/scripts -v
+
+      - name: Install latest Dalfox release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Always benchmark the newest release so scanner improvements show up over time.
+          gh release download --repo hahwul/dalfox --dir "$RUNNER_TEMP/dalfox" \
+            --pattern '*-linux-x86_64.tar.gz' --pattern '*-linux-x86_64.tar.gz.sha256'
+          (cd "$RUNNER_TEMP/dalfox" && sha256sum --check ./*.sha256)
+          tar -xzf "$RUNNER_TEMP"/dalfox/*.tar.gz -C "$RUNNER_TEMP/dalfox" --strip-components=1
+          echo "$RUNNER_TEMP/dalfox" >> "$GITHUB_PATH"
+
+      - name: Start modern UI Docker stack
+        run: |
+          mkdir -p benchmarks/Dalfox/artifacts
+          docker compose -f docker-compose.without_llm.yml up -d
+          docker image inspect sasanlabs/owasp-vulnerableapp:latest \
+            sasanlabs/owasp-vulnerableapp-facade:latest \
+            sasanlabs/owasp-vulnerableapp-jsp:latest sasanlabs/owasp-vulnerableapp-php:latest \
+            --format '{{.Id}} {{json .RepoDigests}}' \
+            > benchmarks/Dalfox/artifacts/images.txt
+          for attempt in {1..40}; do
+            if curl --fail --silent --max-time 2 http://127.0.0.1/VulnerableApp/ > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo 'Facade stack did not become ready'
+          exit 1
+
+      - name: Prepare sitemap input
+        run: |
+          curl --fail --show-error --silent --max-time 30 http://127.0.0.1/sitemap.xml \
+            -o benchmarks/Dalfox/artifacts/sitemap.xml
+          # Dalfox has no sitemap input, so the sitemap URLs are passed as a URL list.
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          artifacts = Path('benchmarks/Dalfox/artifacts')
+          sitemap = ET.parse(artifacts / 'sitemap.xml').getroot()
+          urls = [loc.text.strip() for loc in sitemap.findall('{*}url/{*}loc') if (loc.text or '').strip()]
+          if not urls:
+              raise SystemExit('Sitemap contains no target URLs')
+          (artifacts / 'targets.txt').write_text('\n'.join(urls) + '\n')
+          print(f'{len(urls)} target URLs')
+          PY
+
+      - name: Run Dalfox CLI
+        shell: bash
+        run: |
+          dalfox --version | tee benchmarks/Dalfox/artifacts/dalfox-version.txt
+          # The challenge pages render these responses as HTML, but Spring answers text/plain
+          # unless the request accepts HTML. The */* fallback keeps levels that only answer
+          # JSON from refusing every request with 406. Every URL is on the facade host, and
+          # Dalfox skips targets past 100 per host by default.
+          status=0
+          dalfox scan -i file benchmarks/Dalfox/artifacts/targets.txt \
+            -H 'Accept: text/html,*/*;q=0.8' --only-poc v \
+            --max-targets-per-host "$(grep -c . benchmarks/Dalfox/artifacts/targets.txt)" \
+            --workers 10 --max-concurrent-targets 10 --no-color \
+            -f json -o benchmarks/Dalfox/artifacts/dalfox-report.json \
+            2>&1 | tee benchmarks/Dalfox/artifacts/scan.log || status=$?
+          # Dalfox exits with 0 without findings and 1 with findings; anything else is a failed scan.
+          if [ "$status" -gt 1 ]; then
+            echo "Dalfox failed with exit code $status"
+            exit 1
+          fi
+          # Dalfox can still exit with 0 or 1 after losing requests or skipping targets, so
+          # only a report that finished every target is converted.
+          if ! jq -e '.meta.incomplete == false
+              and all(.meta.target_summary[]; .status == "clean" or .status == "findings")' \
+              benchmarks/Dalfox/artifacts/dalfox-report.json > /dev/null; then
+            echo 'Dalfox did not finish the scan, see meta.incomplete and meta.target_summary in the report'
+            exit 1
+          fi
+
+      - name: Convert verified findings
+        run: |
+          python3 benchmarks/Dalfox/scripts/convert_dalfox_to_benchmark.py \
+            --input benchmarks/Dalfox/artifacts/dalfox-report.json \
+            --output benchmarks/Dalfox/artifacts/dalfox-findings.json
+
+      - name: Submit to benchmark
+        run: |
+          curl --fail-with-body --show-error --silent --max-time 60 \
+            http://127.0.0.1/VulnerableApp/scanner/benchmark \
+            -H 'Content-Type: application/json' \
+            --data-binary @benchmarks/Dalfox/artifacts/dalfox-findings.json \
+            -o benchmarks/Dalfox/artifacts/dalfox-results.json
+          curl --fail --show-error --silent --max-time 30 \
+            http://127.0.0.1/VulnerableApp/scanner/dast \
+            -o benchmarks/Dalfox/artifacts/ground-truth.json
+          python3 - <<'PY'
+          import json, os
+          from collections import Counter
+          from pathlib import Path
+          artifacts = Path('benchmarks/Dalfox/artifacts')
+          result = json.loads((artifacts / 'dalfox-results.json').read_text())
+          report = json.loads((artifacts / 'dalfox-report.json').read_text())
+          statuses = Counter(str(target.get('status'))
+                             for target in report.get('meta', {}).get('target_summary', []))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## Dalfox\n')
+              summary.write('Targets come from the facade sitemap; Dalfox discovers their parameters itself.\n\n')
+              summary.write('Targets by Dalfox status: '
+                            + ', '.join(f'{status} {count}' for status, count in sorted(statuses.items())) + '.\n\n')
+              summary.write(f"Detected: {result['detected']}; unmatched: {result['unmatched']}; "
+                            f"whole-benchmark coverage: {result['coverage']:.2f}%.\n\n")
+              summary.write('Coverage denominator includes all Java DAST vulnerabilities, not just XSS.\n')
+              summary.write('Unmatched findings require review; they are not automatically false positives.\n')
+          PY
+
+      - name: Commit benchmark results
+        if: github.ref == 'refs/heads/master'
+        env:
+          TOKEN: ${{ secrets.GH_TRAFFIC_TOKEN }}
+        run: |
+          set -e
+
+          mkdir -p benchmarks/Dalfox/findings
+          cp benchmarks/Dalfox/artifacts/dalfox-findings.json benchmarks/Dalfox/findings/
+          cp benchmarks/Dalfox/artifacts/dalfox-results.json benchmarks/Dalfox/
+
+          git config user.name "preetkaran20"
+          git config user.email "preetkaran20@gmail.com"
+          git add benchmarks/Dalfox/dalfox-results.json benchmarks/Dalfox/findings/dalfox-findings.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+
+          git commit -m "chore: update Dalfox benchmark results [$(date -u '+%Y-%m-%d')]"
+          success=false
+
+          for i in {1..5}; do
+            echo "Push attempt $i..."
+            if git pull --rebase origin master && git push "https://preetkaran20:${TOKEN}@github.com/SasanLabs/VulnerableApp.git" HEAD:master; then
+              success=true
+              break
+            fi
+
+            git rebase --abort 2>/dev/null || true
+            echo "Push failed. Retrying in 10 seconds..."
+            sleep 10
+          done
+
+          if [ "$success" != "true" ]; then
+            echo "Failed to push after 5 attempts."
+            exit 1
+          fi
+
+      - name: Collect stack logs and stop containers
+        if: always()
+        run: |
+          mkdir -p benchmarks/Dalfox/artifacts
+          docker compose -f docker-compose.without_llm.yml logs --no-color \
+            > benchmarks/Dalfox/artifacts/stack.log
+          docker compose -f docker-compose.without_llm.yml down -v --remove-orphans
+
+      - name: Upload scan artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dalfox-benchmark-${{ github.run_id }}
+          path: benchmarks/Dalfox/artifacts/
+          retention-days: 30
