@@ -227,7 +227,7 @@ DAST మరియు SAST Scanner లు రెండింటికీ ఒక�
 
 - **Endpoint:** `POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - **Request body:** మీ Scanner కు సరిపోయే JSON format ను ఎంచుకోండి:
-  - **DAST:** `{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }`
+  - **DAST:** `{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }`
     - `scanType` ఇవ్వకపోతే దాని default value `DAST` గా ఉంటుంది.
     - `type`, `cwe`, `wascId` fields ఒక్కొక్కటి optional. వీటిలో ఏ ఒక్క field సరిపోలినా సరిపోతుంది.
   - **SAST:** `{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`

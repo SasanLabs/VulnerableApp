@@ -3,7 +3,7 @@
 This framework grades a security scanner against the ground truth that
 VulnerableApp already ships. It supports two scan modes today:
 
-- **DAST** — graded against the live `/scanner/dast` endpoint (URL + vulnerability type).
+- **DAST** — graded against the live `/scanner/dast` endpoint (URL + HTTP method + CWE or WASC ID).
 - **SAST** — graded against the expected-issues ground truth served by `/scanner/sast`
   (file path + line + CWE / vulnerability type).
 
@@ -240,7 +240,7 @@ omitted, it defaults to `DAST` so existing payloads keep working.
 
 | `scanType`       | Ground truth                                | Per-finding fields                           |
 |------------------|---------------------------------------------|----------------------------------------------|
-| `DAST` (default) | live `/scanner/dast` endpoint               | `url`, `type`                                |
+| `DAST` (default) | live `/scanner/dast` endpoint               | `url`, plus `cwe` and/or `wascId`            |
 | `SAST`           | `/scanner/sast` (from `expectedIssues.csv`) | `filePath`, `line`, plus `cwe` and/or `type` |
 
 ## DAST ground-truth schema
@@ -250,20 +250,16 @@ applications adopt it.
 
 | Field | Contract |
 |-------|----------|
-| `cweIds` | Always present. JSON array of unique positive CWE integers, sorted in ascending numeric order. |
-| `wascIds` | Always present. JSON array of unique positive WASC integers, sorted in ascending numeric order. |
-| `vulnerabilityTypes` | Keep the existing field and values until consumers have migrated. |
+| `vulnerabilities` | Array of expected vulnerability objects for the endpoint. Each object has an optional `label` string plus `cweIds` and `wascIds` integer arrays holding only the positive IDs for that vulnerability. |
+| `cweIds` | Legacy top-level array of unique positive CWE integers, kept on `/scanner/dast` while other consumers migrate. |
+| `wascIds` | Legacy top-level array of unique positive WASC integers, kept on `/scanner/dast` while other consumers migrate. |
+| `vulnerabilityTypes` | Legacy field, kept on `/scanner/dast` while other consumers migrate. |
 | `protocol` | Always present as `"HTTP"` or `"WS"`. Preserve the endpoint's protocol. |
 
-Derive both ID arrays from the application's existing vulnerability metadata
-(`VulnerabilityType` in Java). Combine the IDs for all types in the row,
-omitting missing mappings and non-positive IDs such as `0` and `-1`. Use
-`[]` when a field has no valid IDs. Serialize IDs as numbers, for example
-`79`. Deduplicate each array independently. The two arrays have no positional
-relationship, so their indexes cannot be used to pair a CWE with a WASC.
-
-The following example has two XSS types with the same IDs. File upload
-contributes CWE `434` and has no WASC mapping.
+Each object inside `vulnerabilities` pairs its optional `label` with its own
+`cweIds` and `wascIds` arrays. Omit missing mappings and non-positive IDs such
+as `0` and `-1`, use `[]` when an object has no valid IDs, and serialize IDs as
+numbers (for example `79`).
 
 ```json
 {
@@ -273,15 +269,18 @@ contributes CWE `434` and has no WASC mapping.
   "protocol": "HTTP",
   "vulnerabilityTypes": ["UNRESTRICTED_FILE_UPLOAD", "PERSISTENT_XSS", "REFLECTED_XSS", "PATH_TRAVERSAL"],
   "cweIds": [22, 79, 434],
-  "wascIds": [8, 33]
+  "wascIds": [8, 33],
+  "vulnerabilities": [
+    { "label": "UNRESTRICTED_FILE_UPLOAD", "cweIds": [434], "wascIds": [] },
+    { "label": "PERSISTENT_XSS", "cweIds": [79], "wascIds": [8] },
+    { "label": "REFLECTED_XSS", "cweIds": [79], "wascIds": [8] },
+    { "label": "PATH_TRAVERSAL", "cweIds": [22], "wascIds": [33] }
+  ]
 }
 ```
 
-The Java and PHP applications share this row format. PHP converts its stored
-string IDs to integers and uses `"HTTP"` for its HTTP endpoints. The facade
-groups responses by application and passes through the fields each application
-returns. During rollout, a legacy row can omit the new fields. An empty array
-from an updated application means the row has no mapping for that ID system.
+Only `vulnerabilities` is scored. A row without it, or an object with no CWE or
+WASC ID, contributes `0` expected items.
 
 ## DAST input format
 
@@ -290,7 +289,6 @@ from an updated application means the row has no mapping for that ID system.
   "tool": "ZAP",
   "scanType": "DAST",
   "findings": [
-    { "url": "/BlindSQLInjectionVulnerability/LEVEL_1", "type": "BLIND_SQL_INJECTION" },
     { "url": "/ErrorBasedSQLInjectionVulnerability/LEVEL_1", "cwe": "CWE-89" },
     { "url": "/PathTraversal/LEVEL_1", "wascId": "33" }
   ]
@@ -301,28 +299,26 @@ from an updated application means the row has no mapping for that ID system.
   (`http://localhost:9090/VulnerableApp/SQLInjection/LEVEL_1`); the comparator
   normalises both. Query strings, the `/VulnerableApp` context path, and
   trailing slashes are stripped.
-- `findings[].type` — case-insensitive match against
-  [`VulnerabilityType`](../src/main/java/org/sasanlabs/vulnerability/types/VulnerabilityType.java)
-  enum names. See the canonical values below.
+- `findings[].type` — optional. Not used for matching; it is copied into
+  `unmatchedItems`. A finding with neither `cwe` nor `wascId` is always unmatched.
 - `findings[].cwe` — optional. Numeric (`89`) or `CWE-`-prefixed (`CWE-89`);
-  matches against `VulnerabilityType.getCweID()`.
-- `findings[].wascId` — optional. Numeric; matches against
-  `VulnerabilityType.getWascID()`.
+  matches against a `vulnerabilities[].cweIds` entry.
+- `findings[].wascId` — optional. Numeric; matches against a
+  `vulnerabilities[].wascIds` entry.
 - `findings[].method` — optional. HTTP method (`GET`, `POST`, …); matches
   against the ground-truth row's request method. See "DAST matching rules"
   below for the omitted-method semantics.
 
 ### DAST matching rules
 
-A scanner finding matches a ground-truth row when **all three** of these hold:
+A scanner finding matches an expected object inside `vulnerabilities` when **all
+three** of these hold:
 
 1. The URL agrees, AND
 2. The HTTP method check passes (opt-in — see below for the omitted-method
    semantics), AND
-3. **Any one of** these axes agrees:
-   - `type` matches the `VulnerabilityType` enum name (case-insensitive), OR
-   - `cwe` matches the type's `cweID`, OR
-   - `wascId` matches the type's `wascID`.
+3. **Either** `cwe` matches one of that object's `cweIds` **or** `wascId`
+   matches one of its `wascIds`.
 
 The method check is opt-in: if your scanner emits a `method` field, it is
 matched strictly (`POST` vs ground-truth `GET` becomes unmatched). If
@@ -333,32 +329,17 @@ the stricter check.
 
 The ground truth says whether each entry is HTTP or WebSocket (`protocol`;
 entries without it are HTTP). The method check applies to HTTP entries only. A
-WebSocket entry is matched on its URL and one of the axes, whatever `method`
+WebSocket entry is matched on its URL and a CWE or WASC ID, whatever `method`
 the finding carries, since a WebSocket level is always opened with a GET
 handshake. WebSocket items in the report have no `method`.
 
-A scanner that emits multiple axes (type + cwe, etc.) for the same alert is
-counted once. A finding that matches no axis on any expected URL ends up in
+Each finding credits at most one expected `vulnerabilities` object, and each
+expected object is counted at most once (so on endpoints where
+`PERSISTENT_XSS` and `REFLECTED_XSS` share CWE `79` and WASC `8`, one XSS
+finding counts as `1/2`, not `2/2`). The order of the findings does not change
+the score. Duplicate findings with the same URL, method, CWE, WASC, and `type`
+collapse to one finding. A finding that matches no expected object ends up in
 `unmatchedItems`.
-
-### Canonical DAST vulnerability type values
-
-If you choose to match by `type`, the full set lives in
-[`VulnerabilityType.java`](../src/main/java/org/sasanlabs/vulnerability/types/VulnerabilityType.java);
-common values:
-
-```text
-BLIND_SQL_INJECTION, ERROR_BASED_SQL_INJECTION, UNION_BASED_SQL_INJECTION,
-REFLECTED_XSS, PERSISTENT_XSS, DOM_BASED_XSS,
-COMMAND_INJECTION, PATH_TRAVERSAL, HEADER_INJECTION, XXE,
-OPEN_REDIRECT_3XX_STATUS_CODE, SIMPLE_SSRF, BLIND_SSRF,
-LDAP_INJECTION, INSECURE_DIRECT_OBJECT_REFERENCE,
-UNRESTRICTED_FILE_UPLOAD, UNCONTROLLED_RESOURCE_CONSUMPTION,
-WEAK_CRYPTOGRAPHIC_HASH, INSECURE_CRYPTOGRAPHIC_STORAGE,
-USE_OF_BROKEN_CRYPTOGRAPHIC_ALGORITHM, CLICKJACKING,
-PLAINTEXT_PASSWORD_STORAGE, WEAK_PASSWORD_HASHING, USERNAME_ENUMERATION,
-WEB_CACHE_POISONING
-```
 
 ## SAST input format
 
@@ -492,21 +473,37 @@ The HTTP response contains the same JSON that gets persisted to disk.
 
 ## Output format
 
-The output schema is the same for DAST and SAST. The fields inside each
-`detectedItems` / `missedItems` / `unmatchedItems` entry vary by scan type
-(unused fields are omitted from the JSON).
+Schema version 2 is shared by DAST and SAST. Existing aggregate metrics remain;
+`applications` contains the same metrics and item lists for each application.
+The fields inside each `detectedItems` / `missedItems` / `unmatchedItems` entry
+vary by scan type (unused fields are omitted from the JSON).
 
 ```json
 {
+  "schemaVersion": 2,
   "tool": "ZAP",
+  "applications": {
+    "VulnerableApp": {
+      "schemaVersion": 2,
+      "tool": "ZAP",
+      "coverage": 4.29,
+      "totalExpected": 140,
+      "detected": 6,
+      "missed": 134,
+      "unmatched": 147,
+      "detectedItems": [{ "application": "VulnerableApp", "url": "/...", "type": "..." }],
+      "missedItems": [{ "application": "VulnerableApp", "url": "/...", "type": "..." }],
+      "unmatchedItems": [{ "application": "VulnerableApp", "url": "/...", "cwe": "..." }]
+    }
+  },
   "coverage": 4.29,
   "totalExpected": 140,
   "detected": 6,
   "missed": 134,
   "unmatched": 147,
-  "detectedItems":   [ { "url": "/...", "type": "..." } ],
-  "missedItems":     [ { "url": "/...", "type": "..." } ],
-  "unmatchedItems":  [ { "url": "/...", "cwe": "..." } ]
+  "detectedItems":   [ { "application": "VulnerableApp", "url": "/...", "type": "..." } ],
+  "missedItems":     [ { "application": "VulnerableApp", "url": "/...", "type": "..." } ],
+  "unmatchedItems":  [ { "application": "VulnerableApp", "url": "/...", "cwe": "..." } ]
 }
 ```
 
@@ -519,14 +516,31 @@ For SAST runs, items look like:
 - `coverage` — `detected / totalExpected * 100`. Reported as `0.0` when ground
   truth is empty.
 - `totalExpected` — number of unique ground-truth items. For DAST, count of
-  `(URL, vulnerabilityType)` pairs across all `UNSECURE` ground-truth entries,
-  HTTP and WebSocket alike (SECURE entries are intentionally clean and don't
-  count). For SAST, count of rows in the CSV.
+  unique `vulnerabilities` objects with a CWE or WASC ID across all `UNSECURE`
+  ground-truth entries, HTTP and WebSocket alike (SECURE entries are
+  intentionally clean and don't count). For SAST, count of rows in the CSV.
 - `detectedItems` — expected items the scanner reported. Results written before
   this field existed omit it.
+- `schemaVersion` — `2` identifies reports with per-application scope. Existing
+  checked-in reports retain their original schema until the next benchmark run.
+- `applications` — metrics grouped by the application keys supplied by the facade.
+  Aggregate coverage is computed from total counts, not an average of percentages.
 - `missedItems` — expected items the scanner did not report.
 - `unmatchedItems` — items the scanner reported that don't line up with any
   expected ground-truth row.
+
+### Finding attribution
+
+Findings may include `"application": "VulnerableApp-jsp"`; the name must match a
+facade response key. This scopes matching and deduplication to that application.
+Standalone arrays and the local SAST CSV use the configured application name
+for findings without this field. For facade responses, even when one app is
+returned, DAST uses a URL unique to one app (including secure routes when
+determining ownership), then an application URL prefix for unknown routes.
+SAST uses a file path unique to one app. Ambiguous or unknown locations
+remain in aggregate `unmatchedItems` without an application label and are not
+credited to any app. Supply `application` when apps share paths. An explicit
+unknown application is reported separately with no expected rows.
 
 ## Configuration
 
@@ -534,15 +548,26 @@ For SAST runs, items look like:
 |--------------------------------------------------|--------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
 | `benchmark.output.dir`                           | `benchmarks`                                                                                     | Directory the JSON report is written to.                                                                                                       |
 | `benchmark.dast.ground-truth.url`                | `http://localhost:${server.port:9090}${server.servlet.context-path:/VulnerableApp}/scanner/dast` | URL the DAST comparator fetches ground truth from. Override when running behind VulnerableApp-facade so coverage spans every backing app.      |
-| `benchmark.dast.ground-truth.connect-timeout-ms` | `5000`                                                                                           | Connect timeout (ms) for the ground-truth fetch. Fail-fast bound so a stalled endpoint can't tie up Tomcat request threads.                    |
-| `benchmark.dast.ground-truth.read-timeout-ms`    | `10000`                                                                                          | Read timeout (ms) for the ground-truth fetch.                                                                                                  |
+| `benchmark.application-name`                     | `VulnerableApp`                                                                                  | Name used for standalone arrays and local ground truth.                                                                                        |
+| `benchmark.dast.ground-truth.fallback-url`       | Local `/scanner/dast` URL, using the configured port and context path                            | Local source used if the configured DAST URL fails or is blank.                                                                                |
+| `benchmark.sast.ground-truth.url`                | Empty                                                                                            | Optional facade `/scanner/sast` URL. Empty uses the local CSV directly; HTTP/parse failures fall back to that CSV.                             |
+| `benchmark.dast.ground-truth.connect-timeout-ms` | `5000`                                                                                           | Connect timeout (ms) for DAST and SAST HTTP ground-truth fetches. Fail-fast bound so a stalled endpoint can't tie up Tomcat request threads.   |
+| `benchmark.dast.ground-truth.read-timeout-ms`    | `10000`                                                                                          | Read timeout (ms) for DAST and SAST HTTP ground-truth fetches.                                                                                 |
 | `benchmark.sast.ground-truth.path`               | `classpath:scanner/sast/expectedIssues.csv`                                                      | CSV the SAST comparator loads expected issues from, and `/scanner/sast` serves. Drop the `classpath:` prefix to read a file from disk instead. |
 
 The default DAST URL is a self-call against the running app, which means
 benchmarking works out of the box in standalone mode. In a facade-composed
-deployment, point this at the facade's aggregated `/scanner/dast` endpoint so
-scanner findings are graded against the union of every backing app's ground
-truth.
+deployment, set `BENCHMARK_DAST_GROUNDTRUTH_URL` and
+`BENCHMARK_SAST_GROUNDTRUTH_URL` (or `benchmark.dast.ground-truth.url` and
+`benchmark.sast.ground-truth.url`) to the facade's `/scanner/dast` and
+`/scanner/sast`. Both standalone arrays and facade objects keyed by application
+are accepted. If a configured URL cannot be reached or returns an invalid
+response, the benchmark logs a warning and uses the local ground truth instead.
+
+```properties
+benchmark.dast.ground-truth.url=http://facade/scanner/dast
+benchmark.sast.ground-truth.url=http://facade/scanner/sast
+```
 
 ## Where the report is written
 

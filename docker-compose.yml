@@ -2,6 +2,9 @@ version: "3.9"
 services:
     VulnerableApp-base:
       image: sasanlabs/owasp-vulnerableapp:latest
+      environment:
+       - BENCHMARK_DAST_GROUNDTRUTH_URL=http://VulnerableApp-facade/scanner/dast
+       - BENCHMARK_SAST_GROUNDTRUTH_URL=http://VulnerableApp-facade/scanner/sast
       networks:
         - app_net
       

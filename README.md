@@ -169,15 +169,14 @@ report. Both DAST and SAST scanners are supported via the same endpoint:
 
 - Endpoint: `POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - Request body — pick the shape that matches your scanner:
-  - DAST: `{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }` (`scanType` is optional and defaults to `DAST`; `type`/`cwe`/`wascId` are individually optional — any one axis matching is enough)
+  - DAST: `{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }` (`scanType` is optional and defaults to `DAST`; a finding matches on its URL plus `cwe` or `wascId`, and `method` is optional)
   - SAST: `{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`
 - Response body and `benchmarks/<tool>-results.json` on disk: coverage report
 - Ground truth: `GET http://<baseurl>/VulnerableApp/scanner/dast` for DAST and `GET http://<baseurl>/VulnerableApp/scanner/sast` for SAST. The bare `/scanner` path is deprecated and stays until 30 Sep 2027.
 
 Running the scanner itself is out of scope — you supply the JSON. See
 [`benchmarks/README.md`](benchmarks/README.md) for the full input/output
-schemas, matching rules, canonical vulnerability-type vocabulary, and `curl`
-examples.
+schemas, matching rules, and `curl` examples.
 
 ## Contact
 In case you are stuck with any of the steps or understanding anything related to project and its goals, read [Security Policy](.github/SECURITY.md) if then also it is not resolved

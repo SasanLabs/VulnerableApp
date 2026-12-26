@@ -153,7 +153,7 @@ Scanners DAST e SAST usam o mesmo endpoint:
 
 - Endpoint: `POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - Corpo da requisição — use o formato do seu scanner:
-  - DAST: `{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }` (`scanType` é opcional e o padrão é `DAST`; `type`/`cwe`/`wascId` são opcionais individualmente — basta um eixo bater)
+  - DAST: `{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }` (`scanType` é opcional e o padrão é `DAST`; `cwe`/`wascId` são opcionais individualmente — basta um eixo bater)
   - SAST: `{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`
 - Corpo da resposta e `benchmarks/<tool>-results.json` em disco: relatório de cobertura
 

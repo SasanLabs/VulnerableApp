@@ -149,7 +149,7 @@ VulnerableApp включает компаратор, который оценив
 
 - Конечная точка: `POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - Тело запроса — выберите формат, соответствующий вашему сканеру:
-  - DAST: `{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }` (`scanType` необязателен и по умолчанию равен `DAST`; поля `type`/`cwe`/`wascId` по отдельности необязательны — достаточно совпадения по любому одному критерию)
+  - DAST: `{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }` (`scanType` необязателен и по умолчанию равен `DAST`; поля `cwe`/`wascId` по отдельности необязательны — достаточно совпадения по любому одному критерию)
   - SAST: `{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`
 - Тело ответа и файл `benchmarks/<tool>-results.json` на диске: отчёт о покрытии
 
