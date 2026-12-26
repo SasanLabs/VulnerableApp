@@ -136,7 +136,10 @@ class EndPointsInformationProviderTest {
 
         EnvUtils envUtils = mock(EnvUtils.class);
         Map<String, Object> restControllers = new LinkedHashMap<>();
-        restControllers.put("InsecureDeserialization", new InsecureDeserializationVulnerability());
+        // Keyed by the bean name Spring 7 generates, which is not the endpoint name: the listing
+        // must take the name from @VulnerableAppRestController's value.
+        restControllers.put(
+                "insecureDeserializationVulnerability", new InsecureDeserializationVulnerability());
         when(envUtils.getAllClassesAnnotatedWithVulnerableAppRestController())
                 .thenReturn(restControllers);
         when(envUtils.getAllClassesAnnotatedWithVulnerableAppWebSocketController())
