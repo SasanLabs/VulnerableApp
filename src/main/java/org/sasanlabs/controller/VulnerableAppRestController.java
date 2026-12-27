@@ -195,6 +195,12 @@ public class VulnerableAppRestController {
      * are not using any library as we need a very basic sitemap and we don't want to make
      * VulnerableApp heavy.
      *
+     * <p>WebSocket levels are left out for the same reason they are left out of {@code
+     * /sitemap.html}: a crawler fetches a sitemap entry with a plain HTTP GET, but a WebSocket
+     * level is registered only as a handshake endpoint under the {@code /ws/} prefix, so the path a
+     * sitemap entry would advertise for it is not mapped at all and returns 404. They stay listed,
+     * with their protocol and prefix, in {@code /scanner/dast}.
+     *
      * @param request the incoming request, used to resolve scheme, host, port and context path
      * @return XML String which is representing the sitemap format.
      * @throws JsonProcessingException if the endpoint information cannot be processed
@@ -218,7 +224,8 @@ public class VulnerableAppRestController {
                         FrameworkConstants.GENERAL_XML_HEADER
                                 + FrameworkConstants.SITEMAP_URLSET_TAG_START);
         for (AllEndPointsResponseBean endPoint : allEndPoints) {
-            endPoint.getLevelDescriptionSet()
+            endPoint.getLevelDescriptionSet().stream()
+                    .filter(level -> level.getProtocol() != Protocol.WS)
                     .forEach(
                             level -> {
                                 xmlBuilder
