@@ -24,3 +24,7 @@
     border-collapse: collapse;
     width: 100%;
 }
+#Information pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
