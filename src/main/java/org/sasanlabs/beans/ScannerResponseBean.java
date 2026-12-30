@@ -6,11 +6,11 @@
 package org.sasanlabs.beans;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import org.sasanlabs.internal.utility.GenericUtils;
 import org.sasanlabs.internal.utility.Protocol;
 import org.sasanlabs.vulnerability.types.VulnerabilityType;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -162,14 +162,8 @@ public class ScannerResponseBean {
 
         public Vulnerability(String label, List<Integer> cweIds, List<Integer> wascIds) {
             this.label = label;
-            this.cweIds =
-                    cweIds == null
-                            ? Collections.emptyList()
-                            : Collections.unmodifiableList(new ArrayList<>(cweIds));
-            this.wascIds =
-                    wascIds == null
-                            ? Collections.emptyList()
-                            : Collections.unmodifiableList(new ArrayList<>(wascIds));
+            this.cweIds = GenericUtils.immutableCopy(cweIds);
+            this.wascIds = GenericUtils.immutableCopy(wascIds);
         }
 
         public String getLabel() {
