@@ -4,10 +4,12 @@
 Uses only the Python standard library. Commands:
     validate-findings <file>   check the converted SekuScan findings format
     summarize-results <file>   print the benchmark endpoint's coverage summary
-    sanitize <report-dir>      redact secrets and tokens from scan artifacts
+    sanitize <path>...         redact secrets and tokens from scan artifacts
 
-The sanitize command reads SEKUSCAN_API_KEY from the environment and writes
-redacted copies into <report-dir>/sanitized/ so raw reports are never uploaded.
+For a directory, redacted copies are written into <dir>/sanitized/ so raw
+reports are never uploaded. For a file, the file is redacted in place (used on
+the converted findings before submission, commit and artifact upload).
+SEKUSCAN_API_KEY is read from the environment.
 """
 import argparse
 import json
@@ -35,15 +37,21 @@ JWT_RE = re.compile(r"\beyJ[A-Za-z0-9_-]*\.eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*\b")
 HEADER_RE = re.compile(
     r"(?i)((?:set-cookie|cookie|authorization)(\s*[:=]\s*))[^\r\n\"']+"
 )
+# Scanner URLs can carry reset tokens, passwords or API keys in query strings.
+QUERY_SECRET_RE = re.compile(
+    r"(?i)([?&][^?&=#]*(?:token|password|secret|api[_-]?key|session|credential)"
+    r"[^?&=#]*=)[^&\s\"'#]+"
+)
 
 
 def redact_text(text, secret=""):
-    """Remove the API key, bearer tokens, JWTs and cookie/authorization headers."""
+    """Remove the API key, bearer tokens, JWTs, sensitive query values and headers."""
     if secret:
         text = text.replace(secret, "[REDACTED]")
     text = BEARER_RE.sub(r"\1[REDACTED]", text)
     text = JWT_RE.sub("[REDACTED]", text)
     text = HEADER_RE.sub(r"\1[REDACTED]", text)
+    text = QUERY_SECRET_RE.sub(r"\1[REDACTED]", text)
     return text
 
 
@@ -92,6 +100,22 @@ def sanitize_reports(report_dir, secret=""):
     return ", ".join(p.name for p in sorted(out_dir.iterdir()))
 
 
+def sanitize_file(path, secret=""):
+    """Redact a single file in place; return False if it does not exist."""
+    path = Path(path)
+    if not path.is_file():
+        return False
+    content = path.read_text(encoding="utf-8", errors="replace")
+    try:
+        data = json.loads(content)
+    except json.JSONDecodeError:
+        cleaned = redact_text(content, secret)
+    else:
+        cleaned = json.dumps(redact_json(data, secret), indent=2)
+    path.write_text(cleaned, encoding="utf-8")
+    return True
+
+
 def validate_findings(path):
     """Check that converted findings have the expected tool and findings list."""
     with open(path, encoding="utf-8") as handle:
@@ -119,7 +143,7 @@ def main(argv=None):
     summary.add_argument("path", type=Path)
 
     sanitize = commands.add_parser("sanitize")
-    sanitize.add_argument("report_dir", type=Path)
+    sanitize.add_argument("paths", nargs="+", type=Path)
 
     args = parser.parse_args(argv)
     if args.command == "validate-findings":
@@ -140,8 +164,14 @@ def main(argv=None):
             f'  Missed: {data.get("missed")}  Unmatched: {data.get("unmatched")}'
         )
     elif args.command == "sanitize":
-        names = sanitize_reports(args.report_dir, os.environ.get("SEKUSCAN_API_KEY", ""))
-        print("Sanitised reports:", names)
+        secret = os.environ.get("SEKUSCAN_API_KEY", "")
+        for path in args.paths:
+            if path.is_dir():
+                print("Sanitised reports:", sanitize_reports(path, secret))
+            elif sanitize_file(path, secret):
+                print("Sanitised file:", path)
+            else:
+                print("Skipped missing path:", path)
     return 0
 
 

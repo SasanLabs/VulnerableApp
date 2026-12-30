@@ -32,6 +32,16 @@ class RedactionTests(unittest.TestCase):
         self.assertNotIn("token_level1=opaque", result)
         self.assertIn("Cookie: [REDACTED]", result)
 
+    def test_redacts_sensitive_query_parameters(self):
+        text = (
+            "http://127.0.0.1/VulnerableApp/ResetPassword/LEVEL_1"
+            "?action=submit&token=reset-abc123&password=hunter2"
+        )
+        result = sb.redact_text(text)
+        self.assertNotIn("reset-abc123", result)
+        self.assertNotIn("hunter2", result)
+        self.assertIn("action=submit", result)
+
     def test_redacts_sensitive_json_keys(self):
         data = {"apiKey": "abc", "nested": [{"cookie": "a=1", "url": "http://x"}]}
         result = sb.redact_json(data, "abc")
@@ -71,6 +81,35 @@ class RedactionTests(unittest.TestCase):
             )
             self.assertNotIn("a=1", broken)
             self.assertNotIn("b=2", broken)
+
+
+    def test_sanitize_file_in_place(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "findings.json"
+            path.write_text(
+                json.dumps(
+                    {
+                        "tool": "sekuscan",
+                        "findings": [
+                            {
+                                "url": "http://127.0.0.1/VulnerableApp/IDORVulnerability/LEVEL_1"
+                                "?token=secret-token",
+                                "cwe": "CWE-639",
+                                "evidence": "Cookie: theme=light; token_level1=opaque",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertTrue(sb.sanitize_file(path, "API-KEY-123"))
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(data["tool"], "sekuscan")
+            self.assertEqual(data["findings"][0]["cwe"], "CWE-639")
+            self.assertNotIn("secret-token", data["findings"][0]["url"])
+            self.assertNotIn("theme=light", data["findings"][0]["evidence"])
+            self.assertNotIn("token_level1=opaque", data["findings"][0]["evidence"])
+            self.assertFalse(sb.sanitize_file(Path(tmp) / "missing.json"))
 
 
 class FormatTests(unittest.TestCase):

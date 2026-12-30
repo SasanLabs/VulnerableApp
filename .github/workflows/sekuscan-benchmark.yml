@@ -85,12 +85,18 @@ jobs:
           fi
 
       - name: Convert SekuScan report
+        env:
+          SEKUSCAN_API_KEY: ${{ secrets.SEKUSCAN_API_KEY }}
         run: |
           set -o pipefail
           mkdir -p benchmarks/SekuScan/findings
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/sekuscan-report:/report" \
             ghcr.io/sekuripy/sekuscan-agent:latest vulnerableapp-findings /report/report.json \
             > benchmarks/SekuScan/findings/sekuscan-findings.json
+          # Redact before submission, commit and artifact upload so no credentials
+          # from finding URLs or evidence ever reach the repository or artifacts.
+          python3 .github/scripts/sekuscan_benchmark.py sanitize \
+            benchmarks/SekuScan/findings/sekuscan-findings.json
           python3 .github/scripts/sekuscan_benchmark.py validate-findings \
             benchmarks/SekuScan/findings/sekuscan-findings.json
 
@@ -151,7 +157,8 @@ jobs:
         env:
           SEKUSCAN_API_KEY: ${{ secrets.SEKUSCAN_API_KEY }}
         run: |
-          python3 .github/scripts/sekuscan_benchmark.py sanitize sekuscan-report
+          python3 .github/scripts/sekuscan_benchmark.py sanitize \
+            sekuscan-report benchmarks/SekuScan/findings/sekuscan-findings.json
 
       - name: Upload Scan Artifacts
         if: always()
