@@ -91,13 +91,8 @@ jobs:
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/sekuscan-report:/report" \
             ghcr.io/sekuripy/sekuscan-agent:latest vulnerableapp-findings /report/report.json \
             > benchmarks/SekuScan/findings/sekuscan-findings.json
-          python3 -c "
-          import json
-          with open('benchmarks/SekuScan/findings/sekuscan-findings.json', encoding='utf-8') as f:
-              data = json.load(f)
-          assert data.get('tool') == 'sekuscan' and isinstance(data.get('findings'), list)
-          print('Tool:', data['tool'], 'Scan type:', data.get('scanType'), 'Total findings:', len(data['findings']))
-          "
+          python3 .github/scripts/sekuscan_benchmark.py validate-findings \
+            benchmarks/SekuScan/findings/sekuscan-findings.json
 
       - name: Submit to Benchmark Endpoint
         run: |
@@ -109,13 +104,8 @@ jobs:
             cat benchmarks/SekuScan/sekuscan-results.json || true
             exit 1
           fi
-          python3 -c "
-          import json
-          with open('benchmarks/SekuScan/sekuscan-results.json', encoding='utf-8') as f:
-              d = json.load(f)
-          print(f'  Tool: {d.get(\"tool\")}  Coverage: {d.get(\"coverage\", 0):.2f}%')
-          print(f'  Detected: {d.get(\"detected\")}/{d.get(\"totalExpected\")}  Missed: {d.get(\"missed\")}  Unmatched: {d.get(\"unmatched\")}')
-          "
+          python3 .github/scripts/sekuscan_benchmark.py summarize-results \
+            benchmarks/SekuScan/sekuscan-results.json
 
       - name: Commit Benchmark Results
         if: github.ref == 'refs/heads/master'
@@ -161,61 +151,7 @@ jobs:
         env:
           SEKUSCAN_API_KEY: ${{ secrets.SEKUSCAN_API_KEY }}
         run: |
-          python3 - <<'PY'
-          import json
-          import os
-          import re
-          from pathlib import Path
-
-          report_dir = Path("sekuscan-report")
-          out_dir = report_dir / "sanitized"
-          out_dir.mkdir(parents=True, exist_ok=True)
-          secret = os.environ.get("SEKUSCAN_API_KEY", "")
-          sensitive = ("password", "token", "secret", "cookie", "authorization",
-                       "apikey", "api_key", "session", "credential")
-
-          def redact_text(text):
-              if secret:
-                  text = text.replace(secret, "[REDACTED]")
-              text = re.sub(r"(?i)(bearer\s+)[A-Za-z0-9._~+/=-]+", r"\1[REDACTED]", text)
-              text = re.sub(r"\beyJ[A-Za-z0-9_-]*\.eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*\b", "[REDACTED]", text)
-              # Redact the full header value to end-of-line so every cookie pair in
-              # a Cookie header is removed, not just the first one before ';'.
-              text = re.sub(r"(?i)((?:set-cookie|cookie|authorization)(\s*[:=]\s*))[^\r\n\"']+",
-                            r"\1[REDACTED]", text)
-              return text
-
-          def redact_json(value):
-              if isinstance(value, dict):
-                  return {
-                      key: ("[REDACTED]" if any(s in key.lower() for s in sensitive)
-                            else redact_json(item))
-                      for key, item in value.items()
-                  }
-              if isinstance(value, list):
-                  return [redact_json(item) for item in value]
-              if isinstance(value, str):
-                  return redact_text(value)
-              return value
-
-          for source in sorted(report_dir.iterdir()):
-              if not source.is_file():
-                  continue
-              dest = out_dir / source.name
-              if source.suffix == ".json":
-                  try:
-                      data = json.loads(source.read_text(encoding="utf-8", errors="replace"))
-                  except json.JSONDecodeError:
-                      dest = out_dir / (source.name + ".txt")
-                      dest.write_text(redact_text(source.read_text(encoding="utf-8", errors="replace")),
-                                      encoding="utf-8")
-                      continue
-                  dest.write_text(json.dumps(redact_json(data), indent=2), encoding="utf-8")
-              else:
-                  dest.write_text(redact_text(source.read_text(encoding="utf-8", errors="replace")),
-                                  encoding="utf-8")
-          print("Sanitised reports:", ", ".join(p.name for p in sorted(out_dir.iterdir())))
-          PY
+          python3 .github/scripts/sekuscan_benchmark.py sanitize sekuscan-report
 
       - name: Upload Scan Artifacts
         if: always()
