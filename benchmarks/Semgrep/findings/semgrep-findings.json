@@ -58,19 +58,19 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java",
-      "line": 141,
+      "line": 248,
       "cwe": "CWE-1004",
       "type": "Cookie Security"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java",
-      "line": 150,
+      "line": 257,
       "cwe": "CWE-1004",
       "type": "Cookie Security"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java",
-      "line": 166,
+      "line": 273,
       "cwe": "CWE-1004",
       "type": "Cookie Security"
     },

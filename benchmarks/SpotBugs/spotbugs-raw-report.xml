@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<BugCollection version="4.10.5" sequence="0" timestamp="1798106465254" analysisTimestamp="1798106465278" release="unspecified">
+<BugCollection version="4.10.5" sequence="0" timestamp="1798626612093" analysisTimestamp="1798626612137" release="unspecified">
   <Project projectName="VulnerableApp (spotbugsMain)">
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/ChallengeCardResponseBean$PayloadResponseBean.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/beans/ChallengeCardResponseBean.class</Jar>
@@ -64,7 +64,10 @@
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginController.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginDetails.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORUserType.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORLoginService.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORProfileUpdateRequest.class</Jar>
+    <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/idor/IDORProfileUpdateRequest$WholeNumberDeserializer.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/AuditLogGadget.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/VisitedSection.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/service/vulnerability/deserialization/Role.class</Jar>
@@ -2028,26 +2031,44 @@
     <String value="with tainted arguments detected" role="Method usage">
       <Message>Method usage with tainted arguments detected</Message>
     </String>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="50" end="50" startBytecode="6" endBytecode="6" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 50]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="56" end="56" startBytecode="11" endBytecode="11" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 56]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="65" end="65" startBytecode="6" endBytecode="6" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 65]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="73" end="73" startBytecode="11" endBytecode="11" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 73]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="81" end="81" startBytecode="6" endBytecode="6" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 81]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="91" end="91" startBytecode="11" endBytecode="11" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 91]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="97" end="97" startBytecode="6" endBytecode="6" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 97]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="109" end="109" startBytecode="11" endBytecode="11" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 109]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="113" end="113" startBytecode="6" endBytecode="6" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 113]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="127" end="127" startBytecode="11" endBytecode="11" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 127]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="41" end="41" startBytecode="3" endBytecode="3" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
-      <Message>At IDORLoginService.java:[line 41]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="143" end="143" startBytecode="10" endBytecode="10" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 143]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="108" end="108" startBytecode="52" endBytecode="52" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
-      <Message>At IDORLoginService.java:[line 108]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="158" end="158" startBytecode="10" endBytecode="10" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 158]</Message>
+    </SourceLine>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="173" end="173" startBytecode="10" endBytecode="10" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 173]</Message>
+    </SourceLine>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="188" end="188" startBytecode="10" endBytecode="10" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 188]</Message>
+    </SourceLine>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="203" end="203" startBytecode="10" endBytecode="10" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 203]</Message>
+    </SourceLine>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="220" end="220" startBytecode="11" endBytecode="11" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 220]</Message>
+    </SourceLine>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="59" end="59" startBytecode="6" endBytecode="6" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
+      <Message>At IDORLoginService.java:[line 59]</Message>
+    </SourceLine>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="149" end="149" startBytecode="67" endBytecode="67" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
+      <Message>At IDORLoginService.java:[line 149]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="c24a29fda74a2ee98e186a2b4056761" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
@@ -2470,7 +2491,7 @@
       <Message>At CachePoisoningVulnerability.java:[lines 485-487]</Message>
     </SourceLine>
   </BugInstance>
-  <BugInstance type="COMMAND_INJECTION" priority="1" rank="10" abbrev="SECCI" category="SECURITY" instanceHash="73ea4ab86a7004976c83d1a539e1e1c4" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="78">
+  <BugInstance type="COMMAND_INJECTION" priority="1" rank="10" abbrev="SECCI" category="SECURITY" instanceHash="91ac379df8c60593949b9d2326653a6e" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="78">
     <ShortMessage>Potential Command Injection</ShortMessage>
     <LongMessage>This usage of java/lang/ProcessBuilder.&lt;init&gt;(Ljava/util/List;)V can be vulnerable to Command Injection</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.commandInjection.CommandInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
@@ -2495,14 +2516,14 @@
     <String value="java/util/Arrays.asList([Ljava/lang/Object;)Ljava/util/List;" role="Unknown source">
       <Message>Unknown source java/util/Arrays.asList([Ljava/lang/Object;)Ljava/util/List;</Message>
     </String>
-    <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getResponseFromPingCommandWithoutShell(Ljava/lang/String;Z)Ljava/lang/StringBuilder; parameter 1" role="Unknown source">
-      <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getResponseFromPingCommandWithoutShell(Ljava/lang/String;Z)Ljava/lang/StringBuilder; parameter 1</Message>
+    <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0" role="Unknown source">
+      <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0</Message>
     </String>
     <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List;" role="Unknown source">
       <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List;</Message>
     </String>
-    <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0" role="Unknown source">
-      <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0</Message>
+    <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getResponseFromPingCommandWithoutShell(Ljava/lang/String;Z)Ljava/lang/StringBuilder; parameter 1" role="Unknown source">
+      <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getResponseFromPingCommandWithoutShell(Ljava/lang/String;Z)Ljava/lang/StringBuilder; parameter 1</Message>
     </String>
     <String value="with tainted arguments detected" role="Method usage">
       <Message>Method usage with tainted arguments detected</Message>
@@ -3262,238 +3283,323 @@
     <ShortMessage>Cookie without the HttpOnly flag</ShortMessage>
     <LongMessage>Cookie without the HttpOnly flag could be read by a malicious script in the browser</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="setEncodedRoleCookie" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="159" end="167" startBytecode="0" endBytecode="199" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="266" end="274" startBytecode="0" endBytecode="199" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.setEncodedRoleCookie(String, String, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="162" end="162" startBytecode="25" endBytecode="25" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 162]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="269" end="269" startBytecode="25" endBytecode="25" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 269]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="HTTPONLY_COOKIE" priority="2" rank="12" abbrev="SECHOC" category="SECURITY" instanceHash="65cc8e93f0f37db40c646d9caa7f0a23" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="1004">
     <ShortMessage>Cookie without the HttpOnly flag</ShortMessage>
     <LongMessage>Cookie without the HttpOnly flag could be read by a malicious script in the browser</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="setRoleCookie" signature="(Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="146" end="151" startBytecode="0" endBytecode="148" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="253" end="258" startBytecode="0" endBytecode="148" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.setRoleCookie(String, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="146" end="146" startBytecode="7" endBytecode="7" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 146]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="253" end="253" startBytecode="7" endBytecode="7" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 253]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="HTTPONLY_COOKIE" priority="2" rank="12" abbrev="SECHOC" category="SECURITY" instanceHash="5561efc6f598d2a9a99379bee5d67e6a" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="1004">
     <ShortMessage>Cookie without the HttpOnly flag</ShortMessage>
     <LongMessage>Cookie without the HttpOnly flag could be read by a malicious script in the browser</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="setUserIdCookie" signature="(ILjakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="137" end="142" startBytecode="0" endBytecode="151" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="244" end="249" startBytecode="0" endBytecode="151" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.setUserIdCookie(int, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="137" end="137" startBytecode="10" endBytecode="10" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 137]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="244" end="244" startBytecode="10" endBytecode="10" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 244]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="INSECURE_COOKIE" priority="2" rank="12" abbrev="SECIC" category="SECURITY" instanceHash="b3e64cc571ceb3ee23b05f71b8bbf2a9" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="614">
     <ShortMessage>Cookie without the secure flag</ShortMessage>
     <LongMessage>Cookie without the secure flag could be sent in clear text if an HTTP URL is visited</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="setEncodedRoleCookie" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="159" end="167" startBytecode="0" endBytecode="199" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="266" end="274" startBytecode="0" endBytecode="199" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.setEncodedRoleCookie(String, String, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="162" end="162" startBytecode="25" endBytecode="25" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 162]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="269" end="269" startBytecode="25" endBytecode="25" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 269]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="INSECURE_COOKIE" priority="2" rank="12" abbrev="SECIC" category="SECURITY" instanceHash="53c4adc651b14a2b6839ae9021291d43" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="614">
     <ShortMessage>Cookie without the secure flag</ShortMessage>
     <LongMessage>Cookie without the secure flag could be sent in clear text if an HTTP URL is visited</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="setRoleCookie" signature="(Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="146" end="151" startBytecode="0" endBytecode="148" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="253" end="258" startBytecode="0" endBytecode="148" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.setRoleCookie(String, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="146" end="146" startBytecode="7" endBytecode="7" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 146]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="253" end="253" startBytecode="7" endBytecode="7" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 253]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="INSECURE_COOKIE" priority="2" rank="12" abbrev="SECIC" category="SECURITY" instanceHash="dc5e92e174097e7b4af20c068533d0be" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="614">
     <ShortMessage>Cookie without the secure flag</ShortMessage>
     <LongMessage>Cookie without the secure flag could be sent in clear text if an HTTP URL is visited</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="setTokenCookie" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="127" end="133" startBytecode="0" endBytecode="168" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="234" end="240" startBytecode="0" endBytecode="168" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.setTokenCookie(String, String, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="127" end="127" startBytecode="6" endBytecode="6" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 127]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="234" end="234" startBytecode="6" endBytecode="6" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 234]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="INSECURE_COOKIE" priority="2" rank="12" abbrev="SECIC" category="SECURITY" instanceHash="4228df4f9ad6439154e901cf6bbd83ec" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="614">
     <ShortMessage>Cookie without the secure flag</ShortMessage>
     <LongMessage>Cookie without the secure flag could be sent in clear text if an HTTP URL is visited</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="setUserIdCookie" signature="(ILjakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="137" end="142" startBytecode="0" endBytecode="151" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="244" end="249" startBytecode="0" endBytecode="151" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.setUserIdCookie(int, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="137" end="137" startBytecode="10" endBytecode="10" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-      <Message>At IDORLoginController.java:[line 137]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" start="244" end="244" startBytecode="10" endBytecode="10" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+      <Message>At IDORLoginController.java:[line 244]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="cd82166384539c9ee80f0090130934f8" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORLoginController is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
+    </Class>
+    <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="level10Login" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="203" end="203" startBytecode="0" endBytecode="95" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.level10Login(String, String, HttpServletRequest, HttpServletResponse)</Message>
+    </Method>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="203" end="203" startBytecode="0" endBytecode="95" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
+      <Message>At IDORLoginController.java:[line 203]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="90c63fa1ea487be80f2cf36622121f71" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>Found Spring endpoint</ShortMessage>
     <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORLoginController is a Spring endpoint (Controller)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="level1Login" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="50" end="56" startBytecode="0" endBytecode="167" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="55" end="63" startBytecode="0" endBytecode="176" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.level1Login(String, String, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="50" end="56" startBytecode="0" endBytecode="167" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
-      <Message>At IDORLoginController.java:[lines 50-56]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="55" end="63" startBytecode="0" endBytecode="176" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
+      <Message>At IDORLoginController.java:[lines 55-63]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="101d938bb554e66c71999286dc9d4f46" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>Found Spring endpoint</ShortMessage>
     <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORLoginController is a Spring endpoint (Controller)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="level2Login" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="65" end="72" startBytecode="0" endBytecode="183" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="72" end="81" startBytecode="0" endBytecode="192" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.level2Login(String, String, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="65" end="72" startBytecode="0" endBytecode="183" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
-      <Message>At IDORLoginController.java:[lines 65-72]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="72" end="81" startBytecode="0" endBytecode="192" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
+      <Message>At IDORLoginController.java:[lines 72-81]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="947c5efd83230a4cd9b6ba7034ab3c48" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>Found Spring endpoint</ShortMessage>
     <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORLoginController is a Spring endpoint (Controller)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="level3Login" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="81" end="88" startBytecode="0" endBytecode="183" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="90" end="99" startBytecode="0" endBytecode="192" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.level3Login(String, String, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="81" end="88" startBytecode="0" endBytecode="183" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
-      <Message>At IDORLoginController.java:[lines 81-88]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="90" end="99" startBytecode="0" endBytecode="192" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
+      <Message>At IDORLoginController.java:[lines 90-99]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="8089e20e0a8304da60d9bde00092c700" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>Found Spring endpoint</ShortMessage>
     <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORLoginController is a Spring endpoint (Controller)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="level4Login" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="97" end="104" startBytecode="0" endBytecode="185" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="108" end="117" startBytecode="0" endBytecode="194" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.level4Login(String, String, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="97" end="104" startBytecode="0" endBytecode="185" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
-      <Message>At IDORLoginController.java:[lines 97-104]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="108" end="117" startBytecode="0" endBytecode="194" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
+      <Message>At IDORLoginController.java:[lines 108-117]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="a2f1663d38ee9e430ede62fa6500942b" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>Found Spring endpoint</ShortMessage>
     <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORLoginController is a Spring endpoint (Controller)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="40" end="171" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
-        <Message>At IDORLoginController.java:[lines 40-171]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="level5Login" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="113" end="119" startBytecode="0" endBytecode="167" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="126" end="134" startBytecode="0" endBytecode="176" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.level5Login(String, String, HttpServletRequest, HttpServletResponse)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="113" end="119" startBytecode="0" endBytecode="167" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
-      <Message>At IDORLoginController.java:[lines 113-119]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="126" end="134" startBytecode="0" endBytecode="176" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
+      <Message>At IDORLoginController.java:[lines 126-134]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="3dc9e67e983ce3990a7413e18cc68d63" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORLoginController is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
+    </Class>
+    <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="level6Login" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="143" end="143" startBytecode="0" endBytecode="95" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.level6Login(String, String, HttpServletRequest, HttpServletResponse)</Message>
+    </Method>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="143" end="143" startBytecode="0" endBytecode="95" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
+      <Message>At IDORLoginController.java:[line 143]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="8c936521daddf75f59d9aa9213ff8169" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORLoginController is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
+    </Class>
+    <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="level7Login" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="158" end="158" startBytecode="0" endBytecode="95" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.level7Login(String, String, HttpServletRequest, HttpServletResponse)</Message>
+    </Method>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="158" end="158" startBytecode="0" endBytecode="95" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
+      <Message>At IDORLoginController.java:[line 158]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="679a783e3c472a481cd39fdaa64191b6" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORLoginController is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
+    </Class>
+    <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="level8Login" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="173" end="173" startBytecode="0" endBytecode="95" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.level8Login(String, String, HttpServletRequest, HttpServletResponse)</Message>
+    </Method>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="173" end="173" startBytecode="0" endBytecode="95" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
+      <Message>At IDORLoginController.java:[line 173]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="1729ed4f49a6174e09466b5f9ae2cd8a" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Found Spring endpoint</ShortMessage>
+    <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORLoginController is a Spring endpoint (Controller)</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.springframework.web.bind.annotation.RestController,org.springframework.web.bind.annotation.RequestMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="45" end="278" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java">
+        <Message>At IDORLoginController.java:[lines 45-278]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginController</Message>
+    </Class>
+    <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" name="level9Login" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="188" end="188" startBytecode="0" endBytecode="95" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginController.level9Login(String, String, HttpServletRequest, HttpServletResponse)</Message>
+    </Method>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginController" start="188" end="188" startBytecode="0" endBytecode="95" sourcefile="IDORLoginController.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" synthetic="true">
+      <Message>At IDORLoginController.java:[line 188]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="DMI_RANDOM_USED_ONLY_ONCE" priority="1" rank="14" abbrev="DMI" category="BAD_PRACTICE" instanceHash="4346baf954bf976517e545fbd87507b2" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="440">
     <ShortMessage>Random object created and used only once</ShortMessage>
     <LongMessage>Random object created and used only once in new org.sasanlabs.service.vulnerability.idor.IDORLoginService(JdbcTemplate)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" primary="true" classAnnotationNames="org.springframework.stereotype.Service">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="33" end="113" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
-        <Message>At IDORLoginService.java:[lines 33-113]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="38" end="154" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
+        <Message>At IDORLoginService.java:[lines 38-154]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginService</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" name="&lt;init&gt;" signature="(Lorg/springframework/jdbc/core/JdbcTemplate;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="35" end="38" startBytecode="0" endBytecode="99" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="40" end="43" startBytecode="0" endBytecode="99" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java"/>
       <Message>In method new org.sasanlabs.service.vulnerability.idor.IDORLoginService(JdbcTemplate)</Message>
     </Method>
     <Method classname="java.security.SecureRandom" name="nextBytes" signature="([B)V" isStatic="false" role="METHOD_CALLED">
       <SourceLine classname="java.security.SecureRandom" start="757" end="764" startBytecode="0" endBytecode="159" sourcefile="SecureRandom.java" sourcepath="java/security/SecureRandom.java"/>
       <Message>Called method java.security.SecureRandom.nextBytes(byte[])</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" primary="true" start="37" end="37" startBytecode="28" endBytecode="28" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
-      <Message>At IDORLoginService.java:[line 37]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" primary="true" start="42" end="42" startBytecode="28" endBytecode="28" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
+      <Message>At IDORLoginService.java:[line 42]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="17c9041b4bd52e71052a589a1f78d265" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
     <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
     <LongMessage>new org.sasanlabs.service.vulnerability.idor.IDORLoginService(JdbcTemplate) may expose internal representation by storing an externally mutable object into IDORLoginService.jdbcTemplate</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" primary="true" classAnnotationNames="org.springframework.stereotype.Service">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="33" end="113" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
-        <Message>At IDORLoginService.java:[lines 33-113]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="38" end="154" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
+        <Message>At IDORLoginService.java:[lines 38-154]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginService</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" name="&lt;init&gt;" signature="(Lorg/springframework/jdbc/core/JdbcTemplate;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="35" end="38" startBytecode="0" endBytecode="99" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="40" end="43" startBytecode="0" endBytecode="99" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java"/>
       <Message>In method new org.sasanlabs.service.vulnerability.idor.IDORLoginService(JdbcTemplate)</Message>
     </Method>
     <Field classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" name="jdbcTemplate" signature="Lorg/springframework/jdbc/core/JdbcTemplate;" isStatic="false" primary="true">
@@ -3505,59 +3611,72 @@
     <LocalVariable name="jdbcTemplate" register="1" pc="14" role="LOCAL_VARIABLE_NAMED">
       <Message>Local variable named jdbcTemplate</Message>
     </LocalVariable>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" primary="true" start="36" end="36" startBytecode="14" endBytecode="14" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
-      <Message>At IDORLoginService.java:[line 36]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" primary="true" start="41" end="41" startBytecode="14" endBytecode="14" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
+      <Message>At IDORLoginService.java:[line 41]</Message>
     </SourceLine>
   </BugInstance>
-  <BugInstance type="THROWS_METHOD_THROWS_RUNTIMEEXCEPTION" priority="3" rank="19" abbrev="THROWS" category="BAD_PRACTICE" instanceHash="eb2f1ff9435dc8054d100e5705bd60de" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="397">
+  <BugInstance type="THROWS_METHOD_THROWS_RUNTIMEEXCEPTION" priority="3" rank="19" abbrev="THROWS" category="BAD_PRACTICE" instanceHash="2f63dfd4b64fd52d6a1df6820a0a51de" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="397">
     <ShortMessage>Method intentionally throws RuntimeException.</ShortMessage>
     <LongMessage>Method intentionally throws RuntimeException.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" primary="true" classAnnotationNames="org.springframework.stereotype.Service">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="33" end="113" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
-        <Message>At IDORLoginService.java:[lines 33-113]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="38" end="154" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
+        <Message>At IDORLoginService.java:[lines 38-154]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORLoginService</Message>
     </Class>
-    <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" name="loginWithToken" signature="(Ljava/lang/String;Ljava/lang/String;)Lorg/sasanlabs/service/vulnerability/idor/IDORLoginDetails;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="41" end="63" startBytecode="0" endBytecode="379" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java"/>
-      <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginService.loginWithToken(String, String)</Message>
+    <Method classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" name="loginWithToken" signature="(Ljava/lang/String;Ljava/lang/String;Lorg/sasanlabs/service/vulnerability/idor/IDORUserType;Ljava/lang/String;)Lorg/sasanlabs/service/vulnerability/idor/IDORLoginDetails;" isStatic="false" primary="true">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" start="59" end="87" startBytecode="0" endBytecode="450" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.idor.IDORLoginService.loginWithToken(String, String, IDORUserType, String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" primary="true" start="63" end="63" startBytecode="161" endBytecode="161" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
-      <Message>At IDORLoginService.java:[line 63]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORLoginService" primary="true" start="87" end="87" startBytecode="192" endBytecode="192" sourcefile="IDORLoginService.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORLoginService.java">
+      <Message>At IDORLoginService.java:[line 87]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugInstance type="SE_NO_SERIALVERSIONID" priority="3" rank="19" abbrev="SnVI" category="BAD_PRACTICE" instanceHash="a4b3d1122a00726bb887814bbbebe23c" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
+    <ShortMessage>Class is Serializable, but doesn&apos;t define serialVersionUID</ShortMessage>
+    <LongMessage>org.sasanlabs.service.vulnerability.idor.IDORProfileUpdateRequest$WholeNumberDeserializer is Serializable; consider declaring a serialVersionUID</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.idor.IDORProfileUpdateRequest$WholeNumberDeserializer" primary="true">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORProfileUpdateRequest$WholeNumberDeserializer" start="53" end="65" sourcefile="IDORProfileUpdateRequest.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORProfileUpdateRequest.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORProfileUpdateRequest.java">
+        <Message>At IDORProfileUpdateRequest.java:[lines 53-65]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.idor.IDORProfileUpdateRequest$WholeNumberDeserializer</Message>
+    </Class>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORProfileUpdateRequest$WholeNumberDeserializer" start="53" end="65" sourcefile="IDORProfileUpdateRequest.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORProfileUpdateRequest.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORProfileUpdateRequest.java" synthetic="true">
+      <Message>At IDORProfileUpdateRequest.java:[lines 53-65]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="DM_DEFAULT_ENCODING" priority="1" rank="19" abbrev="Dm" category="I18N" instanceHash="f9dff2d1a4b1c7bf624782565589d970" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="173">
     <ShortMessage>Reliance on default encoding</ShortMessage>
     <LongMessage>Found reliance on default encoding in org.sasanlabs.service.vulnerability.idor.IDORVulnerability.decodeBase64(String): new String(byte[])</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="decodeBase64" signature="(Ljava/lang/String;)Ljava/lang/String;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="314" end="316" startBytecode="0" endBytecode="107" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="564" end="566" startBytecode="0" endBytecode="107" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.decodeBase64(String)</Message>
     </Method>
     <Method classname="java.lang.String" name="&lt;init&gt;" signature="([B)V" isStatic="false" role="METHOD_CALLED">
       <SourceLine classname="java.lang.String" start="1437" end="1438" startBytecode="0" endBytecode="64" sourcefile="String.java" sourcepath="java/lang/String.java"/>
       <Message>Called method new String(byte[])</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="314" end="314" startBytecode="11" endBytecode="11" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-      <Message>At IDORVulnerability.java:[line 314]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="564" end="564" startBytecode="11" endBytecode="11" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 564]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="35f3cb234c664dde3ca0da24c7b9bd68" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
     <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
     <LongMessage>new org.sasanlabs.service.vulnerability.idor.IDORVulnerability(JdbcTemplate, IDORLoginService) may expose internal representation by storing an externally mutable object into IDORVulnerability.jdbcTemplate</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="&lt;init&gt;" signature="(Lorg/springframework/jdbc/core/JdbcTemplate;Lorg/sasanlabs/service/vulnerability/idor/IDORLoginService;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="61" startBytecode="0" endBytecode="88" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="84" startBytecode="0" endBytecode="88" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
       <Message>In method new org.sasanlabs.service.vulnerability.idor.IDORVulnerability(JdbcTemplate, IDORLoginService)</Message>
     </Method>
     <Field classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="jdbcTemplate" signature="Lorg/springframework/jdbc/core/JdbcTemplate;" isStatic="false" primary="true">
@@ -3569,161 +3688,190 @@
     <LocalVariable name="jdbcTemplate" register="1" pc="6" role="LOCAL_VARIABLE_NAMED">
       <Message>Local variable named jdbcTemplate</Message>
     </LocalVariable>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="59" end="59" startBytecode="6" endBytecode="6" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-      <Message>At IDORVulnerability.java:[line 59]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="82" end="82" startBytecode="6" endBytecode="6" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 82]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="IMPROPER_UNICODE" priority="3" rank="15" abbrev="SECUNI" category="SECURITY" instanceHash="d83f7d81f9e5853cf1492f0b46c0d46c" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="176">
     <ShortMessage>Improper handling of Unicode transformations</ShortMessage>
     <LongMessage>Improper handling of Unicode transformations such as case mapping and normalization.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="level3" signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.ChallengeCard,org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="158" end="183" startBytecode="0" endBytecode="406" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="181" end="208" startBytecode="0" endBytecode="417" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level3(String, String, Integer)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="169" end="169" startBytecode="55" endBytecode="55" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-      <Message>At IDORVulnerability.java:[line 169]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="194" end="194" startBytecode="60" endBytecode="60" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 194]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="IMPROPER_UNICODE" priority="3" rank="15" abbrev="SECUNI" category="SECURITY" instanceHash="a9e73d1e1618a0374a4174eb498fa134" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="176">
     <ShortMessage>Improper handling of Unicode transformations</ShortMessage>
     <LongMessage>Improper handling of Unicode transformations such as case mapping and normalization.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="level4" signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.ChallengeCard,org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="207" end="232" startBytecode="0" endBytecode="410" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="232" end="259" startBytecode="0" endBytecode="421" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level4(String, String, Integer)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="218" end="218" startBytecode="59" endBytecode="59" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-      <Message>At IDORVulnerability.java:[line 218]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="245" end="245" startBytecode="64" endBytecode="64" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 245]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="IMPROPER_UNICODE" priority="3" rank="15" abbrev="SECUNI" category="SECURITY" instanceHash="d386e649febcb288600d5ce256ac0bf0" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="176">
     <ShortMessage>Improper handling of Unicode transformations</ShortMessage>
     <LongMessage>Improper handling of Unicode transformations such as case mapping and normalization.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="level5" signature="(Ljava/lang/String;Ljava/lang/Integer;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="247" end="279" startBytecode="0" endBytecode="524" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="274" end="308" startBytecode="0" endBytecode="540" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level5(String, Integer)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="265" end="265" startBytecode="93" endBytecode="93" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-      <Message>At IDORVulnerability.java:[line 265]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="294" end="294" startBytecode="103" endBytecode="103" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 294]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="REC_CATCH_EXCEPTION" priority="3" rank="20" abbrev="REC" category="STYLE" instanceHash="d8ba28ece5159f1831519793094862a2" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="396">
     <ShortMessage>Exception is caught when Exception is not thrown</ShortMessage>
     <LongMessage>Exception is caught when Exception is not thrown in org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level1(String, Integer)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="level1" signature="(Ljava/lang/String;Ljava/lang/Integer;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.ChallengeCard,org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="82" end="98" startBytecode="0" endBytecode="268" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="105" end="121" startBytecode="0" endBytecode="275" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level1(String, Integer)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="97" end="97" startBytecode="66" endBytecode="66" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-      <Message>At IDORVulnerability.java:[line 97]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="120" end="120" startBytecode="73" endBytecode="73" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 120]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="REC_CATCH_EXCEPTION" priority="3" rank="20" abbrev="REC" category="STYLE" instanceHash="1a7867d17d36a9d9cfb5299a68b0dd4a" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="396">
     <ShortMessage>Exception is caught when Exception is not thrown</ShortMessage>
     <LongMessage>Exception is caught when Exception is not thrown in org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level2(String, Integer)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="level2" signature="(Ljava/lang/String;Ljava/lang/Integer;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.ChallengeCard,org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="121" end="134" startBytecode="0" endBytecode="243" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="144" end="157" startBytecode="0" endBytecode="250" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level2(String, Integer)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="133" end="133" startBytecode="58" endBytecode="58" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-      <Message>At IDORVulnerability.java:[line 133]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="156" end="156" startBytecode="65" endBytecode="65" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 156]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="REC_CATCH_EXCEPTION" priority="3" rank="20" abbrev="REC" category="STYLE" instanceHash="c6b26c9f7b50d517b4be34f00646c511" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="396">
     <ShortMessage>Exception is caught when Exception is not thrown</ShortMessage>
     <LongMessage>Exception is caught when Exception is not thrown in org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level3(String, String, Integer)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="level3" signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.ChallengeCard,org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="158" end="183" startBytecode="0" endBytecode="406" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="181" end="208" startBytecode="0" endBytecode="417" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level3(String, String, Integer)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="182" end="182" startBytecode="124" endBytecode="124" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-      <Message>At IDORVulnerability.java:[line 182]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="207" end="207" startBytecode="131" endBytecode="131" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 207]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="REC_CATCH_EXCEPTION" priority="3" rank="20" abbrev="REC" category="STYLE" instanceHash="37246220f6040f4f82a2310754ad6566" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="396">
     <ShortMessage>Exception is caught when Exception is not thrown</ShortMessage>
     <LongMessage>Exception is caught when Exception is not thrown in org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level4(String, String, Integer)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="level4" signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.ChallengeCard,org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="207" end="232" startBytecode="0" endBytecode="410" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="232" end="259" startBytecode="0" endBytecode="421" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level4(String, String, Integer)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="231" end="231" startBytecode="128" endBytecode="128" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-      <Message>At IDORVulnerability.java:[line 231]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="258" end="258" startBytecode="135" endBytecode="135" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 258]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="REC_CATCH_EXCEPTION" priority="3" rank="20" abbrev="REC" category="STYLE" instanceHash="a7452d74cd2ea04f625c43b56a312f2" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="396">
     <ShortMessage>Exception is caught when Exception is not thrown</ShortMessage>
     <LongMessage>Exception is caught when Exception is not thrown in org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level5(String, Integer)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="level5" signature="(Ljava/lang/String;Ljava/lang/Integer;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="247" end="279" startBytecode="0" endBytecode="524" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="274" end="308" startBytecode="0" endBytecode="540" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.level5(String, Integer)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="278" end="278" startBytecode="174" endBytecode="174" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-      <Message>At IDORVulnerability.java:[line 278]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="307" end="307" startBytecode="186" endBytecode="186" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 307]</Message>
     </SourceLine>
   </BugInstance>
-  <BugInstance type="UPM_UNCALLED_PRIVATE_METHOD" priority="3" rank="20" abbrev="UPM" category="PERFORMANCE" instanceHash="2b9911681f698ac25bf9a8699da0c834" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="561">
-    <ShortMessage>Private method is never called</ShortMessage>
-    <LongMessage>Private method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.fetchAllUsers() is never called</LongMessage>
+  <BugInstance type="SQL_INJECTION_SPRING_JDBC" priority="3" rank="15" abbrev="SECSQLISPRJDBC" category="SECURITY" instanceHash="9c122cf656b966ff81730e484c4eeb6f" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="89">
+    <ShortMessage>Potential JDBC Injection (Spring JDBC)</ShortMessage>
+    <LongMessage>This use of org/springframework/jdbc/core/JdbcTemplate.query(Ljava/lang/String;[Ljava/lang/Object;Lorg/springframework/jdbc/core/RowMapper;)Ljava/util/List; can be vulnerable to SQL injection (with Spring JDBC)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="58" end="328" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
-        <Message>At IDORVulnerability.java:[lines 58-328]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
     </Class>
-    <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="fetchAllUsers" signature="()Ljava/util/List;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="302" end="302" startBytecode="0" endBytecode="56" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
-      <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.fetchAllUsers()</Message>
+    <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="fetchUuidUser" signature="(Ljava/lang/String;[Ljava/lang/Object;)Lorg/sasanlabs/service/vulnerability/idor/User;" isStatic="false" primary="true">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="529" end="547" startBytecode="0" endBytecode="156" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.fetchUuidUser(String, Object[])</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="302" end="302" startBytecode="0" endBytecode="56" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" synthetic="true">
-      <Message>At IDORVulnerability.java:[line 302]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" start="530" end="530" startBytecode="11" endBytecode="11" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+      <Message>At IDORVulnerability.java:[line 530]</Message>
+    </SourceLine>
+    <String value="org/springframework/jdbc/core/JdbcTemplate.query(Ljava/lang/String;[Ljava/lang/Object;Lorg/springframework/jdbc/core/RowMapper;)Ljava/util/List;" role="Sink method">
+      <Message>Sink method org/springframework/jdbc/core/JdbcTemplate.query(Ljava/lang/String;[Ljava/lang/Object;Lorg/springframework/jdbc/core/RowMapper;)Ljava/util/List;</Message>
+    </String>
+    <String value="2" role="Sink parameter">
+      <Message>Sink parameter 2</Message>
+    </String>
+    <String value="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.fetchUuidUser(Ljava/lang/String;[Ljava/lang/Object;)Lorg/sasanlabs/service/vulnerability/idor/User; parameter 1" role="Unknown source">
+      <Message>Unknown source org/sasanlabs/service/vulnerability/idor/IDORVulnerability.fetchUuidUser(Ljava/lang/String;[Ljava/lang/Object;)Lorg/sasanlabs/service/vulnerability/idor/User; parameter 1</Message>
+    </String>
+    <String value="detected only with safe arguments" role="Method usage">
+      <Message>Method usage detected only with safe arguments</Message>
+    </String>
+  </BugInstance>
+  <BugInstance type="UPM_UNCALLED_PRIVATE_METHOD" priority="3" rank="20" abbrev="UPM" category="PERFORMANCE" instanceHash="7aae1cc49f0597c8accf17ef43692d02" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="561">
+    <ShortMessage>Private method is never called</ShortMessage>
+    <LongMessage>Private method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.fetchAllUsers(String) is never called</LongMessage>
+    <Class classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="81" end="578" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java">
+        <Message>At IDORVulnerability.java:[lines 81-578]</Message>
+      </SourceLine>
+      <Message>In class org.sasanlabs.service.vulnerability.idor.IDORVulnerability</Message>
+    </Class>
+    <Method classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" name="fetchAllUsers" signature="(Ljava/lang/String;)Ljava/util/List;" isStatic="false" primary="true">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="551" end="551" startBytecode="0" endBytecode="74" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.idor.IDORVulnerability.fetchAllUsers(String)</Message>
+    </Method>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" start="551" end="551" startBytecode="0" endBytecode="74" sourcefile="IDORVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" synthetic="true">
+      <Message>At IDORVulnerability.java:[line 551]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="DMI_RANDOM_USED_ONLY_ONCE" priority="1" rank="14" abbrev="DMI" category="BAD_PRACTICE" instanceHash="b66d5f06d37c6d441b509ab2648f7e57" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="440">
@@ -7379,6 +7527,25 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
 
         ]]></Details>
   </BugPattern>
+  <BugPattern type="SE_NO_SERIALVERSIONID" abbrev="SnVI" category="BAD_PRACTICE">
+    <ShortDescription>Class is Serializable, but doesn&apos;t define serialVersionUID</ShortDescription>
+    <Details><![CDATA[
+
+  <p> This class implements the <code>Serializable</code> interface, but does
+  not define a <code>serialVersionUID</code> field.&nbsp;
+  A change as simple as adding a reference to a .class object
+    will add synthetic fields to the class,
+   which will unfortunately change the implicit
+   serialVersionUID (e.g., adding a reference to <code>String.class</code>
+   will generate a static field <code>class$java$lang$String</code>).
+   Also, different source code to bytecode compilers may use different
+   naming conventions for synthetic variables generated for
+   references to class objects or inner classes.
+   To ensure interoperability of Serializable across versions,
+   consider adding an explicit serialVersionUID.</p>
+
+    ]]></Details>
+  </BugPattern>
   <BugPattern type="DM_CONVERT_CASE" abbrev="Dm" category="I18N">
     <ShortDescription>Consider using Locale parameterized version of invoked method</ShortDescription>
     <Details><![CDATA[
@@ -7410,6 +7577,9 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
   </BugCode>
   <BugCode abbrev="SECHOC">
     <Description>Cookie without the HttpOnly flag</Description>
+  </BugCode>
+  <BugCode abbrev="SnVI">
+    <Description>Serializable class with no Version ID</Description>
   </BugCode>
   <BugCode abbrev="JLM">
     <Description>Synchronization on java.util.concurrent objects</Description>
@@ -7532,7 +7702,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <Description>Servlet Parameter</Description>
   </BugCode>
   <Errors errors="0" missingClasses="0"></Errors>
-  <FindBugsSummary timestamp="Thu, 24 Dec 2026 10:01:05 +0000" total_classes="178" referenced_classes="753" total_bugs="275" total_size="7698" num_packages="47" java_version="17.0.21.1" vm_version="17.0.21.1+2" cpu_seconds="27.92" clock_seconds="8.45" peak_mbytes="722.25" alloc_mbytes="3996.00" gc_seconds="0.21" priority_3="127" priority_2="115" priority_1="33">
+  <FindBugsSummary timestamp="Wed, 30 Dec 2026 10:30:12 +0000" total_classes="181" referenced_classes="808" total_bugs="282" total_size="7895" num_packages="47" java_version="17.0.21.1" vm_version="17.0.21.1+2" cpu_seconds="38.74" clock_seconds="11.63" peak_mbytes="684.33" alloc_mbytes="3996.00" gc_seconds="0.29" priority_3="134" priority_2="115" priority_1="33">
     <FileStats path="org/sasanlabs/Application.java" bugCount="0" size="6"/>
     <FileStats path="org/sasanlabs/beans/AllEndPointsResponseBean.java" bugCount="4" size="28" bugHash="def80218b4328abcc2cb848ab8768df8"/>
     <FileStats path="org/sasanlabs/beans/AttackVectorResponseBean.java" bugCount="2" size="16" bugHash="4edf63707b67cedc8857c8fe655b8faa"/>
@@ -7609,7 +7779,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java" bugCount="4" size="173" bugHash="dd510105454b97139cb96b0a82506af6"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cachePoisoning/CachedResponse.java" bugCount="0" size="22"/>
     <FileStats path="org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java" bugCount="0" size="39"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java" bugCount="7" size="137" bugHash="139805d24fd891323dacdfec5c9e8fba"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java" bugCount="7" size="137" bugHash="f0a1f033db097c7b695b7350e0c29d11"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java" bugCount="5" size="107" bugHash="5862f743f79146da07efff16c95d4d4d"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresSeeder.java" bugCount="1" size="66" bugHash="7a4af0c0cbdb094d1b318b4598431fbf"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresVaultRepository.java" bugCount="0" size="8"/>
@@ -7623,11 +7793,13 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/service/vulnerability/deserialization/VisitedSection.java" bugCount="0" size="13"/>
     <FileStats path="org/sasanlabs/service/vulnerability/fileupload/PreflightController.java" bugCount="2" size="17" bugHash="6a23151ed6ba8413fc15fd9269a09f1f"/>
     <FileStats path="org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java" bugCount="8" size="151" bugHash="c406ca1091ecbcdd2d991be744418080"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" bugCount="12" size="82" bugHash="86ed67d2e708440e851b23fcb2818378"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/idor/IDORLoginDetails.java" bugCount="0" size="34"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" bugCount="3" size="80" bugHash="51fb74a365e38019f0944458d37c6469"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" bugCount="11" size="140" bugHash="d4c1164acf4bac9513cd462b13ceb237"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/idor/User.java" bugCount="0" size="34"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/idor/IDORLoginController.java" bugCount="17" size="109" bugHash="d27dd9464f100ffb3eaaf656048bf826"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/idor/IDORLoginDetails.java" bugCount="0" size="41"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/idor/IDORLoginService.java" bugCount="3" size="97" bugHash="8c310685a26892dfcc6f726dc31d1467"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/idor/IDORProfileUpdateRequest.java" bugCount="1" size="31" bugHash="c6246d60f9ddb2bb0ade94cbda9660c4"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/idor/IDORUserType.java" bugCount="0" size="12"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java" bugCount="12" size="237" bugHash="a649efd9dca6f45bb768830c6569477d"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/idor/User.java" bugCount="0" size="40"/>
     <FileStats path="org/sasanlabs/service/vulnerability/jwt/IJWTTokenGenerator.java" bugCount="0" size="5"/>
     <FileStats path="org/sasanlabs/service/vulnerability/jwt/IJWTValidator.java" bugCount="0" size="11"/>
     <FileStats path="org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java" bugCount="1" size="506" bugHash="ddb828b8559093f6b16f288fb71cb2be"/>
@@ -7846,13 +8018,16 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.service.vulnerability.fileupload.PreflightController" sourceFile="PreflightController.java" interface="false" size="17" bugs="2" priority_3="1" priority_1="1"/>
       <ClassStats class="org.sasanlabs.service.vulnerability.fileupload.UnrestrictedFileUpload" sourceFile="UnrestrictedFileUpload.java" interface="false" size="151" bugs="8" priority_3="1" priority_2="7"/>
     </PackageStats>
-    <PackageStats package="org.sasanlabs.service.vulnerability.idor" total_bugs="26" total_types="6" total_size="370" priority_3="15" priority_2="9" priority_1="2">
-      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORLoginController" sourceFile="IDORLoginController.java" interface="false" size="82" bugs="12" priority_3="5" priority_2="7"/>
-      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORLoginDetails" sourceFile="IDORLoginDetails.java" interface="false" size="34" bugs="0"/>
-      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORLoginService" sourceFile="IDORLoginService.java" interface="false" size="60" bugs="3" priority_3="1" priority_2="1" priority_1="1"/>
-      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORLoginService$AuthRecord" sourceFile="IDORLoginService.java" interface="false" size="20" bugs="0"/>
-      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" sourceFile="IDORVulnerability.java" interface="false" size="140" bugs="11" priority_3="9" priority_2="1" priority_1="1"/>
-      <ClassStats class="org.sasanlabs.service.vulnerability.idor.User" sourceFile="User.java" interface="false" size="34" bugs="0"/>
+    <PackageStats package="org.sasanlabs.service.vulnerability.idor" total_bugs="33" total_types="9" total_size="567" priority_3="22" priority_2="9" priority_1="2">
+      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORLoginController" sourceFile="IDORLoginController.java" interface="false" size="109" bugs="17" priority_3="10" priority_2="7"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORLoginDetails" sourceFile="IDORLoginDetails.java" interface="false" size="41" bugs="0"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORLoginService" sourceFile="IDORLoginService.java" interface="false" size="73" bugs="3" priority_3="1" priority_2="1" priority_1="1"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORLoginService$AuthRecord" sourceFile="IDORLoginService.java" interface="false" size="24" bugs="0"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORProfileUpdateRequest" sourceFile="IDORProfileUpdateRequest.java" interface="false" size="21" bugs="0"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORProfileUpdateRequest$WholeNumberDeserializer" sourceFile="IDORProfileUpdateRequest.java" interface="false" size="10" bugs="1" priority_3="1"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORUserType" sourceFile="IDORUserType.java" interface="false" size="12" bugs="0"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.idor.IDORVulnerability" sourceFile="IDORVulnerability.java" interface="false" size="237" bugs="12" priority_3="10" priority_2="1" priority_1="1"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.idor.User" sourceFile="User.java" interface="false" size="40" bugs="0"/>
     </PackageStats>
     <PackageStats package="org.sasanlabs.service.vulnerability.jwt" total_bugs="1" total_types="3" total_size="522" priority_1="1">
       <ClassStats class="org.sasanlabs.service.vulnerability.jwt.IJWTTokenGenerator" sourceFile="IJWTTokenGenerator.java" interface="true" size="5" bugs="0"/>
@@ -7967,77 +8142,82 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.vulnerability.utils.Constants" sourceFile="Constants.java" interface="true" size="9" bugs="0"/>
     </PackageStats>
     <FindBugsProfile>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="651" invocations="3269" avgMicrosecondsPerInvocation="199" maxMicrosecondsPerInvocation="98533" standardDeviationMicrosecondsPerInvocation="2796"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="583" invocations="3255" avgMicrosecondsPerInvocation="179" maxMicrosecondsPerInvocation="15852" standardDeviationMicrosecondsPerInvocation="539"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="283" invocations="753" avgMicrosecondsPerInvocation="377" maxMicrosecondsPerInvocation="17429" standardDeviationMicrosecondsPerInvocation="1158"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="259" invocations="753" avgMicrosecondsPerInvocation="345" maxMicrosecondsPerInvocation="11766" standardDeviationMicrosecondsPerInvocation="830"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="247" invocations="1244" avgMicrosecondsPerInvocation="199" maxMicrosecondsPerInvocation="20226" standardDeviationMicrosecondsPerInvocation="685"/>
-      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="225" invocations="2167" avgMicrosecondsPerInvocation="103" maxMicrosecondsPerInvocation="19012" standardDeviationMicrosecondsPerInvocation="593"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" totalMilliseconds="221" invocations="1246" avgMicrosecondsPerInvocation="177" maxMicrosecondsPerInvocation="14782" standardDeviationMicrosecondsPerInvocation="566"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="207" invocations="1246" avgMicrosecondsPerInvocation="166" maxMicrosecondsPerInvocation="8246" standardDeviationMicrosecondsPerInvocation="385"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="190" invocations="1347" avgMicrosecondsPerInvocation="141" maxMicrosecondsPerInvocation="20656" standardDeviationMicrosecondsPerInvocation="636"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="185" invocations="1346" avgMicrosecondsPerInvocation="137" maxMicrosecondsPerInvocation="7357" standardDeviationMicrosecondsPerInvocation="323"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="166" invocations="1246" avgMicrosecondsPerInvocation="133" maxMicrosecondsPerInvocation="4043" standardDeviationMicrosecondsPerInvocation="286"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="140" invocations="1348" avgMicrosecondsPerInvocation="104" maxMicrosecondsPerInvocation="6009" standardDeviationMicrosecondsPerInvocation="237"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="139" invocations="1152" avgMicrosecondsPerInvocation="120" maxMicrosecondsPerInvocation="13729" standardDeviationMicrosecondsPerInvocation="469"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="121" invocations="919" avgMicrosecondsPerInvocation="132" maxMicrosecondsPerInvocation="10274" standardDeviationMicrosecondsPerInvocation="385"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="100" invocations="753" avgMicrosecondsPerInvocation="133" maxMicrosecondsPerInvocation="7158" standardDeviationMicrosecondsPerInvocation="383"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="93" invocations="753" avgMicrosecondsPerInvocation="123" maxMicrosecondsPerInvocation="21143" standardDeviationMicrosecondsPerInvocation="852"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="86" invocations="753" avgMicrosecondsPerInvocation="114" maxMicrosecondsPerInvocation="19610" standardDeviationMicrosecondsPerInvocation="767"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="74" invocations="1354" avgMicrosecondsPerInvocation="54" maxMicrosecondsPerInvocation="15489" standardDeviationMicrosecondsPerInvocation="440"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindReturnRef" totalMilliseconds="71" invocations="178" avgMicrosecondsPerInvocation="400" maxMicrosecondsPerInvocation="6572" standardDeviationMicrosecondsPerInvocation="661"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="69" invocations="753" avgMicrosecondsPerInvocation="91" maxMicrosecondsPerInvocation="4547" standardDeviationMicrosecondsPerInvocation="242"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindImproperSynchronization" totalMilliseconds="61" invocations="178" avgMicrosecondsPerInvocation="348" maxMicrosecondsPerInvocation="6430" standardDeviationMicrosecondsPerInvocation="608"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="61" invocations="753" avgMicrosecondsPerInvocation="81" maxMicrosecondsPerInvocation="2982" standardDeviationMicrosecondsPerInvocation="192"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ConstructorThrow" totalMilliseconds="60" invocations="178" avgMicrosecondsPerInvocation="338" maxMicrosecondsPerInvocation="4213" standardDeviationMicrosecondsPerInvocation="554"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" totalMilliseconds="58" invocations="753" avgMicrosecondsPerInvocation="78" maxMicrosecondsPerInvocation="19795" standardDeviationMicrosecondsPerInvocation="734"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="58" invocations="753" avgMicrosecondsPerInvocation="77" maxMicrosecondsPerInvocation="9744" standardDeviationMicrosecondsPerInvocation="375"/>
-      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="58" invocations="3156" avgMicrosecondsPerInvocation="18" maxMicrosecondsPerInvocation="846" standardDeviationMicrosecondsPerInvocation="37"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="57" invocations="178" avgMicrosecondsPerInvocation="322" maxMicrosecondsPerInvocation="16669" standardDeviationMicrosecondsPerInvocation="1557"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantDataflowFactory" totalMilliseconds="51" invocations="1246" avgMicrosecondsPerInvocation="41" maxMicrosecondsPerInvocation="1443" standardDeviationMicrosecondsPerInvocation="88"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ResourceInMultipleThreadsDetector" totalMilliseconds="47" invocations="178" avgMicrosecondsPerInvocation="267" maxMicrosecondsPerInvocation="2826" standardDeviationMicrosecondsPerInvocation="382"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.UnreadFields" totalMilliseconds="46" invocations="178" avgMicrosecondsPerInvocation="263" maxMicrosecondsPerInvocation="1524" standardDeviationMicrosecondsPerInvocation="257"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.LoadOfKnownNullValue" totalMilliseconds="46" invocations="178" avgMicrosecondsPerInvocation="258" maxMicrosecondsPerInvocation="3987" standardDeviationMicrosecondsPerInvocation="414"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.DumbMethods" totalMilliseconds="42" invocations="178" avgMicrosecondsPerInvocation="241" maxMicrosecondsPerInvocation="7196" standardDeviationMicrosecondsPerInvocation="587"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison" totalMilliseconds="42" invocations="178" avgMicrosecondsPerInvocation="237" maxMicrosecondsPerInvocation="12469" standardDeviationMicrosecondsPerInvocation="972"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildAccessMethodsDatabase" totalMilliseconds="41" invocations="753" avgMicrosecondsPerInvocation="55" maxMicrosecondsPerInvocation="1954" standardDeviationMicrosecondsPerInvocation="143"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.CheckRelaxingNullnessAnnotation" totalMilliseconds="39" invocations="178" avgMicrosecondsPerInvocation="224" maxMicrosecondsPerInvocation="4504" standardDeviationMicrosecondsPerInvocation="445"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="39" invocations="753" avgMicrosecondsPerInvocation="52" maxMicrosecondsPerInvocation="1839" standardDeviationMicrosecondsPerInvocation="132"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.TypeQualifierNullnessAnnotationDatabase" totalMilliseconds="38" invocations="26963" avgMicrosecondsPerInvocation="1" maxMicrosecondsPerInvocation="515" standardDeviationMicrosecondsPerInvocation="7"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindBadEndOfStreamCheck" totalMilliseconds="36" invocations="178" avgMicrosecondsPerInvocation="203" maxMicrosecondsPerInvocation="22732" standardDeviationMicrosecondsPerInvocation="1697"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.obl.ObligationAnalysis" totalMilliseconds="35" invocations="293" avgMicrosecondsPerInvocation="120" maxMicrosecondsPerInvocation="1223" standardDeviationMicrosecondsPerInvocation="153"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" totalMilliseconds="33" invocations="1308" avgMicrosecondsPerInvocation="25" maxMicrosecondsPerInvocation="5797" standardDeviationMicrosecondsPerInvocation="202"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUselessObjects" totalMilliseconds="32" invocations="178" avgMicrosecondsPerInvocation="184" maxMicrosecondsPerInvocation="2063" standardDeviationMicrosecondsPerInvocation="333"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.password.ConstantPasswordDetector" totalMilliseconds="32" invocations="178" avgMicrosecondsPerInvocation="182" maxMicrosecondsPerInvocation="3688" standardDeviationMicrosecondsPerInvocation="384"/>
-      <ClassProfile name="edu.umd.cs.findbugs.DetectorToDetector2Adapter" totalMilliseconds="32" invocations="48895" avgMicrosecondsPerInvocation="0" maxMicrosecondsPerInvocation="305" standardDeviationMicrosecondsPerInvocation="1"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.SharedVariableAtomicityDetector" totalMilliseconds="31" invocations="178" avgMicrosecondsPerInvocation="174" maxMicrosecondsPerInvocation="5908" standardDeviationMicrosecondsPerInvocation="629"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindInconsistentSync2" totalMilliseconds="31" invocations="178" avgMicrosecondsPerInvocation="174" maxMicrosecondsPerInvocation="2351" standardDeviationMicrosecondsPerInvocation="221"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.MethodReturnCheck" totalMilliseconds="30" invocations="178" avgMicrosecondsPerInvocation="168" maxMicrosecondsPerInvocation="2859" standardDeviationMicrosecondsPerInvocation="341"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindDeadLocalStores" totalMilliseconds="29" invocations="178" avgMicrosecondsPerInvocation="165" maxMicrosecondsPerInvocation="2640" standardDeviationMicrosecondsPerInvocation="342"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ReadReturnShouldBeChecked" totalMilliseconds="28" invocations="178" avgMicrosecondsPerInvocation="161" maxMicrosecondsPerInvocation="11027" standardDeviationMicrosecondsPerInvocation="831"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.RuntimeExceptionCapture" totalMilliseconds="28" invocations="178" avgMicrosecondsPerInvocation="160" maxMicrosecondsPerInvocation="4741" standardDeviationMicrosecondsPerInvocation="433"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.DefaultEncodingDetector" totalMilliseconds="27" invocations="178" avgMicrosecondsPerInvocation="156" maxMicrosecondsPerInvocation="2134" standardDeviationMicrosecondsPerInvocation="323"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref$CheckCallSitesAndReturnInstructions" totalMilliseconds="27" invocations="1244" avgMicrosecondsPerInvocation="21" maxMicrosecondsPerInvocation="1130" standardDeviationMicrosecondsPerInvocation="50"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.LiveLocalStoreDataflowFactory" totalMilliseconds="27" invocations="1135" avgMicrosecondsPerInvocation="23" maxMicrosecondsPerInvocation="873" standardDeviationMicrosecondsPerInvocation="48"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindHEmismatch" totalMilliseconds="25" invocations="178" avgMicrosecondsPerInvocation="143" maxMicrosecondsPerInvocation="1218" standardDeviationMicrosecondsPerInvocation="196"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteSuppressedWarnings" totalMilliseconds="25" invocations="753" avgMicrosecondsPerInvocation="33" maxMicrosecondsPerInvocation="1977" standardDeviationMicrosecondsPerInvocation="99"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref" totalMilliseconds="23" invocations="178" avgMicrosecondsPerInvocation="131" maxMicrosecondsPerInvocation="2661" standardDeviationMicrosecondsPerInvocation="236"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPublicAttributes" totalMilliseconds="22" invocations="178" avgMicrosecondsPerInvocation="127" maxMicrosecondsPerInvocation="1530" standardDeviationMicrosecondsPerInvocation="195"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindBadCast2" totalMilliseconds="22" invocations="178" avgMicrosecondsPerInvocation="125" maxMicrosecondsPerInvocation="1970" standardDeviationMicrosecondsPerInvocation="311"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.file.PathTraversalDetector" totalMilliseconds="21" invocations="178" avgMicrosecondsPerInvocation="122" maxMicrosecondsPerInvocation="1244" standardDeviationMicrosecondsPerInvocation="168"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.SwitchFallthrough" totalMilliseconds="21" invocations="178" avgMicrosecondsPerInvocation="118" maxMicrosecondsPerInvocation="1180" standardDeviationMicrosecondsPerInvocation="178"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="21" invocations="753" avgMicrosecondsPerInvocation="28" maxMicrosecondsPerInvocation="3863" standardDeviationMicrosecondsPerInvocation="225"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.MultipleInstantiationsOfSingletons" totalMilliseconds="20" invocations="178" avgMicrosecondsPerInvocation="114" maxMicrosecondsPerInvocation="1087" standardDeviationMicrosecondsPerInvocation="141"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOverridableMethodCall" totalMilliseconds="20" invocations="178" avgMicrosecondsPerInvocation="113" maxMicrosecondsPerInvocation="1003" standardDeviationMicrosecondsPerInvocation="176"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPotentialSecurityCheckBasedOnUntrustedSource" totalMilliseconds="20" invocations="178" avgMicrosecondsPerInvocation="112" maxMicrosecondsPerInvocation="2280" standardDeviationMicrosecondsPerInvocation="239"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPuzzlers" totalMilliseconds="19" invocations="178" avgMicrosecondsPerInvocation="108" maxMicrosecondsPerInvocation="1316" standardDeviationMicrosecondsPerInvocation="152"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.PredictableRandomDetector" totalMilliseconds="19" invocations="178" avgMicrosecondsPerInvocation="107" maxMicrosecondsPerInvocation="1387" standardDeviationMicrosecondsPerInvocation="168"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.Naming" totalMilliseconds="18" invocations="178" avgMicrosecondsPerInvocation="106" maxMicrosecondsPerInvocation="2400" standardDeviationMicrosecondsPerInvocation="207"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.serial.ObjectDeserializationDetector" totalMilliseconds="18" invocations="178" avgMicrosecondsPerInvocation="104" maxMicrosecondsPerInvocation="7890" standardDeviationMicrosecondsPerInvocation="591"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindSelfComparison" totalMilliseconds="18" invocations="178" avgMicrosecondsPerInvocation="103" maxMicrosecondsPerInvocation="1222" standardDeviationMicrosecondsPerInvocation="163"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.IncompatMask" totalMilliseconds="18" invocations="178" avgMicrosecondsPerInvocation="102" maxMicrosecondsPerInvocation="2349" standardDeviationMicrosecondsPerInvocation="219"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.RepeatedConditionals" totalMilliseconds="18" invocations="178" avgMicrosecondsPerInvocation="101" maxMicrosecondsPerInvocation="1177" standardDeviationMicrosecondsPerInvocation="168"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.injection.sql.SqlInjectionDetector" totalMilliseconds="18" invocations="178" avgMicrosecondsPerInvocation="101" maxMicrosecondsPerInvocation="2287" standardDeviationMicrosecondsPerInvocation="289"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="961" invocations="3407" avgMicrosecondsPerInvocation="282" maxMicrosecondsPerInvocation="29751" standardDeviationMicrosecondsPerInvocation="939"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="491" invocations="3421" avgMicrosecondsPerInvocation="143" maxMicrosecondsPerInvocation="38284" standardDeviationMicrosecondsPerInvocation="985"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="424" invocations="808" avgMicrosecondsPerInvocation="525" maxMicrosecondsPerInvocation="19299" standardDeviationMicrosecondsPerInvocation="1342"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="416" invocations="808" avgMicrosecondsPerInvocation="515" maxMicrosecondsPerInvocation="36761" standardDeviationMicrosecondsPerInvocation="1694"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" totalMilliseconds="316" invocations="1282" avgMicrosecondsPerInvocation="246" maxMicrosecondsPerInvocation="24834" standardDeviationMicrosecondsPerInvocation="939"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="314" invocations="2257" avgMicrosecondsPerInvocation="139" maxMicrosecondsPerInvocation="17972" standardDeviationMicrosecondsPerInvocation="563"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="308" invocations="1279" avgMicrosecondsPerInvocation="240" maxMicrosecondsPerInvocation="8248" standardDeviationMicrosecondsPerInvocation="503"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="299" invocations="1282" avgMicrosecondsPerInvocation="233" maxMicrosecondsPerInvocation="5639" standardDeviationMicrosecondsPerInvocation="504"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="286" invocations="1382" avgMicrosecondsPerInvocation="207" maxMicrosecondsPerInvocation="18891" standardDeviationMicrosecondsPerInvocation="652"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="252" invocations="1383" avgMicrosecondsPerInvocation="182" maxMicrosecondsPerInvocation="17035" standardDeviationMicrosecondsPerInvocation="625"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="247" invocations="1282" avgMicrosecondsPerInvocation="193" maxMicrosecondsPerInvocation="13075" standardDeviationMicrosecondsPerInvocation="580"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="197" invocations="1220" avgMicrosecondsPerInvocation="161" maxMicrosecondsPerInvocation="13915" standardDeviationMicrosecondsPerInvocation="509"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="183" invocations="1384" avgMicrosecondsPerInvocation="132" maxMicrosecondsPerInvocation="6913" standardDeviationMicrosecondsPerInvocation="287"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="157" invocations="808" avgMicrosecondsPerInvocation="194" maxMicrosecondsPerInvocation="10120" standardDeviationMicrosecondsPerInvocation="512"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="154" invocations="943" avgMicrosecondsPerInvocation="163" maxMicrosecondsPerInvocation="3432" standardDeviationMicrosecondsPerInvocation="286"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="144" invocations="808" avgMicrosecondsPerInvocation="179" maxMicrosecondsPerInvocation="30768" standardDeviationMicrosecondsPerInvocation="1135"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="114" invocations="808" avgMicrosecondsPerInvocation="142" maxMicrosecondsPerInvocation="4979" standardDeviationMicrosecondsPerInvocation="339"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="111" invocations="808" avgMicrosecondsPerInvocation="137" maxMicrosecondsPerInvocation="27062" standardDeviationMicrosecondsPerInvocation="1051"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="107" invocations="808" avgMicrosecondsPerInvocation="133" maxMicrosecondsPerInvocation="7856" standardDeviationMicrosecondsPerInvocation="414"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="107" invocations="808" avgMicrosecondsPerInvocation="133" maxMicrosecondsPerInvocation="13631" standardDeviationMicrosecondsPerInvocation="547"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="95" invocations="1390" avgMicrosecondsPerInvocation="68" maxMicrosecondsPerInvocation="20068" standardDeviationMicrosecondsPerInvocation="552"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindReturnRef" totalMilliseconds="94" invocations="181" avgMicrosecondsPerInvocation="519" maxMicrosecondsPerInvocation="9024" standardDeviationMicrosecondsPerInvocation="920"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindImproperSynchronization" totalMilliseconds="91" invocations="181" avgMicrosecondsPerInvocation="502" maxMicrosecondsPerInvocation="16014" standardDeviationMicrosecondsPerInvocation="1270"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ConstructorThrow" totalMilliseconds="85" invocations="181" avgMicrosecondsPerInvocation="472" maxMicrosecondsPerInvocation="4980" standardDeviationMicrosecondsPerInvocation="765"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="83" invocations="3295" avgMicrosecondsPerInvocation="25" maxMicrosecondsPerInvocation="734" standardDeviationMicrosecondsPerInvocation="50"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildAccessMethodsDatabase" totalMilliseconds="82" invocations="808" avgMicrosecondsPerInvocation="102" maxMicrosecondsPerInvocation="3440" standardDeviationMicrosecondsPerInvocation="243"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="81" invocations="808" avgMicrosecondsPerInvocation="100" maxMicrosecondsPerInvocation="3384" standardDeviationMicrosecondsPerInvocation="247"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" totalMilliseconds="73" invocations="808" avgMicrosecondsPerInvocation="90" maxMicrosecondsPerInvocation="18882" standardDeviationMicrosecondsPerInvocation="687"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantDataflowFactory" totalMilliseconds="71" invocations="1282" avgMicrosecondsPerInvocation="55" maxMicrosecondsPerInvocation="1664" standardDeviationMicrosecondsPerInvocation="120"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ResourceInMultipleThreadsDetector" totalMilliseconds="66" invocations="181" avgMicrosecondsPerInvocation="367" maxMicrosecondsPerInvocation="4681" standardDeviationMicrosecondsPerInvocation="578"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.UnreadFields" totalMilliseconds="58" invocations="181" avgMicrosecondsPerInvocation="321" maxMicrosecondsPerInvocation="5055" standardDeviationMicrosecondsPerInvocation="466"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CrossSiteScripting" totalMilliseconds="57" invocations="181" avgMicrosecondsPerInvocation="315" maxMicrosecondsPerInvocation="36191" standardDeviationMicrosecondsPerInvocation="2679"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" totalMilliseconds="56" invocations="1344" avgMicrosecondsPerInvocation="41" maxMicrosecondsPerInvocation="18049" standardDeviationMicrosecondsPerInvocation="553"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.TypeQualifierNullnessAnnotationDatabase" totalMilliseconds="55" invocations="28881" avgMicrosecondsPerInvocation="1" maxMicrosecondsPerInvocation="845" standardDeviationMicrosecondsPerInvocation="10"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.DumbMethods" totalMilliseconds="53" invocations="181" avgMicrosecondsPerInvocation="295" maxMicrosecondsPerInvocation="3946" standardDeviationMicrosecondsPerInvocation="489"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.LoadOfKnownNullValue" totalMilliseconds="51" invocations="181" avgMicrosecondsPerInvocation="284" maxMicrosecondsPerInvocation="4307" standardDeviationMicrosecondsPerInvocation="469"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="50" invocations="181" avgMicrosecondsPerInvocation="279" maxMicrosecondsPerInvocation="7748" standardDeviationMicrosecondsPerInvocation="968"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.obl.ObligationAnalysis" totalMilliseconds="48" invocations="303" avgMicrosecondsPerInvocation="159" maxMicrosecondsPerInvocation="2792" standardDeviationMicrosecondsPerInvocation="220"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.SharedVariableAtomicityDetector" totalMilliseconds="48" invocations="181" avgMicrosecondsPerInvocation="266" maxMicrosecondsPerInvocation="13799" standardDeviationMicrosecondsPerInvocation="1182"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.password.ConstantPasswordDetector" totalMilliseconds="44" invocations="181" avgMicrosecondsPerInvocation="244" maxMicrosecondsPerInvocation="4640" standardDeviationMicrosecondsPerInvocation="500"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CheckRelaxingNullnessAnnotation" totalMilliseconds="43" invocations="181" avgMicrosecondsPerInvocation="238" maxMicrosecondsPerInvocation="4192" standardDeviationMicrosecondsPerInvocation="408"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref$CheckCallSitesAndReturnInstructions" totalMilliseconds="41" invocations="1279" avgMicrosecondsPerInvocation="32" maxMicrosecondsPerInvocation="2252" standardDeviationMicrosecondsPerInvocation="93"/>
+      <ClassProfile name="edu.umd.cs.findbugs.DetectorToDetector2Adapter" totalMilliseconds="40" invocations="49846" avgMicrosecondsPerInvocation="0" maxMicrosecondsPerInvocation="121" standardDeviationMicrosecondsPerInvocation="1"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.LiveLocalStoreDataflowFactory" totalMilliseconds="40" invocations="1168" avgMicrosecondsPerInvocation="34" maxMicrosecondsPerInvocation="1472" standardDeviationMicrosecondsPerInvocation="83"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.xml.EnabledExtensionsInApacheXmlRpcDetector" totalMilliseconds="39" invocations="181" avgMicrosecondsPerInvocation="215" maxMicrosecondsPerInvocation="21102" standardDeviationMicrosecondsPerInvocation="1565"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPublicAttributes" totalMilliseconds="37" invocations="181" avgMicrosecondsPerInvocation="207" maxMicrosecondsPerInvocation="3358" standardDeviationMicrosecondsPerInvocation="390"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindInconsistentSync2" totalMilliseconds="37" invocations="181" avgMicrosecondsPerInvocation="207" maxMicrosecondsPerInvocation="1512" standardDeviationMicrosecondsPerInvocation="230"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison" totalMilliseconds="37" invocations="181" avgMicrosecondsPerInvocation="206" maxMicrosecondsPerInvocation="2964" standardDeviationMicrosecondsPerInvocation="374"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUselessObjects" totalMilliseconds="36" invocations="181" avgMicrosecondsPerInvocation="200" maxMicrosecondsPerInvocation="4240" standardDeviationMicrosecondsPerInvocation="421"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.HttpResponseSplittingDetector" totalMilliseconds="35" invocations="181" avgMicrosecondsPerInvocation="196" maxMicrosecondsPerInvocation="19578" standardDeviationMicrosecondsPerInvocation="1451"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.DefaultEncodingDetector" totalMilliseconds="34" invocations="181" avgMicrosecondsPerInvocation="191" maxMicrosecondsPerInvocation="2572" standardDeviationMicrosecondsPerInvocation="390"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindHEmismatch" totalMilliseconds="33" invocations="181" avgMicrosecondsPerInvocation="187" maxMicrosecondsPerInvocation="1695" standardDeviationMicrosecondsPerInvocation="271"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindDeadLocalStores" totalMilliseconds="33" invocations="181" avgMicrosecondsPerInvocation="185" maxMicrosecondsPerInvocation="3098" standardDeviationMicrosecondsPerInvocation="367"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.MethodReturnCheck" totalMilliseconds="33" invocations="181" avgMicrosecondsPerInvocation="185" maxMicrosecondsPerInvocation="2307" standardDeviationMicrosecondsPerInvocation="305"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.RuntimeExceptionCapture" totalMilliseconds="32" invocations="181" avgMicrosecondsPerInvocation="180" maxMicrosecondsPerInvocation="2071" standardDeviationMicrosecondsPerInvocation="327"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.spring.CorsRegistryCORSDetector" totalMilliseconds="30" invocations="181" avgMicrosecondsPerInvocation="167" maxMicrosecondsPerInvocation="10141" standardDeviationMicrosecondsPerInvocation="763"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.injection.custom.CustomInjectionDetector" totalMilliseconds="30" invocations="181" avgMicrosecondsPerInvocation="166" maxMicrosecondsPerInvocation="14673" standardDeviationMicrosecondsPerInvocation="1089"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.SwitchFallthrough" totalMilliseconds="30" invocations="181" avgMicrosecondsPerInvocation="166" maxMicrosecondsPerInvocation="1570" standardDeviationMicrosecondsPerInvocation="246"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteSuppressedWarnings" totalMilliseconds="29" invocations="808" avgMicrosecondsPerInvocation="37" maxMicrosecondsPerInvocation="1922" standardDeviationMicrosecondsPerInvocation="96"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref" totalMilliseconds="29" invocations="181" avgMicrosecondsPerInvocation="164" maxMicrosecondsPerInvocation="2421" standardDeviationMicrosecondsPerInvocation="236"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindBadCast2" totalMilliseconds="28" invocations="181" avgMicrosecondsPerInvocation="160" maxMicrosecondsPerInvocation="2860" standardDeviationMicrosecondsPerInvocation="406"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOverridableMethodCall" totalMilliseconds="28" invocations="181" avgMicrosecondsPerInvocation="158" maxMicrosecondsPerInvocation="1568" standardDeviationMicrosecondsPerInvocation="260"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.file.PathTraversalDetector" totalMilliseconds="28" invocations="181" avgMicrosecondsPerInvocation="156" maxMicrosecondsPerInvocation="1330" standardDeviationMicrosecondsPerInvocation="209"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.MultipleInstantiationsOfSingletons" totalMilliseconds="27" invocations="181" avgMicrosecondsPerInvocation="153" maxMicrosecondsPerInvocation="1451" standardDeviationMicrosecondsPerInvocation="211"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPuzzlers" totalMilliseconds="27" invocations="181" avgMicrosecondsPerInvocation="151" maxMicrosecondsPerInvocation="1632" standardDeviationMicrosecondsPerInvocation="241"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindSelfComparison" totalMilliseconds="26" invocations="181" avgMicrosecondsPerInvocation="148" maxMicrosecondsPerInvocation="1647" standardDeviationMicrosecondsPerInvocation="249"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.PredictableRandomDetector" totalMilliseconds="26" invocations="181" avgMicrosecondsPerInvocation="145" maxMicrosecondsPerInvocation="1513" standardDeviationMicrosecondsPerInvocation="206"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.WeakFilenameUtilsMethodDetector" totalMilliseconds="26" invocations="181" avgMicrosecondsPerInvocation="144" maxMicrosecondsPerInvocation="1403" standardDeviationMicrosecondsPerInvocation="204"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReadReturnShouldBeChecked" totalMilliseconds="26" invocations="181" avgMicrosecondsPerInvocation="144" maxMicrosecondsPerInvocation="1413" standardDeviationMicrosecondsPerInvocation="212"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="26" invocations="808" avgMicrosecondsPerInvocation="32" maxMicrosecondsPerInvocation="4448" standardDeviationMicrosecondsPerInvocation="254"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.RepeatedConditionals" totalMilliseconds="25" invocations="181" avgMicrosecondsPerInvocation="141" maxMicrosecondsPerInvocation="1566" standardDeviationMicrosecondsPerInvocation="237"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FormatStringChecker" totalMilliseconds="24" invocations="181" avgMicrosecondsPerInvocation="137" maxMicrosecondsPerInvocation="3634" standardDeviationMicrosecondsPerInvocation="323"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.InfiniteLoop" totalMilliseconds="24" invocations="181" avgMicrosecondsPerInvocation="136" maxMicrosecondsPerInvocation="1505" standardDeviationMicrosecondsPerInvocation="214"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ThrowingExceptions" totalMilliseconds="24" invocations="181" avgMicrosecondsPerInvocation="134" maxMicrosecondsPerInvocation="1727" standardDeviationMicrosecondsPerInvocation="229"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.IncompatMask" totalMilliseconds="24" invocations="181" avgMicrosecondsPerInvocation="134" maxMicrosecondsPerInvocation="1277" standardDeviationMicrosecondsPerInvocation="199"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.Naming" totalMilliseconds="24" invocations="181" avgMicrosecondsPerInvocation="133" maxMicrosecondsPerInvocation="2923" standardDeviationMicrosecondsPerInvocation="323"/>
     </FindBugsProfile>
   </FindBugsSummary>
   <ClassFeatures></ClassFeatures>
