@@ -42,15 +42,24 @@ QUERY_SECRET_RE = re.compile(
     r"(?i)([?&][^?&=#]*(?:token|password|secret|api[_-]?key|session|credential)"
     r"[^?&=#]*=)[^&\s\"'#]+"
 )
+# Covers JSON-style key/value pairs in truncated or otherwise malformed output,
+# where json.loads fails and the text-level redaction is all that can run.
+SENSITIVE_JSON_PAIR_RE = re.compile(
+    r'(?i)("[^"\r\n]*?(?:'
+    + "|".join(re.escape(k) for k in SENSITIVE_KEYS)
+    + r')[^"\r\n]*?"\s*:\s*)'
+    r'(?:"(?:\\.|[^"\\\r\n])*"|[^\s,\}\]\r\n]+)'
+)
 
 
 def redact_text(text, secret=""):
-    """Remove the API key, bearer tokens, JWTs, sensitive query values and headers."""
+    """Remove the API key, bearer tokens, JWTs, sensitive values and headers."""
     if secret:
         text = text.replace(secret, "[REDACTED]")
     text = BEARER_RE.sub(r"\1[REDACTED]", text)
     text = JWT_RE.sub("[REDACTED]", text)
     text = HEADER_RE.sub(r"\1[REDACTED]", text)
+    text = SENSITIVE_JSON_PAIR_RE.sub(r'\1"[REDACTED]"', text)
     text = QUERY_SECRET_RE.sub(r"\1[REDACTED]", text)
     return text
 

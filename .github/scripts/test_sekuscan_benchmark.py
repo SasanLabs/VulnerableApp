@@ -42,6 +42,17 @@ class RedactionTests(unittest.TestCase):
         self.assertNotIn("hunter2", result)
         self.assertIn("action=submit", result)
 
+    def test_redacts_json_pairs_in_truncated_output(self):
+        text = (
+            '{"token":"truncated-credential-value", "session": "sess-xyz", '
+            '"api_key": "KEY123", "url": "http://127.0.0.1/VulnerableApp/",'
+        )
+        result = sb.redact_text(text, "KEY123")
+        self.assertNotIn("truncated-credential-value", result)
+        self.assertNotIn("sess-xyz", result)
+        self.assertNotIn("KEY123", result)
+        self.assertIn('"url": "http://127.0.0.1/VulnerableApp/"', result)
+
     def test_redacts_sensitive_json_keys(self):
         data = {"apiKey": "abc", "nested": [{"cookie": "a=1", "url": "http://x"}]}
         result = sb.redact_json(data, "abc")
@@ -110,6 +121,16 @@ class RedactionTests(unittest.TestCase):
             self.assertNotIn("theme=light", data["findings"][0]["evidence"])
             self.assertNotIn("token_level1=opaque", data["findings"][0]["evidence"])
             self.assertFalse(sb.sanitize_file(Path(tmp) / "missing.json"))
+
+            truncated = Path(tmp) / "truncated.json"
+            truncated.write_text(
+                '{"token":"truncated-credential-value", "url": "http://x",',
+                encoding="utf-8",
+            )
+            self.assertTrue(sb.sanitize_file(truncated))
+            cleaned = truncated.read_text(encoding="utf-8")
+            self.assertNotIn("truncated-credential-value", cleaned)
+            self.assertIn('"url": "http://x"', cleaned)
 
 
 class FormatTests(unittest.TestCase):
