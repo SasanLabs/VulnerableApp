@@ -101,6 +101,7 @@ Thanks to these wonderful people 🎉
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/logeshramesh05"><img src="https://avatars.githubusercontent.com/u/142524635?v=4&size=100" width="100px" height="100px" alt="Logesh R"/><br /><sub><b>Logesh R</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=logeshramesh05" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/codesuke"><img src="https://avatars.githubusercontent.com/u/132331440?v=4&size=100" width="100px" height="100px" alt="Codesuke"/><br /><sub><b>Codesuke</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=codesuke" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="http://t0rch.xyz"><img src="https://avatars.githubusercontent.com/u/164556119?v=4&size=100" width="100px" height="100px" alt="Ahmed Musleh"/><br /><sub><b>Ahmed Musleh</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=Torch4084" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/sarangas001"><img src="https://avatars.githubusercontent.com/u/167680067?v=4&size=100" width="100px" height="100px" alt="Saranga Samarakoon"/><br /><sub><b>Saranga Samarakoon</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=sarangas001" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
