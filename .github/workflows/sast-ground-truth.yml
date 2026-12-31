@@ -29,4 +29,4 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: python scripts/check_sast_ground_truth.py "$BASE_SHA" "$HEAD_SHA"
+        run: python .github/scripts/check_sast_ground_truth.py "$BASE_SHA" "$HEAD_SHA"

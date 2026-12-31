@@ -454,7 +454,7 @@ removed, or the diff may no longer identify the original line reliably.
 To run the check locally, pass the PR's base and head refs:
 
 ```bash
-python3 scripts/check_sast_ground_truth.py origin/master HEAD
+python3 .github/scripts/check_sast_ground_truth.py origin/master HEAD
 ```
 
 ### SAST matching rules
