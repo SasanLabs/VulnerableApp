@@ -15,7 +15,10 @@ cleanup() {
     if [ "$status" -ne 0 ]; then
         compose logs --no-color --tail 200 || true
     fi
-    compose down -v --remove-orphans || true
+    # Report a failed cleanup, but do not hide the exit code of failed tests.
+    if ! compose down -v --remove-orphans && [ "$status" -eq 0 ]; then
+        status=1
+    fi
     exit "$status"
 }
 

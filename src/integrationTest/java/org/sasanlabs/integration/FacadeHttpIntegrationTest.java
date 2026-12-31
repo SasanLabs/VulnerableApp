@@ -27,7 +27,7 @@ class FacadeHttpIntegrationTest {
         HttpResponse<String> response = Facade.get("/");
 
         assertThat(response.statusCode()).isEqualTo(200);
-        assertThat(response.body()).containsIgnoringCase("<!doctype html>");
+        assertThat(response.body()).contains("<title>VulnerableApp-Facade</title>");
     }
 
     @ParameterizedTest
