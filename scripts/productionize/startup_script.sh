@@ -66,4 +66,8 @@ else
     log "Docker Compose already installed."
 fi
 
-sudo docker compose --env-file .env -f ../../docker-compose.prod.yml up -d --pull always
+if ! sudo docker compose --env-file .env -f ../../docker-compose.prod.yml pull; then
+    log "WARNING: Could not download the latest images. Continuing with the images already on this machine."
+fi
+
+sudo docker compose --env-file .env -f ../../docker-compose.prod.yml up -d
