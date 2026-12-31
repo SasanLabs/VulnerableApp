@@ -99,6 +99,7 @@ Thanks to these wonderful people 🎉
     </tr>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/logeshramesh05"><img src="https://avatars.githubusercontent.com/u/142524635?v=4&size=100" width="100px" height="100px" alt="Logesh R"/><br /><sub><b>Logesh R</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=logeshramesh05" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/codesuke"><img src="https://avatars.githubusercontent.com/u/132331440?v=4&size=100" width="100px" height="100px" alt="Codesuke"/><br /><sub><b>Codesuke</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=codesuke" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
