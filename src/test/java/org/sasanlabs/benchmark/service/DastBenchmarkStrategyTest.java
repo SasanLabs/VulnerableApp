@@ -27,7 +27,6 @@ import org.sasanlabs.benchmark.model.Finding;
 import org.sasanlabs.benchmark.model.ScannerFindings;
 import org.sasanlabs.internal.utility.Protocol;
 import org.sasanlabs.vulnerability.types.VulnerabilityType;
-import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -46,7 +45,7 @@ class DastBenchmarkStrategyTest {
 
     @BeforeEach
     void setUp() {
-        restTemplate = new RestTemplateBuilder().build();
+        restTemplate = new RestTemplate();
         server = MockRestServiceServer.bindTo(restTemplate).build();
         strategy =
                 new DastBenchmarkStrategy(

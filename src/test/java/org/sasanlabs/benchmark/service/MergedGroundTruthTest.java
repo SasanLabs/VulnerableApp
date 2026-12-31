@@ -31,7 +31,6 @@ import org.sasanlabs.benchmark.model.ExpectedIssue;
 import org.sasanlabs.benchmark.model.Finding;
 import org.sasanlabs.benchmark.model.ScanType;
 import org.sasanlabs.benchmark.model.ScannerFindings;
-import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.core.env.MapPropertySource;
 import org.springframework.core.env.StandardEnvironment;
 import org.springframework.core.io.ClassPathResource;
@@ -44,7 +43,7 @@ class MergedGroundTruthTest {
     private static final String DAST_URL = "http://facade/scanner/dast";
     private static final String SAST_URL = "http://facade/scanner/sast";
     private static final String LOCAL_URL = "http://local/VulnerableApp/scanner/dast";
-    private final RestTemplate rest = new RestTemplateBuilder().build();
+    private final RestTemplate rest = new RestTemplate();
     private final MockRestServiceServer server = MockRestServiceServer.bindTo(rest).build();
     private final ObjectMapper mapper = new ObjectMapper();
     private final BenchmarkGroundTruthProvider provider =
