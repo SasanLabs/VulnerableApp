@@ -14,6 +14,8 @@ and converted into VulnerableApp's benchmark input JSON.
 Results are auto-updated on `master` daily and on every manual workflow run once
 a run succeeds on `master` (runs on other branches upload artifacts without
 pushing to `master`).
+Most Nuclei DAST templates carry no CWE, and the benchmark skips a Nuclei finding
+without one, so Nuclei scores 0 for now even when it finds real issues.
 
 ## Running the benchmark via GitHub Actions
 
