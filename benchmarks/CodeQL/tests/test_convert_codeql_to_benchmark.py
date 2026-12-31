@@ -4,15 +4,15 @@ test_convert_codeql_to_benchmark.py
 Unit tests for the CodeQL to benchmark conversion script.
 
 Run:
-    python3 -m pytest benchmarks/CodeQL/scripts/test_convert_codeql_to_benchmark.py -v
+    python3 -m pytest benchmarks/CodeQL/tests/test_convert_codeql_to_benchmark.py -v
     # or from repo root:
-    python3 -m pytest benchmarks/CodeQL/scripts/ -v
+    python3 -m pytest benchmarks/CodeQL/tests/ -v
 """
 
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import pytest
 
