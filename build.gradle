@@ -199,6 +199,28 @@ test {
     finalizedBy jacocoTestReport
 }
 
+// Tests that send requests through VulnerableApp-facade. They need the running stack, so they are
+// not part of "build". Run them with scripts/runIntegrationTests.sh.
+sourceSets {
+    integrationTest
+}
+
+configurations {
+    integrationTestImplementation.extendsFrom testImplementation
+    integrationTestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+tasks.register('integrationTest', Test) {
+    group = 'verification'
+    description = 'Runs the tests against a running stack, http://localhost by default (-PfacadeUrl=...).'
+    testClassesDirs = sourceSets.integrationTest.output.classesDirs
+    classpath = sourceSets.integrationTest.runtimeClasspath
+    useJUnitPlatform()
+    systemProperty 'facade.url', providers.gradleProperty('facadeUrl').getOrElse('http://localhost')
+    // The stack is not an input Gradle can see, so a previous result is never up to date.
+    outputs.upToDateWhen { false }
+}
+
 tasks.named("jacocoTestReport") {
     dependsOn(tasks.test)
 
