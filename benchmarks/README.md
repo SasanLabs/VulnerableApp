@@ -325,7 +325,7 @@ from an updated application means the row has no mapping for that ID system.
 - `findings[].cwe` — optional. Numeric (`89`) or `CWE-`-prefixed (`CWE-89`);
   matches against `VulnerabilityType.getCweID()`.
 - `findings[].wascId` — optional. Numeric; matches against
-  `VulnerabilityType.getWascID()`.
+  `VulnerabilityType.getWascID()`, but only when the finding has no usable `cwe`.
 - `findings[].method` — optional. HTTP method (`GET`, `POST`, …); matches
   against the ground-truth row's request method. See "DAST matching rules"
   below for the omitted-method semantics.
@@ -340,7 +340,13 @@ A scanner finding matches a ground-truth row when **all three** of these hold:
 3. **Any one of** these axes agrees:
    - `type` matches the `VulnerabilityType` enum name (case-insensitive), OR
    - `cwe` matches the type's `cweID`, OR
-   - `wascId` matches the type's `wascID`.
+   - `wascId` matches the type's `wascID`, and the finding has no usable `cwe`.
+
+A finding with a CWE is never matched on its WASC ID, because one WASC class can
+cover many unrelated types. For example, WASC-15 (Application Misconfiguration)
+is the class of both `SIMPLE_SSRF` and `PLAINTEXT_PASSWORD_STORAGE`. A `cwe` that
+is missing, has no number, or is `0` or negative is not usable, so the WASC ID is
+used instead.
 
 The method check is opt-in: if your scanner emits a `method` field, it is
 matched strictly (`POST` vs ground-truth `GET` becomes unmatched). If
