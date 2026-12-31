@@ -96,6 +96,13 @@ cat scripts/productionize/.env
 This file is regenerated on every run. Git ignores it, because `.env` is in the `.gitignore` of
 this repository. Never commit or share it.
 
+The rule does not apply to a file that Git already tracks. If you added `.env` to Git earlier, stop
+tracking it:
+
+```bash
+git rm --cached scripts/productionize/.env
+```
+
 ---
 
 ## What Runs in Production
