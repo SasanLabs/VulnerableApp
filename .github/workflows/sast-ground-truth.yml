@@ -23,10 +23,10 @@ jobs:
           python-version: '3.12'
 
       - name: Test the location check
-        run: python -m unittest discover -s scripts -p 'test_check_sast_ground_truth.py'
+        run: python -m unittest discover -s .github/scripts -p 'test_check_sast_ground_truth.py'
 
       - name: Check PR locations
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: python scripts/check_sast_ground_truth.py "$BASE_SHA" "$HEAD_SHA"
+        run: python .github/scripts/check_sast_ground_truth.py "$BASE_SHA" "$HEAD_SHA"
