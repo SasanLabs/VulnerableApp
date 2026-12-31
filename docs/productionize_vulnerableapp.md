@@ -87,6 +87,9 @@ startup_script.bat
 
 ## Checking Credentials
 
+Run the commands in this section from the root of the repository. If you are still in
+`scripts/productionize`, run `cd ../..` first (`cd ..\..` on Windows).
+
 The generated credentials are written to `.env` in the `scripts/productionize/` directory:
 
 ```bash
@@ -100,8 +103,11 @@ The rule does not apply to a file that Git already tracks. If you added `.env` t
 tracking it:
 
 ```bash
-git rm --cached scripts/productionize/.env
+git rm --cached -f scripts/productionize/.env
 ```
+
+This command keeps the file on your computer. Without `-f`, Git refuses to do it if the file changed
+after you staged it.
 
 ---
 
