@@ -341,6 +341,18 @@ class DastBenchmarkStrategyTest {
         assertThat(result.getUnmatched()).isZero();
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"-79", "CWE--79"})
+    void negativeCwe_isUnmatchedInsteadOfMatchingItsDigits(String cwe) throws Exception {
+        stubGroundTruth(unsecure("/xss/LEVEL_1", VulnerabilityType.REFLECTED_XSS));
+
+        BenchmarkResult result =
+                strategy.compare(input("ZAP", finding("/xss/LEVEL_1", null, cwe, null, "GET")));
+
+        assertThat(result.getDetected()).isZero();
+        assertThat(result.getUnmatched()).isEqualTo(1);
+    }
+
     @Test
     void nonPositiveGroundTruthIds_doNotMatchFindings() throws Exception {
         stubGroundTruth(unsecure("/sample", VulnerabilityType.SAMPLE_VULNERABILITY));

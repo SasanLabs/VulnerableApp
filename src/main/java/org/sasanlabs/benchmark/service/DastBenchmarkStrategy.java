@@ -64,6 +64,7 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
     private static final String AXIS_CWE = "CWE";
     private static final String AXIS_WASC = "WASC";
     private static final String METHOD_ANY = "ANY";
+    private static final String NO_CWE = "0";
     private static final Pattern NEGATIVE_ID = Pattern.compile("(^|[^A-Za-z])-\\d");
 
     private final RestTemplate restTemplate;
@@ -250,9 +251,9 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
                 (finding.getMethod() != null && !finding.getMethod().trim().isEmpty())
                         ? finding.getMethod().trim().toUpperCase(Locale.ROOT)
                         : METHOD_ANY;
-        String cwe = normalizeNumericId(finding.getCwe());
-        String wasc =
-                isUsableCwe(finding.getCwe(), cwe) ? "" : normalizeNumericId(finding.getWascId());
+        String cwe = normalizeCwe(finding.getCwe());
+        boolean usableCwe = !cwe.isEmpty() && !NO_CWE.equals(cwe);
+        String wasc = usableCwe ? "" : normalizeNumericId(finding.getWascId());
         List<String> keys = new ArrayList<>(6);
         for (String keyMethod : Arrays.asList(method, null)) {
             if (finding.getType() != null && !finding.getType().trim().isEmpty()) {
@@ -268,9 +269,12 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
         return keys;
     }
 
-    /** Scanners use 0 or -1 when they have no CWE, and normalizing drops the minus sign. */
-    private static boolean isUsableCwe(String raw, String normalized) {
-        return !normalized.isEmpty() && !"0".equals(normalized) && !NEGATIVE_ID.matcher(raw).find();
+    /**
+     * Scanners use 0 or -1 when they have no CWE, and normalizing drops the minus sign. Both become
+     * 0, which no ground-truth row has, so the finding cannot match on it but is still reported.
+     */
+    private static String normalizeCwe(String raw) {
+        return (raw != null && NEGATIVE_ID.matcher(raw).find()) ? NO_CWE : normalizeNumericId(raw);
     }
 
     private static void addKey(Map<String, Set<Integer>> map, String key, int rowIndex) {
