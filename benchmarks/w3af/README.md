@@ -66,4 +66,5 @@ curl -X POST http://localhost/VulnerableApp/scanner/benchmark \
 A converted sample is at
 [`benchmarks/w3af/findings/w3af-findings.json`](findings/w3af-findings.json),
 produced by that script from the trimmed sample
-[`benchmarks/w3af/w3af-raw.json`](w3af-raw.json), which is not a full report.
+[`benchmarks/w3af/tests/fixtures/w3af-raw.json`](tests/fixtures/w3af-raw.json),
+which is not a full report.

@@ -33,7 +33,7 @@ jobs:
 
       - name: Run Converter Unit Tests
         run: |
-          pytest benchmarks/Wapiti/scripts/ -v
+          pytest benchmarks/Wapiti/tests/ -v
 
       - name: Start VulnerableApp Stack
         run: |

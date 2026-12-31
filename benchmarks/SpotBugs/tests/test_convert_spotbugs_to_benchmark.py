@@ -4,16 +4,16 @@ test_convert_spotbugs_to_benchmark.py
 Unit tests for the SpotBugs (with FindSecBugs) to benchmark conversion script.
 
 Run:
-    python3 -m pytest benchmarks/SpotBugs/scripts/test_convert_spotbugs_to_benchmark.py -v
+    python3 -m pytest benchmarks/SpotBugs/tests/test_convert_spotbugs_to_benchmark.py -v
     # or from repo root:
-    python3 -m pytest benchmarks/SpotBugs/scripts/ -v
+    python3 -m pytest benchmarks/SpotBugs/tests/ -v
 """
 
 import os
 import sys
 import xml.etree.ElementTree as ET
 
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'scripts'))
 
 from convert_spotbugs_to_benchmark import (
     _find_source_line,
