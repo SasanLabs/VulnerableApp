@@ -7,10 +7,12 @@ import sys
 import tempfile
 import unittest
 
+SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts'
+sys.path.insert(0, str(SCRIPTS))
+
 from convert_sqlmap_to_benchmark import convert, scanned_targets
 
-FIXTURES = Path(__file__).resolve().parents[1] / 'fixtures'
-SCRIPTS = Path(__file__).resolve().parent
+FIXTURES = Path(__file__).resolve().parent / 'fixtures'
 URL = 'http://127.0.0.1:19090/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_1'
 LAB = 'http://h/VulnerableApp/ErrorBasedSQLInjectionVulnerability/'
 # Messages from sqlmap 1.10.11 on labs that reject GET id=1.

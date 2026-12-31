@@ -80,7 +80,7 @@ public class EndPointsInformationProvider implements IEndPointsInformationProvid
             if (restController != null) {
                 AllEndPointsResponseBean allEndPointsResponseBean =
                         newAllEndPointsResponseBean(
-                                entry.getKey(), restController.descriptionLabel());
+                                restController.value(), restController.descriptionLabel());
                 for (Method method : clazz.getDeclaredMethods()) {
                     VulnerableAppRequestMapping vulnLevel =
                             method.getAnnotation(VulnerableAppRequestMapping.class);
@@ -266,7 +266,7 @@ public class EndPointsInformationProvider implements IEndPointsInformationProvid
             if (restController != null) {
                 VulnerabilityDefinition facadeVulnerabilityDefinition =
                         newVulnerabilityDefinition(
-                                entry.getKey(), restController.descriptionLabel());
+                                restController.value(), restController.descriptionLabel());
                 for (Method method : clazz.getDeclaredMethods()) {
                     VulnerableAppRequestMapping vulnLevel =
                             method.getAnnotation(VulnerableAppRequestMapping.class);

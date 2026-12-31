@@ -1,12 +1,12 @@
 //Community Plugins
 plugins {
-    id 'org.springframework.boot' version '3.5.16'
+    id 'org.springframework.boot' version '4.0.10'
     id 'io.spring.dependency-management' version '1.1.7'
     id 'java'
     id 'eclipse'
     id 'idea'
     id 'com.diffplug.spotless' version '6.25.0'
-    id 'com.google.cloud.tools.jib' version '3.3.1'
+    id 'com.google.cloud.tools.jib' version '3.5.6'
     id("org.sonarqube") version "7.2.2.6593"
     id 'jacoco'
     id 'checkstyle'
@@ -143,11 +143,18 @@ tasks.register('GenerateSampleVulnerability') {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-websocket'
+    // Boot 4 moved RestTemplateBuilder into its own module.
+    implementation 'org.springframework.boot:spring-boot-starter-restclient'
+    // Boot 4's own JSON is Jackson 3; the application (including the insecure
+    // deserialization levels) stays on Jackson 2, whose behaviour the levels are built on.
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
 
     implementation 'org.springframework.boot:spring-boot-starter-mail'
 
     // https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-test
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 
     // https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-data-jpa
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'

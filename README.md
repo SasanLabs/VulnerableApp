@@ -100,7 +100,7 @@ There are multiple ways in which you can contribute to the project (see [CONTRIB
 ## Testing with Modern UI
 VulnerableApp-facade provides a modern UI for VulnerableApp. To test your local changes with the Modern UI:
 
-1. **Prerequisite**: Ensure you have Docker and Docker-Compose installed.
+1. **Prerequisite**: Install Docker with the [Docker Compose plugin](https://docs.docker.com/compose/install/) and verify it with `docker compose version`.
 2. **Run Testing Script**:
    - On Windows: `.\scripts\testWithModernUI.bat`
    - On Linux/Mac: `./scripts/testWithModernUI.sh`
