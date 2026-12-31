@@ -97,6 +97,9 @@ Thanks to these wonderful people 🎉
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Shravani-Darshanam"><img src="https://avatars.githubusercontent.com/u/196414095?v=4&size=100" width="100px" height="100px" alt="Shravani"/><br /><sub><b>Shravani</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=Shravani-Darshanam" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Vijayas-07"><img src="https://avatars.githubusercontent.com/u/318132839?v=4&size=100" width="100px" height="100px" alt="Vijaya Singh"/><br /><sub><b>Vijaya Singh</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=Vijayas-07" title="Code">💻</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/logeshramesh05"><img src="https://avatars.githubusercontent.com/u/142524635?v=4&size=100" width="100px" height="100px" alt="Logesh R"/><br /><sub><b>Logesh R</b></sub></a><br /><a href="https://github.com/SasanLabs/VulnerableApp/commits?author=logeshramesh05" title="Code">💻</a></td>
+    </tr>
   </tbody>
 </table>
 
