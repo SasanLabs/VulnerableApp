@@ -159,5 +159,9 @@ Avoid opening port 80 to `0.0.0.0/0` unless absolutely necessary.
 ## Stopping the App
 
 ```bash
-docker compose -f docker/compose/docker-compose.prod.yml down
+docker compose -p vulnerableapp -f docker/compose/docker-compose.prod.yml down
 ```
+
+`-p vulnerableapp` names the project as it was named before the Compose files moved under
+`docker/compose/`. The startup scripts use the same name, so this command stops the stack they
+started.
