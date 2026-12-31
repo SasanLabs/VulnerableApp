@@ -24,7 +24,7 @@
 		</Console>
 		<RollingFile name="ROLLING_LOG_FILE"
 			fileName="${logPath}/${rollingFileName}.log"
-			filePattern="${logPath}/${rollingFileName}_%d{yyyy-MM-dd}.log">
+			filePattern="${logPath}/${rollingFileName}_%d{yyyy-MM-dd}_%i.log">
 			<PatternLayout pattern="${LOG_PATTERN}" />
 			<Policies>
 				<!-- Causes a rollover if the log file is older than the current JVM's 
@@ -34,7 +34,15 @@
 					the active file -->
 				<TimeBasedTriggeringPolicy interval="1"
 					modulate="true" />
+				<SizeBasedTriggeringPolicy size="10 MB" />
 			</Policies>
+			<DefaultRolloverStrategy fileIndex="nomax">
+				<Delete basePath="${logPath}">
+					<IfFileName glob="${rollingFileName}_*.log">
+						<IfAccumulatedFileCount exceeds="9" />
+					</IfFileName>
+				</Delete>
+			</DefaultRolloverStrategy>
 		</RollingFile>
 	</Appenders>
 

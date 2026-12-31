@@ -1,16 +1,24 @@
 version: "3.9"
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
 services:
     VulnerableApp-base:
+      logging: *default-logging
       image: sasanlabs/owasp-vulnerableapp:latest
       networks:
         - app_net
       
     VulnerableApp-jsp:
+      logging: *default-logging
       image: sasanlabs/owasp-vulnerableapp-jsp:latest
       networks:
         - app_net
  
     VulnerableApp-php:
+      logging: *default-logging
       image: sasanlabs/owasp-vulnerableapp-php:latest
       depends_on:
         - mongodb
@@ -18,6 +26,7 @@ services:
         - app_net
 
     mongodb:
+      logging: *default-logging
       image: mongo:8.0.12
       ports:
        - "27017:27017"
@@ -29,6 +38,7 @@ services:
             - mongodb
 
     ollama:
+      logging: *default-logging
       image: ollama/ollama:latest
       ports:
        - "11434:11434"
@@ -46,6 +56,7 @@ services:
             - ollama
 
     ollama-model-init:
+      logging: *default-logging
       image: ollama/ollama:latest
       depends_on:
         ollama:
@@ -68,6 +79,7 @@ services:
         - app_net
 
     llmforge:
+      logging: *default-logging
       image: sasanlabs/llmforge:latest
       depends_on:
         ollama:
@@ -87,6 +99,7 @@ services:
             - llmforge
 
     mailpit:
+      logging: *default-logging
       image: axllent/mailpit:v1.30.1
       restart: unless-stopped
       expose:
@@ -107,6 +120,7 @@ services:
             - mailpit
     
     VulnerableApp-facade:
+      logging: *default-logging
       depends_on:
         - VulnerableApp-base
         - VulnerableApp-jsp
