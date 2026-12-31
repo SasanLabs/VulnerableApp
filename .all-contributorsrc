@@ -648,6 +648,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "codesuke",
+      "name": "Codesuke",
+      "avatar_url": "https://avatars.githubusercontent.com/u/132331440?v=4",
+      "profile": "https://github.com/codesuke",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7,
