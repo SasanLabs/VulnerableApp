@@ -106,8 +106,9 @@ tracking it:
 git rm --cached -f scripts/productionize/.env
 ```
 
-This command keeps the file on your computer. Without `-f`, Git refuses to do it if the file changed
-after you staged it.
+This command removes the file from the Git index, also if you staged a new version of it. The file
+stays on your computer. `-f` is necessary only if the staged version is different from both the last
+commit and the file on your computer.
 
 ---
 
