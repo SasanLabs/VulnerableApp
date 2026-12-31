@@ -11,7 +11,7 @@ services:
       expose:
         - "1025"
       ports:
-        - "8025:8025"
+        - "127.0.0.1:8025:8025"
       environment:
         - MP_MAX_MESSAGES=5000
         - MP_DATABASE=/data/mailpit.db
