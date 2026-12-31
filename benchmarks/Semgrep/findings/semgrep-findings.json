@@ -4,13 +4,13 @@
   "findings": [
     {
       "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppConfiguration.java",
-      "line": 134,
+      "line": 135,
       "cwe": "CWE-89",
       "type": "SQL Injection"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppConfiguration.java",
-      "line": 135,
+      "line": 136,
       "cwe": "CWE-89",
       "type": "SQL Injection"
     },
