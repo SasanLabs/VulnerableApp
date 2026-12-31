@@ -93,11 +93,8 @@ The generated credentials are written to `.env` in the `scripts/productionize/` 
 cat scripts/productionize/.env
 ```
 
-This file is regenerated on every run. Never commit it:
-
-```bash
-echo ".env" >> .gitignore
-```
+This file is regenerated on every run. Git ignores it, because `.env` is in the `.gitignore` of
+this repository. Never commit or share it.
 
 ---
 
