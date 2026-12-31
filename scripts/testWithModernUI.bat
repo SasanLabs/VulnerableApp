@@ -1,16 +1,12 @@
 @echo off
 setlocal
 set "ERRORLEVEL="
-call docker compose version >nul 2>&1
-if %ERRORLEVEL% EQU 0 (
-    set "compose=docker compose"
-) else (
-    call docker-compose version >nul 2>&1
-    if errorlevel 1 (
-        echo Docker Compose is required. Install docker compose or docker-compose. 1>&2
-        exit /b 1
-    )
-    set "compose=docker-compose"
+set "compose="
+call docker compose version >nul 2>&1 && set "compose=docker compose"
+if not defined compose call docker-compose version >nul 2>&1 && set "compose=docker-compose"
+if not defined compose (
+    echo Docker Compose is required. Install docker compose or docker-compose. 1>&2
+    exit /b 1
 )
 
 echo Building local VulnerableApp image...
