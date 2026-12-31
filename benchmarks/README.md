@@ -342,11 +342,11 @@ A scanner finding matches a ground-truth row when **all three** of these hold:
    - `cwe` matches the type's `cweID`, OR
    - `wascId` matches the type's `wascID`, and the finding has no usable `cwe`.
 
-A finding with a CWE is never matched on its WASC ID, because one WASC class can
-cover many unrelated types. For example, WASC-15 (Application Misconfiguration)
-is the class of both `SIMPLE_SSRF` and `PLAINTEXT_PASSWORD_STORAGE`. A `cwe` that
-is missing, has no number, or is `0` or negative is not usable, so the WASC ID is
-used instead.
+A finding with a usable CWE is never matched on its WASC ID, because one WASC
+class can cover many unrelated types. For example, WASC-15 (Application
+Misconfiguration) is the class of both `SIMPLE_SSRF` and
+`PLAINTEXT_PASSWORD_STORAGE`. A `cwe` that is missing, has no number, or is `0`
+or negative is not usable, so the WASC ID is used instead.
 
 The method check is opt-in: if your scanner emits a `method` field, it is
 matched strictly (`POST` vs ground-truth `GET` becomes unmatched). If
