@@ -73,7 +73,7 @@ There are 2 ways to run the project:
     5. Navigate to browser and visit `http://localhost` and this will give the User Interface for VulnerableApp.
     6. Mailpit is also available at `http://localhost/mailpit/` for viewing emails captured by the local SMTP server.
     
-    **Note**: [`docker-compose.yml`](docker-compose.yml) pins the published `latest` images, so the steps above run the latest released version. To run your own local build instead, follow [Testing with Modern UI](#testing-with-modern-ui).
+    **Note**: [`docker-compose.yml`](docker-compose.yml) pins the published `latest` images, which [the Docker workflow](.github/workflows/docker.yml) rebuilds from `master` on every push, so they can be newer than the latest GitHub release. To run your own local build instead, follow [Testing with Modern UI](#testing-with-modern-ui).
 2. Another way to run the VulnerableApp is as standalone Vulnerable Application. This needs JDK 17 or newer installed and available on the `PATH` as `java`:
     1. Navigate to [Releases Section](https://github.com/SasanLabs/VulnerableApp/releases) in github and download the Jar for the latest released version. Use the versioned jar, for example `VulnerableApp-2.3.0.jar`; `VulnerableApp-plain.jar` is not runnable.
     2. Move the downloaded JAR into the project root directory, then open the terminal in that directory
