@@ -1,5 +1,6 @@
 @echo off
 setlocal
+set "ERRORLEVEL="
 call docker compose version >nul 2>&1
 if %ERRORLEVEL% EQU 0 (
     set "compose=docker compose"
