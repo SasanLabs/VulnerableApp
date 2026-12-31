@@ -277,7 +277,7 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/configuration/VulnerableAppConfiguration.java",
-      "line": 134,
+      "line": 135,
       "cwe": "CWE-89",
       "type": "Potential JDBC Injection (Spring JDBC)"
     },
@@ -898,11 +898,6 @@
       "type": "Method intentionally throws RuntimeException."
     },
     {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/idor/IDORProfileUpdateRequest.java",
-      "line": 53,
-      "type": "Class is Serializable, but doesn't define serialVersionUID"
-    },
-    {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
       "line": 564,
       "cwe": "CWE-173",
@@ -1067,24 +1062,6 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 88,
-      "cwe": "CWE-704",
-      "type": "Impossible cast"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 293,
-      "cwe": "CWE-704",
-      "type": "Impossible cast"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 326,
-      "cwe": "CWE-704",
-      "type": "Impossible cast"
-    },
-    {
-      "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
       "line": 145,
       "type": "Consider using Locale parameterized version of invoked method"
     },
@@ -1243,13 +1220,13 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetService.java",
-      "line": 72,
+      "line": 73,
       "cwe": "CWE-374",
       "type": "May expose internal representation by incorporating reference to mutable object"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetService.java",
-      "line": 61,
+      "line": 62,
       "cwe": "CWE-330",
       "type": "Predictable pseudorandom number generator"
     },
