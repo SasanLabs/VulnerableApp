@@ -5,6 +5,7 @@
 
 package org.sasanlabs.beans;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Collections;
 import java.util.List;
@@ -46,12 +47,13 @@ public class ScannerResponseBean {
     @JsonProperty("wascIds")
     private List<Integer> wascIds;
 
+    @JsonCreator
     public ScannerResponseBean(
-            String url,
-            String variant,
-            RequestMethod requestMethod,
-            Protocol protocol,
-            List<VulnerabilityType> vulnerabilityTypes) {
+            @JsonProperty("url") String url,
+            @JsonProperty("variant") String variant,
+            @JsonProperty("method") RequestMethod requestMethod,
+            @JsonProperty("protocol") Protocol protocol,
+            @JsonProperty("vulnerabilityTypes") List<VulnerabilityType> vulnerabilityTypes) {
         this.url = url;
         this.variant = variant;
         this.requestMethod = requestMethod;
