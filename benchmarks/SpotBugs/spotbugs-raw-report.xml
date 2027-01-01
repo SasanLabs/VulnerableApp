@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<BugCollection version="4.10.5" sequence="0" timestamp="1798712945383" analysisTimestamp="1798712945406" release="unspecified">
+<BugCollection version="4.10.5" sequence="0" timestamp="1798800762444" analysisTimestamp="1798800762489" release="unspecified">
   <Project projectName="VulnerableApp (spotbugsMain)">
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/vulnerability/utils/Constants.class</Jar>
     <Jar>/home/runner/work/VulnerableApp/VulnerableApp/build/classes/java/main/org/sasanlabs/vulnerability/types/VulnerabilityType.class</Jar>
@@ -749,13 +749,13 @@
     <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
     <LongMessage>org.sasanlabs.beans.ScannerResponseBean.getCweIds() may expose internal representation by returning ScannerResponseBean.cweIds</LongMessage>
     <Class classname="org.sasanlabs.beans.ScannerResponseBean" primary="true">
-      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="54" end="116" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
-        <Message>At ScannerResponseBean.java:[lines 54-116]</Message>
+      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="56" end="118" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
+        <Message>At ScannerResponseBean.java:[lines 56-118]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.beans.ScannerResponseBean</Message>
     </Class>
     <Method classname="org.sasanlabs.beans.ScannerResponseBean" name="getCweIds" signature="()Ljava/util/List;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="112" end="112" startBytecode="0" endBytecode="46" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java"/>
+      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="114" end="114" startBytecode="0" endBytecode="46" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java"/>
       <Message>In method org.sasanlabs.beans.ScannerResponseBean.getCweIds()</Message>
     </Method>
     <Field classname="org.sasanlabs.beans.ScannerResponseBean" name="cweIds" signature="Ljava/util/List;" isStatic="false" primary="true" classAnnotationNames="com.fasterxml.jackson.annotation.JsonProperty">
@@ -764,21 +764,21 @@
       </SourceLine>
       <Message>Field org.sasanlabs.beans.ScannerResponseBean.cweIds</Message>
     </Field>
-    <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" primary="true" start="112" end="112" startBytecode="4" endBytecode="4" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
-      <Message>At ScannerResponseBean.java:[line 112]</Message>
+    <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" primary="true" start="114" end="114" startBytecode="4" endBytecode="4" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
+      <Message>At ScannerResponseBean.java:[line 114]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="61e4d8422a5cf1b2be598d67f2611070" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
     <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
     <LongMessage>org.sasanlabs.beans.ScannerResponseBean.getVulnerabilityTypes() may expose internal representation by returning ScannerResponseBean.vulnerabilityTypes</LongMessage>
     <Class classname="org.sasanlabs.beans.ScannerResponseBean" primary="true">
-      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="54" end="116" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
-        <Message>At ScannerResponseBean.java:[lines 54-116]</Message>
+      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="56" end="118" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
+        <Message>At ScannerResponseBean.java:[lines 56-118]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.beans.ScannerResponseBean</Message>
     </Class>
     <Method classname="org.sasanlabs.beans.ScannerResponseBean" name="getVulnerabilityTypes" signature="()Ljava/util/List;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="108" end="108" startBytecode="0" endBytecode="46" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java"/>
+      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="110" end="110" startBytecode="0" endBytecode="46" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java"/>
       <Message>In method org.sasanlabs.beans.ScannerResponseBean.getVulnerabilityTypes()</Message>
     </Method>
     <Field classname="org.sasanlabs.beans.ScannerResponseBean" name="vulnerabilityTypes" signature="Ljava/util/List;" isStatic="false" primary="true" classAnnotationNames="com.fasterxml.jackson.annotation.JsonProperty">
@@ -787,21 +787,21 @@
       </SourceLine>
       <Message>Field org.sasanlabs.beans.ScannerResponseBean.vulnerabilityTypes</Message>
     </Field>
-    <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" primary="true" start="108" end="108" startBytecode="4" endBytecode="4" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
-      <Message>At ScannerResponseBean.java:[line 108]</Message>
+    <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" primary="true" start="110" end="110" startBytecode="4" endBytecode="4" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
+      <Message>At ScannerResponseBean.java:[line 110]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="EI_EXPOSE_REP" priority="2" rank="18" abbrev="EI" category="MALICIOUS_CODE" instanceHash="e103ce7760363fd31c40397855b92c4e" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
     <ShortMessage>May expose internal representation by returning reference to mutable object</ShortMessage>
     <LongMessage>org.sasanlabs.beans.ScannerResponseBean.getWascIds() may expose internal representation by returning ScannerResponseBean.wascIds</LongMessage>
     <Class classname="org.sasanlabs.beans.ScannerResponseBean" primary="true">
-      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="54" end="116" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
-        <Message>At ScannerResponseBean.java:[lines 54-116]</Message>
+      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="56" end="118" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
+        <Message>At ScannerResponseBean.java:[lines 56-118]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.beans.ScannerResponseBean</Message>
     </Class>
     <Method classname="org.sasanlabs.beans.ScannerResponseBean" name="getWascIds" signature="()Ljava/util/List;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="116" end="116" startBytecode="0" endBytecode="46" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java"/>
+      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="118" end="118" startBytecode="0" endBytecode="46" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java"/>
       <Message>In method org.sasanlabs.beans.ScannerResponseBean.getWascIds()</Message>
     </Method>
     <Field classname="org.sasanlabs.beans.ScannerResponseBean" name="wascIds" signature="Ljava/util/List;" isStatic="false" primary="true" classAnnotationNames="com.fasterxml.jackson.annotation.JsonProperty">
@@ -810,21 +810,21 @@
       </SourceLine>
       <Message>Field org.sasanlabs.beans.ScannerResponseBean.wascIds</Message>
     </Field>
-    <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" primary="true" start="116" end="116" startBytecode="4" endBytecode="4" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
-      <Message>At ScannerResponseBean.java:[line 116]</Message>
+    <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" primary="true" start="118" end="118" startBytecode="4" endBytecode="4" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
+      <Message>At ScannerResponseBean.java:[line 118]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="8086dc1a754244b2eff146efbc28bafe" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
     <ShortMessage>May expose internal representation by incorporating reference to mutable object</ShortMessage>
     <LongMessage>new org.sasanlabs.beans.ScannerResponseBean(String, String, RequestMethod, Protocol, List) may expose internal representation by storing an externally mutable object into ScannerResponseBean.vulnerabilityTypes</LongMessage>
     <Class classname="org.sasanlabs.beans.ScannerResponseBean" primary="true">
-      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="54" end="116" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
-        <Message>At ScannerResponseBean.java:[lines 54-116]</Message>
+      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="56" end="118" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
+        <Message>At ScannerResponseBean.java:[lines 56-118]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.beans.ScannerResponseBean</Message>
     </Class>
-    <Method classname="org.sasanlabs.beans.ScannerResponseBean" name="&lt;init&gt;" signature="(Ljava/lang/String;Ljava/lang/String;Lorg/springframework/web/bind/annotation/RequestMethod;Lorg/sasanlabs/internal/utility/Protocol;Ljava/util/List;)V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="54" end="63" startBytecode="0" endBytecode="196" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java"/>
+    <Method classname="org.sasanlabs.beans.ScannerResponseBean" name="&lt;init&gt;" signature="(Ljava/lang/String;Ljava/lang/String;Lorg/springframework/web/bind/annotation/RequestMethod;Lorg/sasanlabs/internal/utility/Protocol;Ljava/util/List;)V" isStatic="false" primary="true" classAnnotationNames="com.fasterxml.jackson.annotation.JsonCreator">
+      <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" start="56" end="65" startBytecode="0" endBytecode="196" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java"/>
       <Message>In method new org.sasanlabs.beans.ScannerResponseBean(String, String, RequestMethod, Protocol, List)</Message>
     </Method>
     <Field classname="org.sasanlabs.beans.ScannerResponseBean" name="vulnerabilityTypes" signature="Ljava/util/List;" isStatic="false" primary="true" classAnnotationNames="com.fasterxml.jackson.annotation.JsonProperty">
@@ -836,8 +836,8 @@
     <LocalVariable name="vulnerabilityTypes" register="5" pc="31" role="LOCAL_VARIABLE_NAMED">
       <Message>Local variable named vulnerabilityTypes</Message>
     </LocalVariable>
-    <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" primary="true" start="59" end="59" startBytecode="31" endBytecode="31" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
-      <Message>At ScannerResponseBean.java:[line 59]</Message>
+    <SourceLine classname="org.sasanlabs.beans.ScannerResponseBean" primary="true" start="61" end="61" startBytecode="31" endBytecode="31" sourcefile="ScannerResponseBean.java" sourcepath="org/sasanlabs/beans/ScannerResponseBean.java" relSourcepath="java/org/sasanlabs/beans/ScannerResponseBean.java">
+      <Message>At ScannerResponseBean.java:[line 61]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="5323fde3827e7c2c9d8f3017b0cf3e09" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
@@ -2518,7 +2518,7 @@
       <Message>At CachePoisoningVulnerability.java:[lines 485-487]</Message>
     </SourceLine>
   </BugInstance>
-  <BugInstance type="COMMAND_INJECTION" priority="1" rank="10" abbrev="SECCI" category="SECURITY" instanceHash="19c42ff5fdfa03637dbf3de182dd7d7a" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="78">
+  <BugInstance type="COMMAND_INJECTION" priority="1" rank="10" abbrev="SECCI" category="SECURITY" instanceHash="9584183cc4968988cf7592b5c3f341f0" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="78">
     <ShortMessage>Potential Command Injection</ShortMessage>
     <LongMessage>This usage of java/lang/ProcessBuilder.&lt;init&gt;(Ljava/util/List;)V can be vulnerable to Command Injection</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.commandInjection.CommandInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
@@ -2540,14 +2540,14 @@
     <String value="0" role="Sink parameter">
       <Message>Sink parameter 0</Message>
     </String>
+    <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List;" role="Unknown source">
+      <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List;</Message>
+    </String>
     <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getResponseFromPingCommandWithoutShell(Ljava/lang/String;Z)Ljava/lang/StringBuilder; parameter 1" role="Unknown source">
       <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getResponseFromPingCommandWithoutShell(Ljava/lang/String;Z)Ljava/lang/StringBuilder; parameter 1</Message>
     </String>
     <String value="java/util/Arrays.asList([Ljava/lang/Object;)Ljava/util/List;" role="Unknown source">
       <Message>Unknown source java/util/Arrays.asList([Ljava/lang/Object;)Ljava/util/List;</Message>
-    </String>
-    <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List;" role="Unknown source">
-      <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List;</Message>
     </String>
     <String value="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0" role="Unknown source">
       <Message>Unknown source org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.getPingCommandArguments(Ljava/lang/String;)Ljava/util/List; parameter 0</Message>
@@ -4253,232 +4253,232 @@
     <ShortMessage>Consider using Locale parameterized version of invoked method</ShortMessage>
     <LongMessage>Use of non-localized String.toUpperCase() or String.toLowerCase() in org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel2$1(URL, String, String)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="lambda$getVulnerablePayloadLevel2$1" signature="(Ljava/net/URL;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Boolean;" isStatic="true" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="145" end="146" startBytecode="0" endBytecode="161" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="141" end="142" startBytecode="0" endBytecode="161" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel2$1(URL, String, String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="145" end="145" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-      <Message>At Http3xxStatusCodeBasedInjection.java:[line 145]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="141" end="141" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+      <Message>At Http3xxStatusCodeBasedInjection.java:[line 141]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="DM_CONVERT_CASE" priority="3" rank="20" abbrev="Dm" category="I18N" instanceHash="7e77183e6b405c5fc87bbc1f6774f08a" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>Consider using Locale parameterized version of invoked method</ShortMessage>
     <LongMessage>Use of non-localized String.toUpperCase() or String.toLowerCase() in org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel3$2(URL, String)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="lambda$getVulnerablePayloadLevel3$2" signature="(Ljava/net/URL;Ljava/lang/String;)Ljava/lang/Boolean;" isStatic="true" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="181" end="182" startBytecode="0" endBytecode="164" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="177" end="178" startBytecode="0" endBytecode="164" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel3$2(URL, String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="181" end="181" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-      <Message>At Http3xxStatusCodeBasedInjection.java:[line 181]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="177" end="177" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+      <Message>At Http3xxStatusCodeBasedInjection.java:[line 177]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="DM_CONVERT_CASE" priority="3" rank="20" abbrev="Dm" category="I18N" instanceHash="8304fb2142974bc40461fa7d75eb94ac" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>Consider using Locale parameterized version of invoked method</ShortMessage>
     <LongMessage>Use of non-localized String.toUpperCase() or String.toLowerCase() in org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel4$3(URL, String)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="lambda$getVulnerablePayloadLevel4$3" signature="(Ljava/net/URL;Ljava/lang/String;)Ljava/lang/Boolean;" isStatic="true" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="216" end="217" startBytecode="0" endBytecode="178" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="212" end="213" startBytecode="0" endBytecode="178" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel4$3(URL, String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="216" end="216" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-      <Message>At Http3xxStatusCodeBasedInjection.java:[line 216]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="212" end="212" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+      <Message>At Http3xxStatusCodeBasedInjection.java:[line 212]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="DM_CONVERT_CASE" priority="3" rank="20" abbrev="Dm" category="I18N" instanceHash="d66143c68a3dfe88de3b5bcf47d373ee" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>Consider using Locale parameterized version of invoked method</ShortMessage>
     <LongMessage>Use of non-localized String.toUpperCase() or String.toLowerCase() in org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel5$4(URL, String)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="lambda$getVulnerablePayloadLevel5$4" signature="(Ljava/net/URL;Ljava/lang/String;)Ljava/lang/Boolean;" isStatic="true" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="255" end="256" startBytecode="0" endBytecode="199" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="251" end="252" startBytecode="0" endBytecode="199" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel5$4(URL, String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="255" end="255" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-      <Message>At Http3xxStatusCodeBasedInjection.java:[line 255]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="251" end="251" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+      <Message>At Http3xxStatusCodeBasedInjection.java:[line 251]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="IMPROPER_UNICODE" priority="3" rank="15" abbrev="SECUNI" category="SECURITY" instanceHash="e2585e74f8f500a31c2c2bd1d46347cf" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="176">
     <ShortMessage>Improper handling of Unicode transformations</ShortMessage>
     <LongMessage>Improper handling of Unicode transformations such as case mapping and normalization.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="lambda$getVulnerablePayloadLevel2$1" signature="(Ljava/net/URL;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Boolean;" isStatic="true" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="145" end="146" startBytecode="0" endBytecode="161" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="141" end="142" startBytecode="0" endBytecode="161" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel2$1(URL, String, String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="145" end="145" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-      <Message>At Http3xxStatusCodeBasedInjection.java:[line 145]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="141" end="141" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+      <Message>At Http3xxStatusCodeBasedInjection.java:[line 141]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="IMPROPER_UNICODE" priority="3" rank="15" abbrev="SECUNI" category="SECURITY" instanceHash="58c15846ffabca57689b83719313bbb8" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="176">
     <ShortMessage>Improper handling of Unicode transformations</ShortMessage>
     <LongMessage>Improper handling of Unicode transformations such as case mapping and normalization.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="lambda$getVulnerablePayloadLevel3$2" signature="(Ljava/net/URL;Ljava/lang/String;)Ljava/lang/Boolean;" isStatic="true" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="181" end="182" startBytecode="0" endBytecode="164" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="177" end="178" startBytecode="0" endBytecode="164" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel3$2(URL, String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="181" end="181" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-      <Message>At Http3xxStatusCodeBasedInjection.java:[line 181]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="177" end="177" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+      <Message>At Http3xxStatusCodeBasedInjection.java:[line 177]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="IMPROPER_UNICODE" priority="3" rank="15" abbrev="SECUNI" category="SECURITY" instanceHash="624c5403d9b0651156854eb1ce705db2" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="176">
     <ShortMessage>Improper handling of Unicode transformations</ShortMessage>
     <LongMessage>Improper handling of Unicode transformations such as case mapping and normalization.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="lambda$getVulnerablePayloadLevel4$3" signature="(Ljava/net/URL;Ljava/lang/String;)Ljava/lang/Boolean;" isStatic="true" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="216" end="217" startBytecode="0" endBytecode="178" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="212" end="213" startBytecode="0" endBytecode="178" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel4$3(URL, String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="216" end="216" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-      <Message>At Http3xxStatusCodeBasedInjection.java:[line 216]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="212" end="212" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+      <Message>At Http3xxStatusCodeBasedInjection.java:[line 212]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="IMPROPER_UNICODE" priority="3" rank="15" abbrev="SECUNI" category="SECURITY" instanceHash="27d22ebdfdd573308ec0ce2308ce3cad" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="176">
     <ShortMessage>Improper handling of Unicode transformations</ShortMessage>
     <LongMessage>Improper handling of Unicode transformations such as case mapping and normalization.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="lambda$getVulnerablePayloadLevel5$4" signature="(Ljava/net/URL;Ljava/lang/String;)Ljava/lang/Boolean;" isStatic="true" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="255" end="256" startBytecode="0" endBytecode="199" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="251" end="252" startBytecode="0" endBytecode="199" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.lambda$getVulnerablePayloadLevel5$4(URL, String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="255" end="255" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-      <Message>At Http3xxStatusCodeBasedInjection.java:[line 255]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="251" end="251" startBytecode="1" endBytecode="1" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+      <Message>At Http3xxStatusCodeBasedInjection.java:[line 251]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE" priority="2" rank="13" abbrev="NP" category="STYLE" instanceHash="ff056324058d8284f389f3fdf9624a2d" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="476">
     <ShortMessage>Possible null pointer dereference due to return value of called method</ShortMessage>
     <LongMessage>Possible null pointer dereference in org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.getURLRedirectionResponseEntity(String, Function) due to return value of called method</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="getURLRedirectionResponseEntity" signature="(Ljava/lang/String;Ljava/util/function/Function;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="85" end="91" startBytecode="0" endBytecode="197" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="81" end="87" startBytecode="0" endBytecode="197" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.getURLRedirectionResponseEntity(String, Function)</Message>
     </Method>
     <Method classname="org.springframework.http.HttpHeaders" name="get" signature="(Ljava/lang/String;)Ljava/util/List;" isStatic="false" role="METHOD_CALLED">
       <SourceLine classname="org.springframework.http.HttpHeaders" start="1950" end="1950" startBytecode="0" endBytecode="65" sourcefile="HttpHeaders.java" sourcepath="org/springframework/http/HttpHeaders.java"/>
       <Message>Called method org.springframework.http.HttpHeaders.get(String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="88" end="88" startBytecode="45" endBytecode="45" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_DEREF">
-      <Message>Dereferenced at Http3xxStatusCodeBasedInjection.java:[line 88]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="84" end="84" startBytecode="45" endBytecode="45" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_DEREF">
+      <Message>Dereferenced at Http3xxStatusCodeBasedInjection.java:[line 84]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="88" end="88" startBytecode="41" endBytecode="41" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_KNOWN_NULL">
-      <Message>Known null at Http3xxStatusCodeBasedInjection.java:[line 88]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="84" end="84" startBytecode="41" endBytecode="41" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_KNOWN_NULL">
+      <Message>Known null at Http3xxStatusCodeBasedInjection.java:[line 84]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE" priority="2" rank="13" abbrev="NP" category="STYLE" instanceHash="4caf21cc1d59fba42db081874bb8cfd7" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="476">
     <ShortMessage>Possible null pointer dereference due to return value of called method</ShortMessage>
     <LongMessage>Possible null pointer dereference in org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.getVulnerablePayloadLevel6(RequestEntity, String) due to return value of called method</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="getVulnerablePayloadLevel6" signature="(Lorg/springframework/http/RequestEntity;Ljava/lang/String;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.ChallengeCard,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="289" end="295" startBytecode="0" endBytecode="201" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="285" end="291" startBytecode="0" endBytecode="201" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.getVulnerablePayloadLevel6(RequestEntity, String)</Message>
     </Method>
     <Method classname="org.springframework.http.HttpHeaders" name="get" signature="(Ljava/lang/String;)Ljava/util/List;" isStatic="false" role="METHOD_CALLED">
       <SourceLine classname="org.springframework.http.HttpHeaders" start="1950" end="1950" startBytecode="0" endBytecode="65" sourcefile="HttpHeaders.java" sourcepath="org/springframework/http/HttpHeaders.java"/>
       <Message>Called method org.springframework.http.HttpHeaders.get(String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="294" end="294" startBytecode="60" endBytecode="60" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_DEREF">
-      <Message>Dereferenced at Http3xxStatusCodeBasedInjection.java:[line 294]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="290" end="290" startBytecode="60" endBytecode="60" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_DEREF">
+      <Message>Dereferenced at Http3xxStatusCodeBasedInjection.java:[line 290]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="293" end="293" startBytecode="41" endBytecode="41" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_KNOWN_NULL">
-      <Message>Known null at Http3xxStatusCodeBasedInjection.java:[line 293]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="289" end="289" startBytecode="41" endBytecode="41" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_KNOWN_NULL">
+      <Message>Known null at Http3xxStatusCodeBasedInjection.java:[line 289]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE" priority="2" rank="13" abbrev="NP" category="STYLE" instanceHash="c3ab140cbe2d45792def69c9ad83eee0" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="476">
     <ShortMessage>Possible null pointer dereference due to return value of called method</ShortMessage>
     <LongMessage>Possible null pointer dereference in org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.getVulnerablePayloadLevel7(RequestEntity, String) due to return value of called method</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="63" end="432" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 63-432]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="59" end="428" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 59-428]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" name="getVulnerablePayloadLevel7" signature="(Lorg/springframework/http/RequestEntity;Ljava/lang/String;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.ChallengeCard,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="319" end="333" startBytecode="0" endBytecode="249" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="315" end="329" startBytecode="0" endBytecode="249" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection.getVulnerablePayloadLevel7(RequestEntity, String)</Message>
     </Method>
     <Method classname="org.springframework.http.HttpHeaders" name="get" signature="(Ljava/lang/String;)Ljava/util/List;" isStatic="false" role="METHOD_CALLED">
       <SourceLine classname="org.springframework.http.HttpHeaders" start="1950" end="1950" startBytecode="0" endBytecode="65" sourcefile="HttpHeaders.java" sourcepath="org/springframework/http/HttpHeaders.java"/>
       <Message>Called method org.springframework.http.HttpHeaders.get(String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="327" end="327" startBytecode="75" endBytecode="75" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_DEREF">
-      <Message>Dereferenced at Http3xxStatusCodeBasedInjection.java:[line 327]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" primary="true" start="323" end="323" startBytecode="75" endBytecode="75" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_DEREF">
+      <Message>Dereferenced at Http3xxStatusCodeBasedInjection.java:[line 323]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="326" end="326" startBytecode="56" endBytecode="56" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_KNOWN_NULL">
-      <Message>Known null at Http3xxStatusCodeBasedInjection.java:[line 326]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection" start="322" end="322" startBytecode="56" endBytecode="56" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_KNOWN_NULL">
+      <Message>Known null at Http3xxStatusCodeBasedInjection.java:[line 322]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR" priority="3" rank="20" abbrev="MC" category="MALICIOUS_CODE" instanceHash="93ced89aa4f9c624f42035e21030c96a" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>An overridable method is called from a constructor</ShortMessage>
     <LongMessage>Overridable method put(Object, Object) is called from constructor new org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1().</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1" start="76" end="80" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 76-80]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1" start="72" end="76" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+        <Message>At Http3xxStatusCodeBasedInjection.java:[lines 72-76]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1" name="&lt;init&gt;" signature="()V" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1" start="76" end="80" startBytecode="0" endBytecode="76" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1" start="72" end="76" startBytecode="0" endBytecode="76" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java"/>
       <Message>In method new org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1()</Message>
     </Method>
     <Method classname="java.util.HashMap" name="put" signature="(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;" isStatic="false" role="METHOD_CALLED">
       <SourceLine classname="java.util.HashMap" start="610" end="610" startBytecode="0" endBytecode="112" sourcefile="HashMap.java" sourcepath="java/util/HashMap.java"/>
       <Message>Called method java.util.HashMap.put(Object, Object)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1" primary="true" start="78" end="78" startBytecode="9" endBytecode="9" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
-      <Message>At Http3xxStatusCodeBasedInjection.java:[line 78]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1" primary="true" start="74" end="74" startBytecode="9" endBytecode="9" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java">
+      <Message>At Http3xxStatusCodeBasedInjection.java:[line 74]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1" start="79" end="79" startBytecode="18" endBytecode="18" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_ANOTHER_INSTANCE">
-      <Message>Another occurrence at Http3xxStatusCodeBasedInjection.java:[line 79]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.openRedirect.Http3xxStatusCodeBasedInjection$1" start="75" end="75" startBytecode="18" endBytecode="18" sourcefile="Http3xxStatusCodeBasedInjection.java" sourcepath="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" relSourcepath="java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" role="SOURCE_LINE_ANOTHER_INSTANCE">
+      <Message>Another occurrence at Http3xxStatusCodeBasedInjection.java:[line 75]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="DMI_RANDOM_USED_ONLY_ONCE" priority="1" rank="14" abbrev="DMI" category="BAD_PRACTICE" instanceHash="18e198ac0c0559acf7229ba5b25d39ed" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="440">
@@ -5539,93 +5539,93 @@
       <Message>Sink parameter 1</Message>
     </String>
   </BugInstance>
-  <BugInstance type="DM_DEFAULT_ENCODING" priority="1" rank="19" abbrev="Dm" category="I18N" instanceHash="222210f6ef622c9fa1de4cbc95c00ff8" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="173">
+  <BugInstance type="DM_DEFAULT_ENCODING" priority="1" rank="19" abbrev="Dm" category="I18N" instanceHash="d3b7488059f7cea3ad43c44fc1441848" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="173">
     <ShortMessage>Reliance on default encoding</ShortMessage>
-    <LongMessage>Found reliance on default encoding in org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL): new java.io.InputStreamReader(InputStream)</LongMessage>
+    <LongMessage>Found reliance on default encoding in org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL, int): new java.io.InputStreamReader(InputStream)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="63" end="479" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 63-479]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="65" end="528" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 65-528]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
-    <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getResponseForURLConnection" signature="(Ljava/net/URL;)Ljava/lang/String;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="144" end="145" startBytecode="0" endBytecode="236" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
-      <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL)</Message>
+    <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getResponseForURLConnection" signature="(Ljava/net/URL;I)Ljava/lang/String;" isStatic="false" primary="true">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="158" end="175" startBytecode="0" endBytecode="409" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL, int)</Message>
     </Method>
     <Method classname="java.io.InputStreamReader" name="&lt;init&gt;" signature="(Ljava/io/InputStream;)V" isStatic="false" role="METHOD_CALLED">
       <SourceLine classname="java.io.InputStreamReader" start="76" end="79" startBytecode="0" endBytecode="85" sourcefile="InputStreamReader.java" sourcepath="java/io/InputStreamReader.java"/>
       <Message>Called method new java.io.InputStreamReader(InputStream)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="146" end="146" startBytecode="17" endBytecode="17" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 146]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="176" end="176" startBytecode="102" endBytecode="102" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 176]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="IMPROPER_UNICODE" priority="3" rank="15" abbrev="SECUNI" category="SECURITY" instanceHash="215394d9c61be4679e614c64c89fe9f2" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="176">
     <ShortMessage>Improper handling of Unicode transformations</ShortMessage>
     <LongMessage>Improper handling of Unicode transformations such as case mapping and normalization.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="63" end="479" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 63-479]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="65" end="528" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 65-528]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getVulnerablePayloadLevel5" signature="(Ljava/lang/String;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.sasanlabs.internal.utility.annotations.AttackVector,org.sasanlabs.internal.utility.annotations.VulnerableAppRequestMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="341" end="344" startBytecode="0" endBytecode="90" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="390" end="393" startBytecode="0" endBytecode="90" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getVulnerablePayloadLevel5(String)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="341" end="341" startBytecode="5" endBytecode="5" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 341]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="390" end="390" startBytecode="5" endBytecode="5" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 390]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="c71191164fcf21ae66911748b72cc73" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>Found Spring endpoint</ShortMessage>
     <LongMessage>org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability is a Spring endpoint (Controller)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="63" end="479" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 63-479]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="65" end="528" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 65-528]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getWebhookUrl" signature="(Ljava/lang/String;Ljakarta/servlet/http/HttpSession;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.GetMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="441" end="449" startBytecode="0" endBytecode="180" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="490" end="498" startBytecode="0" endBytecode="180" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getWebhookUrl(String, HttpSession)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="441" end="449" startBytecode="0" endBytecode="180" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" synthetic="true">
-      <Message>At SSRFVulnerability.java:[lines 441-449]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="490" end="498" startBytecode="0" endBytecode="180" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" synthetic="true">
+      <Message>At SSRFVulnerability.java:[lines 490-498]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="SPRING_ENDPOINT" priority="3" rank="15" abbrev="SECSC" category="SECURITY" instanceHash="868eaf1afa3a9489b86749074a7892c" instanceOccurrenceNum="0" instanceOccurrenceMax="0">
     <ShortMessage>Found Spring endpoint</ShortMessage>
     <LongMessage>org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability is a Spring endpoint (Controller)</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="63" end="479" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 63-479]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="65" end="528" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 65-528]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
     <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="saveWebhookUrl" signature="(Ljava/lang/String;Ljava/lang/String;Ljakarta/servlet/http/HttpSession;)Lorg/springframework/http/ResponseEntity;" isStatic="false" primary="true" classAnnotationNames="org.springframework.web.bind.annotation.PostMapping">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="465" end="479" startBytecode="0" endBytecode="265" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="514" end="528" startBytecode="0" endBytecode="265" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
       <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.saveWebhookUrl(String, String, HttpSession)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="465" end="479" startBytecode="0" endBytecode="265" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" synthetic="true">
-      <Message>At SSRFVulnerability.java:[lines 465-479]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="514" end="528" startBytecode="0" endBytecode="265" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" synthetic="true">
+      <Message>At SSRFVulnerability.java:[lines 514-528]</Message>
     </SourceLine>
   </BugInstance>
-  <BugInstance type="URLCONNECTION_SSRF_FD" priority="1" rank="10" abbrev="SECSSSRFUC" category="SECURITY" instanceHash="5778a199f51112aa76c8d8b7458f33f1" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="918">
+  <BugInstance type="URLCONNECTION_SSRF_FD" priority="1" rank="10" abbrev="SECSSSRFUC" category="SECURITY" instanceHash="9852332b468226c72fa250e695cf58f1" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="918">
     <ShortMessage>URLConnection Server-Side Request Forgery (SSRF) and File Disclosure</ShortMessage>
     <LongMessage>This web server request could be used by an attacker to expose internal services and filesystem.</LongMessage>
     <Class classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" classAnnotationNames="org.springframework.context.annotation.Profile,org.sasanlabs.internal.utility.annotations.VulnerableAppRestController">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="63" end="479" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-        <Message>At SSRFVulnerability.java:[lines 63-479]</Message>
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="65" end="528" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+        <Message>At SSRFVulnerability.java:[lines 65-528]</Message>
       </SourceLine>
       <Message>In class org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability</Message>
     </Class>
-    <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getResponseForURLConnection" signature="(Ljava/net/URL;)Ljava/lang/String;" isStatic="false" primary="true">
-      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="144" end="145" startBytecode="0" endBytecode="236" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
-      <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL)</Message>
+    <Method classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" name="getResponseForURLConnection" signature="(Ljava/net/URL;I)Ljava/lang/String;" isStatic="false" primary="true">
+      <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="158" end="175" startBytecode="0" endBytecode="409" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java"/>
+      <Message>In method org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability.getResponseForURLConnection(URL, int)</Message>
     </Method>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="144" end="144" startBytecode="1" endBytecode="1" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 144]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" primary="true" start="165" end="165" startBytecode="35" endBytecode="35" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 165]</Message>
     </SourceLine>
     <String value="java/net/URL.openConnection()Ljava/net/URLConnection;" role="Sink method">
       <Message>Sink method java/net/URL.openConnection()Ljava/net/URLConnection;</Message>
@@ -5633,17 +5633,29 @@
     <String value="0" role="Sink parameter">
       <Message>Sink parameter 0</Message>
     </String>
-    <String value="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.getResponseForURLConnection(Ljava/net/URL;)Ljava/lang/String; parameter 0" role="Unknown source">
-      <Message>Unknown source org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.getResponseForURLConnection(Ljava/net/URL;)Ljava/lang/String; parameter 0</Message>
+    <String value="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.getResponseForURLConnection(Ljava/net/URL;I)Ljava/lang/String; parameter 1" role="Unknown source">
+      <Message>Unknown source org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.getResponseForURLConnection(Ljava/net/URL;I)Ljava/lang/String; parameter 1</Message>
     </String>
     <String value="with tainted arguments detected" role="Method usage">
       <Message>Method usage with tainted arguments detected</Message>
     </String>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="126" end="126" startBytecode="13" endBytecode="13" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 126]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="133" end="133" startBytecode="13" endBytecode="13" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 133]</Message>
     </SourceLine>
-    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="135" end="135" startBytecode="57" endBytecode="57" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
-      <Message>At SSRFVulnerability.java:[line 135]</Message>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="142" end="142" startBytecode="57" endBytecode="57" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 142]</Message>
+    </SourceLine>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="154" end="154" startBytecode="3" endBytecode="3" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 154]</Message>
+    </SourceLine>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="168" end="168" startBytecode="55" endBytecode="55" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 168]</Message>
+    </SourceLine>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="173" end="173" startBytecode="86" endBytecode="86" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 173]</Message>
+    </SourceLine>
+    <SourceLine classname="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" start="192" end="192" startBytecode="64" endBytecode="64" sourcefile="SSRFVulnerability.java" sourcepath="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" relSourcepath="java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java">
+      <Message>At SSRFVulnerability.java:[line 192]</Message>
     </SourceLine>
   </BugInstance>
   <BugInstance type="EI_EXPOSE_REP2" priority="2" rank="18" abbrev="EI2" category="MALICIOUS_CODE" instanceHash="847c939587193c0ffe759c604f34dc85" instanceOccurrenceNum="0" instanceOccurrenceMax="0" cweid="374">
@@ -7574,14 +7586,14 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <Description>Servlet Parameter</Description>
   </BugCode>
   <Errors errors="0" missingClasses="0"></Errors>
-  <FindBugsSummary timestamp="Thu, 31 Dec 2026 10:29:05 +0000" total_classes="181" referenced_classes="816" total_bugs="278" total_size="7900" num_packages="47" java_version="17.0.21.1" vm_version="17.0.21.1+2" cpu_seconds="28.05" clock_seconds="8.56" peak_mbytes="754.02" alloc_mbytes="3996.00" gc_seconds="0.20" priority_3="133" priority_2="115" priority_1="30">
+  <FindBugsSummary timestamp="Fri, 1 Jan 2027 10:52:42 +0000" total_classes="181" referenced_classes="817" total_bugs="278" total_size="7932" num_packages="47" java_version="17.0.21.1" vm_version="17.0.21.1+2" cpu_seconds="42.03" clock_seconds="12.65" peak_mbytes="688.18" alloc_mbytes="3996.00" gc_seconds="0.27" priority_3="133" priority_2="115" priority_1="30">
     <FileStats path="org/sasanlabs/Application.java" bugCount="0" size="6"/>
     <FileStats path="org/sasanlabs/beans/AllEndPointsResponseBean.java" bugCount="4" size="28" bugHash="def80218b4328abcc2cb848ab8768df8"/>
     <FileStats path="org/sasanlabs/beans/AttackVectorResponseBean.java" bugCount="2" size="16" bugHash="4edf63707b67cedc8857c8fe655b8faa"/>
     <FileStats path="org/sasanlabs/beans/ChallengeCardResponseBean.java" bugCount="2" size="40" bugHash="3d6e0ac866d3d0d78bea8542bfda5f1f"/>
     <FileStats path="org/sasanlabs/beans/LevelResponseBean.java" bugCount="7" size="75" bugHash="472f839adc56b76f00e24a034963b1d1"/>
     <FileStats path="org/sasanlabs/beans/ScannerMetaResponseBean.java" bugCount="4" size="12" bugHash="1dd47815288d6978993f031f9cb7ecf0"/>
-    <FileStats path="org/sasanlabs/beans/ScannerResponseBean.java" bugCount="4" size="52" bugHash="0f677dda467eac5547e5d93dcfd859e9"/>
+    <FileStats path="org/sasanlabs/beans/ScannerResponseBean.java" bugCount="4" size="52" bugHash="c417a9d0520dbb60512e784f8869c03b"/>
     <FileStats path="org/sasanlabs/benchmark/BenchmarkConfiguration.java" bugCount="0" size="7"/>
     <FileStats path="org/sasanlabs/benchmark/controller/BenchmarkController.java" bugCount="2" size="29" bugHash="a1cf04c2dfa2cfba0113160442e85622"/>
     <FileStats path="org/sasanlabs/benchmark/model/BenchmarkResult.java" bugCount="6" size="49" bugHash="6a47b318bf7afcd7a22668eb31b115e0"/>
@@ -7651,7 +7663,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java" bugCount="4" size="173" bugHash="dd510105454b97139cb96b0a82506af6"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cachePoisoning/CachedResponse.java" bugCount="0" size="22"/>
     <FileStats path="org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java" bugCount="0" size="39"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java" bugCount="7" size="137" bugHash="4104b1fb52df1bac72acf776250b9c22"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java" bugCount="7" size="137" bugHash="21472f69b6fd05ac74eaafb8b38fd5dc"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java" bugCount="5" size="107" bugHash="5862f743f79146da07efff16c95d4d4d"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresSeeder.java" bugCount="1" size="66" bugHash="7a4af0c0cbdb094d1b318b4598431fbf"/>
     <FileStats path="org/sasanlabs/service/vulnerability/cryptographicFailures/repo/CryptographicFailuresVaultRepository.java" bugCount="0" size="8"/>
@@ -7683,7 +7695,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/service/vulnerability/jwt/keys/SymmetricAlgorithmKey.java" bugCount="0" size="43"/>
     <FileStats path="org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.java" bugCount="7" size="123" bugHash="5c2f94799140f187f7f469d1ecac8c03"/>
     <FileStats path="org/sasanlabs/service/vulnerability/openRedirect/ClientSideInjection.java" bugCount="0" size="3"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" bugCount="12" size="112" bugHash="df3ee59f3f4e36eb7748e76784b750b5"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java" bugCount="12" size="112" bugHash="f4b4de43eebfd41ced1044c2f2efde9b"/>
     <FileStats path="org/sasanlabs/service/vulnerability/openRedirect/MetaTagBasedInjection.java" bugCount="0" size="3"/>
     <FileStats path="org/sasanlabs/service/vulnerability/openRedirect/RefreshHeaderBasedInjection.java" bugCount="0" size="3"/>
     <FileStats path="org/sasanlabs/service/vulnerability/otp/OTPEntity.java" bugCount="0" size="48"/>
@@ -7714,7 +7726,7 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
     <FileStats path="org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java" bugCount="7" size="189" bugHash="6b8c4e4b4fec6b70a79c4d19f721a051"/>
     <FileStats path="org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java" bugCount="6" size="69" bugHash="ea71b2b19cf0a524d8ec710e642abb17"/>
     <FileStats path="org/sasanlabs/service/vulnerability/ssrf/MetaDataServiceMock.java" bugCount="0" size="73"/>
-    <FileStats path="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" bugCount="5" size="168" bugHash="1c3823fd02d4e859106cfbfd379ba67a"/>
+    <FileStats path="org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java" bugCount="5" size="200" bugHash="66b14db844e63c50cecb49954b76a69e"/>
     <FileStats path="org/sasanlabs/service/vulnerability/ssrf/Webhook.java" bugCount="0" size="24"/>
     <FileStats path="org/sasanlabs/service/vulnerability/ssrf/WebhookRepository.java" bugCount="0" size="2"/>
     <FileStats path="org/sasanlabs/service/vulnerability/websocket/AgentLoginService.java" bugCount="1" size="45" bugHash="180a423cf655ca2f64f7a44769c36ac1"/>
@@ -7968,10 +7980,10 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.service.vulnerability.sqlInjection.ErrorBasedSQLInjectionVulnerability" sourceFile="ErrorBasedSQLInjectionVulnerability.java" interface="false" size="189" bugs="7" priority_2="6" priority_1="1"/>
       <ClassStats class="org.sasanlabs.service.vulnerability.sqlInjection.UnionBasedSQLInjectionVulnerability" sourceFile="UnionBasedSQLInjectionVulnerability.java" interface="false" size="69" bugs="6" priority_2="6"/>
     </PackageStats>
-    <PackageStats package="org.sasanlabs.service.vulnerability.ssrf" total_bugs="5" total_types="5" total_size="267" priority_3="3" priority_1="2">
+    <PackageStats package="org.sasanlabs.service.vulnerability.ssrf" total_bugs="5" total_types="5" total_size="299" priority_3="3" priority_1="2">
       <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.MetaDataServiceMock" sourceFile="MetaDataServiceMock.java" interface="false" size="63" bugs="0"/>
       <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.MetaDataServiceMock$MetaDataEndpointResponseBean" sourceFile="MetaDataServiceMock.java" interface="false" size="10" bugs="0"/>
-      <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" sourceFile="SSRFVulnerability.java" interface="false" size="168" bugs="5" priority_3="3" priority_1="2"/>
+      <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.SSRFVulnerability" sourceFile="SSRFVulnerability.java" interface="false" size="200" bugs="5" priority_3="3" priority_1="2"/>
       <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.Webhook" sourceFile="Webhook.java" interface="false" size="24" bugs="0"/>
       <ClassStats class="org.sasanlabs.service.vulnerability.ssrf.WebhookRepository" sourceFile="WebhookRepository.java" interface="true" size="2" bugs="0"/>
     </PackageStats>
@@ -8014,74 +8026,79 @@ r.exec("/bin/sh -c some_tool" + input);</pre>
       <ClassStats class="org.sasanlabs.vulnerability.utils.Constants" sourceFile="Constants.java" interface="true" size="9" bugs="0"/>
     </PackageStats>
     <FindBugsProfile>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="656" invocations="3485" avgMicrosecondsPerInvocation="188" maxMicrosecondsPerInvocation="26761" standardDeviationMicrosecondsPerInvocation="864"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="643" invocations="3495" avgMicrosecondsPerInvocation="184" maxMicrosecondsPerInvocation="52619" standardDeviationMicrosecondsPerInvocation="1864"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="309" invocations="816" avgMicrosecondsPerInvocation="379" maxMicrosecondsPerInvocation="14527" standardDeviationMicrosecondsPerInvocation="973"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="287" invocations="816" avgMicrosecondsPerInvocation="351" maxMicrosecondsPerInvocation="11737" standardDeviationMicrosecondsPerInvocation="829"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="236" invocations="1281" avgMicrosecondsPerInvocation="184" maxMicrosecondsPerInvocation="6869" standardDeviationMicrosecondsPerInvocation="367"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" totalMilliseconds="232" invocations="1284" avgMicrosecondsPerInvocation="180" maxMicrosecondsPerInvocation="12653" standardDeviationMicrosecondsPerInvocation="620"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="230" invocations="1284" avgMicrosecondsPerInvocation="179" maxMicrosecondsPerInvocation="20823" standardDeviationMicrosecondsPerInvocation="665"/>
-      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="221" invocations="2271" avgMicrosecondsPerInvocation="97" maxMicrosecondsPerInvocation="14570" standardDeviationMicrosecondsPerInvocation="412"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="200" invocations="1385" avgMicrosecondsPerInvocation="144" maxMicrosecondsPerInvocation="15484" standardDeviationMicrosecondsPerInvocation="604"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="185" invocations="1384" avgMicrosecondsPerInvocation="134" maxMicrosecondsPerInvocation="10390" standardDeviationMicrosecondsPerInvocation="361"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="172" invocations="1284" avgMicrosecondsPerInvocation="134" maxMicrosecondsPerInvocation="4506" standardDeviationMicrosecondsPerInvocation="294"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="168" invocations="1236" avgMicrosecondsPerInvocation="136" maxMicrosecondsPerInvocation="17219" standardDeviationMicrosecondsPerInvocation="651"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="139" invocations="1386" avgMicrosecondsPerInvocation="100" maxMicrosecondsPerInvocation="6781" standardDeviationMicrosecondsPerInvocation="244"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="117" invocations="945" avgMicrosecondsPerInvocation="124" maxMicrosecondsPerInvocation="5599" standardDeviationMicrosecondsPerInvocation="274"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="111" invocations="816" avgMicrosecondsPerInvocation="136" maxMicrosecondsPerInvocation="7104" standardDeviationMicrosecondsPerInvocation="373"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="85" invocations="1392" avgMicrosecondsPerInvocation="61" maxMicrosecondsPerInvocation="28729" standardDeviationMicrosecondsPerInvocation="777"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="81" invocations="816" avgMicrosecondsPerInvocation="100" maxMicrosecondsPerInvocation="3980" standardDeviationMicrosecondsPerInvocation="249"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="79" invocations="816" avgMicrosecondsPerInvocation="97" maxMicrosecondsPerInvocation="6986" standardDeviationMicrosecondsPerInvocation="319"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="73" invocations="816" avgMicrosecondsPerInvocation="89" maxMicrosecondsPerInvocation="6410" standardDeviationMicrosecondsPerInvocation="299"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindReturnRef" totalMilliseconds="71" invocations="181" avgMicrosecondsPerInvocation="397" maxMicrosecondsPerInvocation="5887" standardDeviationMicrosecondsPerInvocation="695"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="65" invocations="816" avgMicrosecondsPerInvocation="80" maxMicrosecondsPerInvocation="8620" standardDeviationMicrosecondsPerInvocation="338"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="65" invocations="816" avgMicrosecondsPerInvocation="80" maxMicrosecondsPerInvocation="3198" standardDeviationMicrosecondsPerInvocation="192"/>
-      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="62" invocations="3375" avgMicrosecondsPerInvocation="18" maxMicrosecondsPerInvocation="2193" standardDeviationMicrosecondsPerInvocation="51"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" totalMilliseconds="60" invocations="816" avgMicrosecondsPerInvocation="73" maxMicrosecondsPerInvocation="18877" standardDeviationMicrosecondsPerInvocation="672"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindImproperSynchronization" totalMilliseconds="59" invocations="181" avgMicrosecondsPerInvocation="326" maxMicrosecondsPerInvocation="5595" standardDeviationMicrosecondsPerInvocation="563"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ConstructorThrow" totalMilliseconds="58" invocations="181" avgMicrosecondsPerInvocation="321" maxMicrosecondsPerInvocation="2563" standardDeviationMicrosecondsPerInvocation="470"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantDataflowFactory" totalMilliseconds="52" invocations="1284" avgMicrosecondsPerInvocation="40" maxMicrosecondsPerInvocation="1842" standardDeviationMicrosecondsPerInvocation="97"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.UnreadFields" totalMilliseconds="46" invocations="181" avgMicrosecondsPerInvocation="259" maxMicrosecondsPerInvocation="2306" standardDeviationMicrosecondsPerInvocation="289"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ResourceInMultipleThreadsDetector" totalMilliseconds="46" invocations="181" avgMicrosecondsPerInvocation="258" maxMicrosecondsPerInvocation="2074" standardDeviationMicrosecondsPerInvocation="356"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUselessObjects" totalMilliseconds="46" invocations="181" avgMicrosecondsPerInvocation="257" maxMicrosecondsPerInvocation="17068" standardDeviationMicrosecondsPerInvocation="1282"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.LoadOfKnownNullValue" totalMilliseconds="45" invocations="181" avgMicrosecondsPerInvocation="249" maxMicrosecondsPerInvocation="3846" standardDeviationMicrosecondsPerInvocation="401"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.DumbMethods" totalMilliseconds="43" invocations="181" avgMicrosecondsPerInvocation="239" maxMicrosecondsPerInvocation="6841" standardDeviationMicrosecondsPerInvocation="567"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildAccessMethodsDatabase" totalMilliseconds="43" invocations="816" avgMicrosecondsPerInvocation="53" maxMicrosecondsPerInvocation="2796" standardDeviationMicrosecondsPerInvocation="149"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="42" invocations="816" avgMicrosecondsPerInvocation="52" maxMicrosecondsPerInvocation="2178" standardDeviationMicrosecondsPerInvocation="139"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.TypeQualifierNullnessAnnotationDatabase" totalMilliseconds="39" invocations="28749" avgMicrosecondsPerInvocation="1" maxMicrosecondsPerInvocation="686" standardDeviationMicrosecondsPerInvocation="9"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.password.ConstantPasswordDetector" totalMilliseconds="38" invocations="181" avgMicrosecondsPerInvocation="212" maxMicrosecondsPerInvocation="6165" standardDeviationMicrosecondsPerInvocation="555"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="35" invocations="181" avgMicrosecondsPerInvocation="194" maxMicrosecondsPerInvocation="6862" standardDeviationMicrosecondsPerInvocation="712"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.SharedVariableAtomicityDetector" totalMilliseconds="35" invocations="181" avgMicrosecondsPerInvocation="193" maxMicrosecondsPerInvocation="8990" standardDeviationMicrosecondsPerInvocation="824"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" totalMilliseconds="34" invocations="1346" avgMicrosecondsPerInvocation="25" maxMicrosecondsPerInvocation="5131" standardDeviationMicrosecondsPerInvocation="190"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.CheckRelaxingNullnessAnnotation" totalMilliseconds="32" invocations="181" avgMicrosecondsPerInvocation="179" maxMicrosecondsPerInvocation="4683" standardDeviationMicrosecondsPerInvocation="372"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindInconsistentSync2" totalMilliseconds="31" invocations="181" avgMicrosecondsPerInvocation="174" maxMicrosecondsPerInvocation="1571" standardDeviationMicrosecondsPerInvocation="182"/>
-      <ClassProfile name="edu.umd.cs.findbugs.ba.obl.ObligationAnalysis" totalMilliseconds="31" invocations="304" avgMicrosecondsPerInvocation="102" maxMicrosecondsPerInvocation="969" standardDeviationMicrosecondsPerInvocation="117"/>
-      <ClassProfile name="edu.umd.cs.findbugs.DetectorToDetector2Adapter" totalMilliseconds="30" invocations="49870" avgMicrosecondsPerInvocation="0" maxMicrosecondsPerInvocation="1250" standardDeviationMicrosecondsPerInvocation="6"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteSuppressedWarnings" totalMilliseconds="30" invocations="816" avgMicrosecondsPerInvocation="37" maxMicrosecondsPerInvocation="1606" standardDeviationMicrosecondsPerInvocation="101"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindDeadLocalStores" totalMilliseconds="28" invocations="181" avgMicrosecondsPerInvocation="157" maxMicrosecondsPerInvocation="3466" standardDeviationMicrosecondsPerInvocation="344"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref$CheckCallSitesAndReturnInstructions" totalMilliseconds="28" invocations="1281" avgMicrosecondsPerInvocation="22" maxMicrosecondsPerInvocation="1268" standardDeviationMicrosecondsPerInvocation="59"/>
-      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.LiveLocalStoreDataflowFactory" totalMilliseconds="27" invocations="1169" avgMicrosecondsPerInvocation="23" maxMicrosecondsPerInvocation="1004" standardDeviationMicrosecondsPerInvocation="50"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.MethodReturnCheck" totalMilliseconds="27" invocations="181" avgMicrosecondsPerInvocation="153" maxMicrosecondsPerInvocation="2500" standardDeviationMicrosecondsPerInvocation="274"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.DefaultEncodingDetector" totalMilliseconds="26" invocations="181" avgMicrosecondsPerInvocation="148" maxMicrosecondsPerInvocation="1684" standardDeviationMicrosecondsPerInvocation="284"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPublicAttributes" totalMilliseconds="25" invocations="181" avgMicrosecondsPerInvocation="138" maxMicrosecondsPerInvocation="2344" standardDeviationMicrosecondsPerInvocation="245"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison" totalMilliseconds="24" invocations="181" avgMicrosecondsPerInvocation="136" maxMicrosecondsPerInvocation="1382" standardDeviationMicrosecondsPerInvocation="191"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindHEmismatch" totalMilliseconds="23" invocations="181" avgMicrosecondsPerInvocation="132" maxMicrosecondsPerInvocation="1259" standardDeviationMicrosecondsPerInvocation="172"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.RuntimeExceptionCapture" totalMilliseconds="23" invocations="181" avgMicrosecondsPerInvocation="127" maxMicrosecondsPerInvocation="1674" standardDeviationMicrosecondsPerInvocation="233"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindBadCast2" totalMilliseconds="22" invocations="181" avgMicrosecondsPerInvocation="126" maxMicrosecondsPerInvocation="2832" standardDeviationMicrosecondsPerInvocation="328"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref" totalMilliseconds="22" invocations="181" avgMicrosecondsPerInvocation="124" maxMicrosecondsPerInvocation="1536" standardDeviationMicrosecondsPerInvocation="168"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.injection.trust.TrustBoundaryViolationValueDetector" totalMilliseconds="22" invocations="181" avgMicrosecondsPerInvocation="123" maxMicrosecondsPerInvocation="13100" standardDeviationMicrosecondsPerInvocation="970"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOverridableMethodCall" totalMilliseconds="22" invocations="181" avgMicrosecondsPerInvocation="123" maxMicrosecondsPerInvocation="2353" standardDeviationMicrosecondsPerInvocation="241"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.SwitchFallthrough" totalMilliseconds="21" invocations="181" avgMicrosecondsPerInvocation="119" maxMicrosecondsPerInvocation="1891" standardDeviationMicrosecondsPerInvocation="202"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.file.PathTraversalDetector" totalMilliseconds="21" invocations="181" avgMicrosecondsPerInvocation="118" maxMicrosecondsPerInvocation="899" standardDeviationMicrosecondsPerInvocation="154"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ReadReturnShouldBeChecked" totalMilliseconds="20" invocations="181" avgMicrosecondsPerInvocation="115" maxMicrosecondsPerInvocation="3317" standardDeviationMicrosecondsPerInvocation="277"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.PredictableRandomDetector" totalMilliseconds="20" invocations="181" avgMicrosecondsPerInvocation="112" maxMicrosecondsPerInvocation="2272" standardDeviationMicrosecondsPerInvocation="223"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.file.SuspiciousCommandDetector" totalMilliseconds="19" invocations="181" avgMicrosecondsPerInvocation="109" maxMicrosecondsPerInvocation="10217" standardDeviationMicrosecondsPerInvocation="762"/>
-      <ClassProfile name="com.h3xstream.findsecbugs.injection.beans.BeanInjectionDetector" totalMilliseconds="19" invocations="181" avgMicrosecondsPerInvocation="109" maxMicrosecondsPerInvocation="10759" standardDeviationMicrosecondsPerInvocation="797"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="19" invocations="816" avgMicrosecondsPerInvocation="23" maxMicrosecondsPerInvocation="5180" standardDeviationMicrosecondsPerInvocation="223"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.MultipleInstantiationsOfSingletons" totalMilliseconds="19" invocations="181" avgMicrosecondsPerInvocation="106" maxMicrosecondsPerInvocation="898" standardDeviationMicrosecondsPerInvocation="125"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPuzzlers" totalMilliseconds="18" invocations="181" avgMicrosecondsPerInvocation="103" maxMicrosecondsPerInvocation="915" standardDeviationMicrosecondsPerInvocation="137"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.FindSelfComparison" totalMilliseconds="18" invocations="181" avgMicrosecondsPerInvocation="99" maxMicrosecondsPerInvocation="1097" standardDeviationMicrosecondsPerInvocation="156"/>
-      <ClassProfile name="edu.umd.cs.findbugs.detect.InfiniteLoop" totalMilliseconds="17" invocations="181" avgMicrosecondsPerInvocation="96" maxMicrosecondsPerInvocation="902" standardDeviationMicrosecondsPerInvocation="139"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="1103" invocations="3488" avgMicrosecondsPerInvocation="316" maxMicrosecondsPerInvocation="28891" standardDeviationMicrosecondsPerInvocation="970"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="592" invocations="3498" avgMicrosecondsPerInvocation="169" maxMicrosecondsPerInvocation="30169" standardDeviationMicrosecondsPerInvocation="1148"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="486" invocations="817" avgMicrosecondsPerInvocation="595" maxMicrosecondsPerInvocation="27571" standardDeviationMicrosecondsPerInvocation="1692"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="431" invocations="817" avgMicrosecondsPerInvocation="528" maxMicrosecondsPerInvocation="18643" standardDeviationMicrosecondsPerInvocation="1268"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="362" invocations="2274" avgMicrosecondsPerInvocation="159" maxMicrosecondsPerInvocation="22023" standardDeviationMicrosecondsPerInvocation="650"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="357" invocations="1283" avgMicrosecondsPerInvocation="278" maxMicrosecondsPerInvocation="9569" standardDeviationMicrosecondsPerInvocation="567"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="349" invocations="1286" avgMicrosecondsPerInvocation="271" maxMicrosecondsPerInvocation="29097" standardDeviationMicrosecondsPerInvocation="1022"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" totalMilliseconds="330" invocations="1286" avgMicrosecondsPerInvocation="256" maxMicrosecondsPerInvocation="20422" standardDeviationMicrosecondsPerInvocation="822"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="293" invocations="1386" avgMicrosecondsPerInvocation="211" maxMicrosecondsPerInvocation="18293" standardDeviationMicrosecondsPerInvocation="636"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="264" invocations="1286" avgMicrosecondsPerInvocation="205" maxMicrosecondsPerInvocation="12798" standardDeviationMicrosecondsPerInvocation="572"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="254" invocations="1237" avgMicrosecondsPerInvocation="206" maxMicrosecondsPerInvocation="20192" standardDeviationMicrosecondsPerInvocation="868"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="243" invocations="1387" avgMicrosecondsPerInvocation="175" maxMicrosecondsPerInvocation="6235" standardDeviationMicrosecondsPerInvocation="394"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="183" invocations="1388" avgMicrosecondsPerInvocation="132" maxMicrosecondsPerInvocation="5919" standardDeviationMicrosecondsPerInvocation="254"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="178" invocations="947" avgMicrosecondsPerInvocation="188" maxMicrosecondsPerInvocation="4230" standardDeviationMicrosecondsPerInvocation="362"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="169" invocations="817" avgMicrosecondsPerInvocation="207" maxMicrosecondsPerInvocation="9819" standardDeviationMicrosecondsPerInvocation="553"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="153" invocations="817" avgMicrosecondsPerInvocation="188" maxMicrosecondsPerInvocation="17133" standardDeviationMicrosecondsPerInvocation="723"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="124" invocations="817" avgMicrosecondsPerInvocation="152" maxMicrosecondsPerInvocation="12788" standardDeviationMicrosecondsPerInvocation="547"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindReturnRef" totalMilliseconds="123" invocations="181" avgMicrosecondsPerInvocation="681" maxMicrosecondsPerInvocation="25710" standardDeviationMicrosecondsPerInvocation="2145"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="122" invocations="817" avgMicrosecondsPerInvocation="149" maxMicrosecondsPerInvocation="10450" standardDeviationMicrosecondsPerInvocation="498"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="114" invocations="817" avgMicrosecondsPerInvocation="139" maxMicrosecondsPerInvocation="5489" standardDeviationMicrosecondsPerInvocation="367"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="104" invocations="3378" avgMicrosecondsPerInvocation="30" maxMicrosecondsPerInvocation="1297" standardDeviationMicrosecondsPerInvocation="64"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="94" invocations="817" avgMicrosecondsPerInvocation="115" maxMicrosecondsPerInvocation="13259" standardDeviationMicrosecondsPerInvocation="499"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" totalMilliseconds="92" invocations="817" avgMicrosecondsPerInvocation="113" maxMicrosecondsPerInvocation="27546" standardDeviationMicrosecondsPerInvocation="983"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindImproperSynchronization" totalMilliseconds="88" invocations="181" avgMicrosecondsPerInvocation="487" maxMicrosecondsPerInvocation="11935" standardDeviationMicrosecondsPerInvocation="967"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ConstructorThrow" totalMilliseconds="88" invocations="181" avgMicrosecondsPerInvocation="486" maxMicrosecondsPerInvocation="5415" standardDeviationMicrosecondsPerInvocation="740"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="86" invocations="1394" avgMicrosecondsPerInvocation="62" maxMicrosecondsPerInvocation="16321" standardDeviationMicrosecondsPerInvocation="446"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantDataflowFactory" totalMilliseconds="82" invocations="1286" avgMicrosecondsPerInvocation="64" maxMicrosecondsPerInvocation="2611" standardDeviationMicrosecondsPerInvocation="155"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildAccessMethodsDatabase" totalMilliseconds="80" invocations="817" avgMicrosecondsPerInvocation="98" maxMicrosecondsPerInvocation="4445" standardDeviationMicrosecondsPerInvocation="271"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="77" invocations="817" avgMicrosecondsPerInvocation="94" maxMicrosecondsPerInvocation="3622" standardDeviationMicrosecondsPerInvocation="249"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ResourceInMultipleThreadsDetector" totalMilliseconds="75" invocations="181" avgMicrosecondsPerInvocation="418" maxMicrosecondsPerInvocation="4612" standardDeviationMicrosecondsPerInvocation="642"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.UnreadFields" totalMilliseconds="61" invocations="181" avgMicrosecondsPerInvocation="340" maxMicrosecondsPerInvocation="2282" standardDeviationMicrosecondsPerInvocation="364"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.TypeQualifierNullnessAnnotationDatabase" totalMilliseconds="58" invocations="28810" avgMicrosecondsPerInvocation="2" maxMicrosecondsPerInvocation="3040" standardDeviationMicrosecondsPerInvocation="19"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.LoadOfKnownNullValue" totalMilliseconds="57" invocations="181" avgMicrosecondsPerInvocation="317" maxMicrosecondsPerInvocation="4542" standardDeviationMicrosecondsPerInvocation="511"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" totalMilliseconds="56" invocations="1348" avgMicrosecondsPerInvocation="42" maxMicrosecondsPerInvocation="21726" standardDeviationMicrosecondsPerInvocation="626"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.SharedVariableAtomicityDetector" totalMilliseconds="55" invocations="181" avgMicrosecondsPerInvocation="307" maxMicrosecondsPerInvocation="15064" standardDeviationMicrosecondsPerInvocation="1426"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.DumbMethods" totalMilliseconds="54" invocations="181" avgMicrosecondsPerInvocation="303" maxMicrosecondsPerInvocation="3111" standardDeviationMicrosecondsPerInvocation="464"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="53" invocations="181" avgMicrosecondsPerInvocation="297" maxMicrosecondsPerInvocation="8844" standardDeviationMicrosecondsPerInvocation="1068"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.obl.ObligationAnalysis" totalMilliseconds="51" invocations="306" avgMicrosecondsPerInvocation="168" maxMicrosecondsPerInvocation="1375" standardDeviationMicrosecondsPerInvocation="191"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.LiveLocalStoreDataflowFactory" totalMilliseconds="49" invocations="1171" avgMicrosecondsPerInvocation="42" maxMicrosecondsPerInvocation="1679" standardDeviationMicrosecondsPerInvocation="106"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.password.ConstantPasswordDetector" totalMilliseconds="48" invocations="181" avgMicrosecondsPerInvocation="265" maxMicrosecondsPerInvocation="4890" standardDeviationMicrosecondsPerInvocation="524"/>
+      <ClassProfile name="edu.umd.cs.findbugs.DetectorToDetector2Adapter" totalMilliseconds="46" invocations="49873" avgMicrosecondsPerInvocation="0" maxMicrosecondsPerInvocation="96" standardDeviationMicrosecondsPerInvocation="1"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindInconsistentSync2" totalMilliseconds="43" invocations="181" avgMicrosecondsPerInvocation="238" maxMicrosecondsPerInvocation="3420" standardDeviationMicrosecondsPerInvocation="360"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CheckRelaxingNullnessAnnotation" totalMilliseconds="42" invocations="181" avgMicrosecondsPerInvocation="233" maxMicrosecondsPerInvocation="4844" standardDeviationMicrosecondsPerInvocation="406"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref$CheckCallSitesAndReturnInstructions" totalMilliseconds="42" invocations="1283" avgMicrosecondsPerInvocation="32" maxMicrosecondsPerInvocation="1583" standardDeviationMicrosecondsPerInvocation="70"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindUselessObjects" totalMilliseconds="40" invocations="181" avgMicrosecondsPerInvocation="224" maxMicrosecondsPerInvocation="4145" standardDeviationMicrosecondsPerInvocation="459"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPublicAttributes" totalMilliseconds="40" invocations="181" avgMicrosecondsPerInvocation="222" maxMicrosecondsPerInvocation="3462" standardDeviationMicrosecondsPerInvocation="402"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.RuntimeExceptionCapture" totalMilliseconds="39" invocations="181" avgMicrosecondsPerInvocation="218" maxMicrosecondsPerInvocation="3595" standardDeviationMicrosecondsPerInvocation="438"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindBadForLoop" totalMilliseconds="38" invocations="181" avgMicrosecondsPerInvocation="212" maxMicrosecondsPerInvocation="17026" standardDeviationMicrosecondsPerInvocation="1266"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindHEmismatch" totalMilliseconds="37" invocations="181" avgMicrosecondsPerInvocation="208" maxMicrosecondsPerInvocation="2101" standardDeviationMicrosecondsPerInvocation="316"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.MethodReturnCheck" totalMilliseconds="37" invocations="181" avgMicrosecondsPerInvocation="207" maxMicrosecondsPerInvocation="2554" standardDeviationMicrosecondsPerInvocation="334"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindDeadLocalStores" totalMilliseconds="37" invocations="181" avgMicrosecondsPerInvocation="205" maxMicrosecondsPerInvocation="3633" standardDeviationMicrosecondsPerInvocation="398"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison" totalMilliseconds="37" invocations="181" avgMicrosecondsPerInvocation="205" maxMicrosecondsPerInvocation="2785" standardDeviationMicrosecondsPerInvocation="316"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.DefaultEncodingDetector" totalMilliseconds="36" invocations="181" avgMicrosecondsPerInvocation="201" maxMicrosecondsPerInvocation="3064" standardDeviationMicrosecondsPerInvocation="406"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.cookie.CookieReadDetector" totalMilliseconds="35" invocations="181" avgMicrosecondsPerInvocation="196" maxMicrosecondsPerInvocation="15352" standardDeviationMicrosecondsPerInvocation="1142"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteSuppressedWarnings" totalMilliseconds="35" invocations="817" avgMicrosecondsPerInvocation="42" maxMicrosecondsPerInvocation="2097" standardDeviationMicrosecondsPerInvocation="115"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="33" invocations="817" avgMicrosecondsPerInvocation="40" maxMicrosecondsPerInvocation="7545" standardDeviationMicrosecondsPerInvocation="355"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.SwitchFallthrough" totalMilliseconds="32" invocations="181" avgMicrosecondsPerInvocation="180" maxMicrosecondsPerInvocation="1986" standardDeviationMicrosecondsPerInvocation="267"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref" totalMilliseconds="32" invocations="181" avgMicrosecondsPerInvocation="178" maxMicrosecondsPerInvocation="1657" standardDeviationMicrosecondsPerInvocation="202"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.injection.beans.BeanInjectionDetector" totalMilliseconds="31" invocations="181" avgMicrosecondsPerInvocation="175" maxMicrosecondsPerInvocation="16708" standardDeviationMicrosecondsPerInvocation="1239"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.file.PathTraversalDetector" totalMilliseconds="31" invocations="181" avgMicrosecondsPerInvocation="172" maxMicrosecondsPerInvocation="1436" standardDeviationMicrosecondsPerInvocation="223"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPuzzlers" totalMilliseconds="30" invocations="181" avgMicrosecondsPerInvocation="170" maxMicrosecondsPerInvocation="2054" standardDeviationMicrosecondsPerInvocation="258"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.MultipleInstantiationsOfSingletons" totalMilliseconds="30" invocations="181" avgMicrosecondsPerInvocation="168" maxMicrosecondsPerInvocation="1829" standardDeviationMicrosecondsPerInvocation="220"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOverridableMethodCall" totalMilliseconds="30" invocations="181" avgMicrosecondsPerInvocation="168" maxMicrosecondsPerInvocation="1744" standardDeviationMicrosecondsPerInvocation="264"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.RepeatedConditionals" totalMilliseconds="30" invocations="181" avgMicrosecondsPerInvocation="167" maxMicrosecondsPerInvocation="4591" standardDeviationMicrosecondsPerInvocation="399"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindBadCast2" totalMilliseconds="30" invocations="181" avgMicrosecondsPerInvocation="166" maxMicrosecondsPerInvocation="3651" standardDeviationMicrosecondsPerInvocation="426"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReadReturnShouldBeChecked" totalMilliseconds="29" invocations="181" avgMicrosecondsPerInvocation="161" maxMicrosecondsPerInvocation="1811" standardDeviationMicrosecondsPerInvocation="233"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.PredictableRandomDetector" totalMilliseconds="28" invocations="181" avgMicrosecondsPerInvocation="157" maxMicrosecondsPerInvocation="1704" standardDeviationMicrosecondsPerInvocation="219"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindSelfComparison" totalMilliseconds="28" invocations="181" avgMicrosecondsPerInvocation="154" maxMicrosecondsPerInvocation="2000" standardDeviationMicrosecondsPerInvocation="244"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindPotentialSecurityCheckBasedOnUntrustedSource" totalMilliseconds="27" invocations="181" avgMicrosecondsPerInvocation="150" maxMicrosecondsPerInvocation="2367" standardDeviationMicrosecondsPerInvocation="272"/>
+      <ClassProfile name="com.h3xstream.findsecbugs.WeakFilenameUtilsMethodDetector" totalMilliseconds="27" invocations="181" avgMicrosecondsPerInvocation="150" maxMicrosecondsPerInvocation="1648" standardDeviationMicrosecondsPerInvocation="204"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CrossSiteScripting" totalMilliseconds="27" invocations="181" avgMicrosecondsPerInvocation="149" maxMicrosecondsPerInvocation="3346" standardDeviationMicrosecondsPerInvocation="312"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.IncompatMask" totalMilliseconds="26" invocations="181" avgMicrosecondsPerInvocation="143" maxMicrosecondsPerInvocation="1591" standardDeviationMicrosecondsPerInvocation="217"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ThrowingExceptions" totalMilliseconds="25" invocations="181" avgMicrosecondsPerInvocation="142" maxMicrosecondsPerInvocation="1686" standardDeviationMicrosecondsPerInvocation="239"/>
     </FindBugsProfile>
   </FindBugsSummary>
   <ClassFeatures></ClassFeatures>
