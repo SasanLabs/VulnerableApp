@@ -67,7 +67,7 @@ else
 fi
 
 if ! sudo docker compose --env-file .env -f ../../docker-compose.prod.yml pull; then
-    log "WARNING: Could not download the latest images. Continuing with the images already on this machine."
+    log "Pull failed. Trying to start with locally available images."
 fi
 
 sudo docker compose --env-file .env -f ../../docker-compose.prod.yml up -d
