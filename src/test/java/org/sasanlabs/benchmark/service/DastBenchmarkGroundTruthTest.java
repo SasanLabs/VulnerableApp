@@ -38,7 +38,7 @@ class DastBenchmarkGroundTruthTest {
 
     @Autowired private RestTemplate benchmarkRestTemplate;
 
-    @Autowired private DastBenchmarkStrategy strategy;
+    @Autowired private BenchmarkService benchmark;
 
     @Value("${benchmark.dast.ground-truth.url}")
     private String groundTruthUrl;
@@ -55,7 +55,7 @@ class DastBenchmarkGroundTruthTest {
         server.expect(requestTo(groundTruthUrl))
                 .andRespond(withSuccess(groundTruth, MediaType.APPLICATION_JSON));
 
-        BenchmarkResult result = strategy.compare(new ScannerFindings("test", List.of()));
+        BenchmarkResult result = benchmark.compare(new ScannerFindings("test", List.of()));
 
         server.verify();
         assertThat(result.getTotalExpected()).isPositive();

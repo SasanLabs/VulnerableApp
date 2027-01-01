@@ -5,17 +5,9 @@
 
 package org.sasanlabs.benchmark.service;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonToken;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.cfg.CoercionAction;
-import com.fasterxml.jackson.databind.cfg.CoercionInputShape;
-import com.fasterxml.jackson.databind.module.SimpleModule;
-import com.fasterxml.jackson.databind.type.LogicalType;
+import com.fasterxml.jackson.databind.type.TypeFactory;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -29,7 +21,6 @@ import org.sasanlabs.benchmark.model.DastVulnerability;
 import org.sasanlabs.benchmark.model.ExpectedIssue;
 import org.sasanlabs.benchmark.model.SastGroundTruthEntry;
 import org.sasanlabs.benchmark.model.ScanType;
-import org.sasanlabs.internal.utility.Protocol;
 import org.sasanlabs.internal.utility.Variant;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -39,8 +30,6 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class BenchmarkGroundTruthProvider {
     private static final Logger LOGGER = LogManager.getLogger(BenchmarkGroundTruthProvider.class);
-    private static final String JSON_ARRAY_PREFIX = "[";
-    private static final String JSON_OBJECT_PREFIX = "{";
 
     private final RestTemplate restTemplate;
     private final IExpectedIssuesProvider localIssues;
@@ -48,6 +37,7 @@ public class BenchmarkGroundTruthProvider {
     private final String dastUrl;
     private final String localDastUrl;
     private final String sastUrl;
+    private final boolean multiApplication;
     private final String applicationName;
 
     public BenchmarkGroundTruthProvider(
@@ -59,106 +49,54 @@ public class BenchmarkGroundTruthProvider {
                             "${benchmark.dast.ground-truth.fallback-url:http://localhost:${server.port:9090}${server.servlet.context-path:/VulnerableApp}/scanner/dast}")
                     String localDastUrl,
             @Value("${benchmark.sast.ground-truth.url:}") String sastUrl,
+            @Value("${benchmark.multi-application:false}") boolean multiApplication,
             @Value("${benchmark.application-name:VulnerableApp}") String applicationName) {
         this.restTemplate = restTemplate;
         this.localIssues = localIssues;
-        this.objectMapper = strictMapper(objectMapper);
+        this.objectMapper = objectMapper;
         this.dastUrl = dastUrl;
         this.localDastUrl = localDastUrl;
         this.sastUrl = sastUrl;
+        this.multiApplication = multiApplication;
         this.applicationName = applicationName;
     }
 
-    private static ObjectMapper strictMapper(ObjectMapper base) {
-        ObjectMapper mapper = base.copy();
-        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-        mapper.configure(DeserializationFeature.FAIL_ON_NUMBERS_FOR_ENUMS, true);
-        mapper.configure(DeserializationFeature.ACCEPT_FLOAT_AS_INT, false);
-        mapper.configure(DeserializationFeature.FAIL_ON_TRAILING_TOKENS, true);
-        mapper.coercionConfigFor(LogicalType.Integer)
-                .setCoercion(CoercionInputShape.String, CoercionAction.Fail)
-                .setCoercion(CoercionInputShape.Float, CoercionAction.Fail)
-                .setCoercion(CoercionInputShape.Boolean, CoercionAction.Fail);
-        mapper.coercionConfigFor(LogicalType.Textual)
-                .setCoercion(CoercionInputShape.Integer, CoercionAction.Fail)
-                .setCoercion(CoercionInputShape.Float, CoercionAction.Fail)
-                .setCoercion(CoercionInputShape.Boolean, CoercionAction.Fail);
-        mapper.coercionConfigFor(LogicalType.Enum)
-                .setCoercion(CoercionInputShape.Integer, CoercionAction.Fail)
-                .setCoercion(CoercionInputShape.Float, CoercionAction.Fail)
-                .setCoercion(CoercionInputShape.Boolean, CoercionAction.Fail)
-                .setCoercion(CoercionInputShape.EmptyString, CoercionAction.Fail);
-        SimpleModule strictEnums = new SimpleModule();
-        strictEnums.addDeserializer(Variant.class, exactEnumDeserializer(Variant.class));
-        strictEnums.addDeserializer(Protocol.class, exactEnumDeserializer(Protocol.class));
-        mapper.registerModule(strictEnums);
-        return mapper;
-    }
-
-    private static <E extends Enum<E>> JsonDeserializer<E> exactEnumDeserializer(
-            Class<E> enumType) {
-        return new JsonDeserializer<>() {
-            @Override
-            public E deserialize(JsonParser parser, DeserializationContext context)
-                    throws IOException {
-                if (parser.currentToken() != JsonToken.VALUE_STRING) {
-                    return context.reportInputMismatch(
-                            enumType,
-                            "Expected exact enum string for %s",
-                            enumType.getSimpleName());
+    Map<String, List<DastGroundTruthEntry>> loadDast() throws IOException {
+        if (dastUrl != null && !dastUrl.isBlank()) {
+            try {
+                return fetch(
+                        dastUrl,
+                        multiApplication,
+                        DastGroundTruthEntry.class,
+                        BenchmarkGroundTruthProvider::validateDastRows);
+            } catch (IOException failure) {
+                if (dastUrl.equals(localDastUrl)) {
+                    throw failure;
                 }
-                String raw = parser.getText();
-                try {
-                    return Enum.valueOf(enumType, raw);
-                } catch (IllegalArgumentException unknown) {
-                    throw context.weirdStringException(raw, enumType, "Invalid enum value");
-                }
+                logFallback(ScanType.DAST, dastUrl, failure);
             }
-        };
-    }
-
-    GroundTruth<DastGroundTruthEntry> loadDast() throws IOException {
-        if (dastUrl == null || dastUrl.isBlank()) {
-            return fetch(
-                    localDastUrl,
-                    ScanType.DAST,
-                    DastGroundTruthEntry.class,
-                    BenchmarkGroundTruthProvider::validateDastRows);
         }
-        try {
-            return fetch(
-                    dastUrl,
-                    ScanType.DAST,
-                    DastGroundTruthEntry.class,
-                    BenchmarkGroundTruthProvider::validateDastRows);
-        } catch (IOException failure) {
-            logFallback(ScanType.DAST, dastUrl, failure);
-            if (dastUrl.equals(localDastUrl)) {
-                throw failure;
-            }
-            return fetch(
-                    localDastUrl,
-                    ScanType.DAST,
-                    DastGroundTruthEntry.class,
-                    BenchmarkGroundTruthProvider::validateDastRows);
-        }
+        return fetch(
+                localDastUrl,
+                false,
+                DastGroundTruthEntry.class,
+                BenchmarkGroundTruthProvider::validateDastRows);
     }
 
     /** SAST rows stay {@link ExpectedIssue}s so their {@code lineCount} reaches the matcher. */
-    GroundTruth<ExpectedIssue> loadSast() throws IOException {
-        if (sastUrl == null || sastUrl.isBlank()) {
-            return localSast();
+    Map<String, List<ExpectedIssue>> loadSast() throws IOException {
+        if (sastUrl != null && !sastUrl.isBlank()) {
+            try {
+                return fetch(
+                        sastUrl,
+                        multiApplication,
+                        SastGroundTruthEntry.class,
+                        BenchmarkGroundTruthProvider::toExpectedIssues);
+            } catch (IOException failure) {
+                logFallback(ScanType.SAST, sastUrl, failure);
+            }
         }
-        try {
-            return fetch(
-                    sastUrl,
-                    ScanType.SAST,
-                    SastGroundTruthEntry.class,
-                    BenchmarkGroundTruthProvider::toExpectedIssues);
-        } catch (IOException failure) {
-            logFallback(ScanType.SAST, sastUrl, failure);
-            return localSast();
-        }
+        return Map.of(applicationName, localIssues.getExpectedIssues());
     }
 
     private static void logFallback(ScanType type, String url, IOException failure) {
@@ -169,57 +107,43 @@ public class BenchmarkGroundTruthProvider {
                 failure);
     }
 
-    private GroundTruth<ExpectedIssue> localSast() throws IOException {
-        return new GroundTruth<>(
-                Collections.singletonMap(applicationName, localIssues.getExpectedIssues()),
-                applicationName);
-    }
-
-    private <D, T> GroundTruth<T> fetch(
-            String url, ScanType type, Class<D> dtoClass, RowConverter<D, T> converter)
+    /** Several applications answer with an object keyed by application, one with its array. */
+    private <D, T> Map<String, List<T>> fetch(
+            String url, boolean keyedByApplication, Class<D> rowClass, RowConverter<D, T> converter)
             throws IOException {
-        final String rawBody;
+        String body;
         try {
-            rawBody = restTemplate.getForObject(url, String.class);
+            body = restTemplate.getForObject(url, String.class);
         } catch (RuntimeException failure) {
             // A bad URL, header or redirect can throw more than RestClientException.
-            throw new IOException("Failed to fetch " + type + " ground truth from " + url, failure);
+            throw new IOException("Failed to fetch ground truth from " + url, failure);
         }
-        String trimmed = rawBody == null ? "" : rawBody.trim();
-        JavaType listType =
-                objectMapper.getTypeFactory().constructCollectionType(List.class, dtoClass);
-        Map<String, List<T>> apps = new LinkedHashMap<>();
-        boolean standaloneArray;
-        if (trimmed.startsWith(JSON_ARRAY_PREFIX)) {
-            standaloneArray = true;
-            List<D> entries = objectMapper.readValue(trimmed, listType);
-            apps.put(applicationName, converter.convert(entries));
-        } else if (trimmed.startsWith(JSON_OBJECT_PREFIX)) {
-            standaloneArray = false;
-            JavaType keyType = objectMapper.getTypeFactory().constructType(String.class);
-            JavaType mapType =
-                    objectMapper
-                            .getTypeFactory()
-                            .constructMapType(LinkedHashMap.class, keyType, listType);
-            Map<String, List<D>> decoded = objectMapper.readValue(trimmed, mapType);
-            for (Map.Entry<String, List<D>> app : decoded.entrySet()) {
-                if (app.getKey() == null || app.getKey().isBlank()) {
-                    throw new IOException("Ground truth application name is empty");
-                }
-                if (app.getValue() == null) {
-                    throw new IOException("Ground truth for each application must be an array");
-                }
-                apps.put(app.getKey(), converter.convert(app.getValue()));
-            }
+        if (body == null) {
+            throw new IOException("Empty ground truth response from " + url);
+        }
+        TypeFactory types = objectMapper.getTypeFactory();
+        JavaType rows = types.constructCollectionType(List.class, rowClass);
+        Map<String, List<D>> rowsByApplication;
+        if (keyedByApplication) {
+            JavaType name = types.constructType(String.class);
+            rowsByApplication =
+                    objectMapper.readValue(
+                            body, types.constructMapType(LinkedHashMap.class, name, rows));
         } else {
-            throw new IOException(
-                    "Expected an array or application-keyed ground truth object from " + url);
+            rowsByApplication =
+                    Collections.singletonMap(applicationName, objectMapper.readValue(body, rows));
         }
-        if (apps.isEmpty()) {
-            throw new IOException(
-                    "Facade returned no applications; local ground truth is required");
+        if (rowsByApplication == null || rowsByApplication.isEmpty()) {
+            throw new IOException("No applications in the ground truth from " + url);
         }
-        return new GroundTruth<>(apps, standaloneArray ? applicationName : null);
+        Map<String, List<T>> groundTruth = new LinkedHashMap<>();
+        for (Map.Entry<String, List<D>> app : rowsByApplication.entrySet()) {
+            if (app.getKey().isBlank() || app.getValue() == null) {
+                throw new IOException("Each application needs a name and an array of rows");
+            }
+            groundTruth.put(app.getKey(), converter.convert(app.getValue()));
+        }
+        return groundTruth;
     }
 
     private interface RowConverter<D, T> {
@@ -312,16 +236,6 @@ public class BenchmarkGroundTruthProvider {
             if (id == null) {
                 throw new IOException("DAST ground truth " + fieldName + " cannot contain null");
             }
-        }
-    }
-
-    static class GroundTruth<T> {
-        final Map<String, List<T>> applications;
-        final String standaloneApplication;
-
-        GroundTruth(Map<String, List<T>> applications, String standaloneApplication) {
-            this.applications = applications;
-            this.standaloneApplication = standaloneApplication;
         }
     }
 }

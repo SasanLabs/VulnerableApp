@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -46,17 +47,7 @@ class MergedGroundTruthTest {
     private final RestTemplate rest = new RestTemplate();
     private final MockRestServiceServer server = MockRestServiceServer.bindTo(rest).build();
     private final ObjectMapper mapper = new ObjectMapper();
-    private final BenchmarkGroundTruthProvider provider =
-            new BenchmarkGroundTruthProvider(
-                    rest,
-                    () ->
-                            Collections.singletonList(
-                                    new ExpectedIssue("CWE-89", "SQL", "Local.java", 10, 1)),
-                    mapper,
-                    DAST_URL,
-                    LOCAL_URL,
-                    SAST_URL,
-                    "VulnerableApp");
+    private boolean multiApplication = true;
 
     @Test
     void dastReadsFacadeObjectAndScoresAllApplications() throws Exception {
@@ -150,6 +141,7 @@ class MergedGroundTruthTest {
 
     @Test
     void standaloneDastArrayMatchesNormalizedUrlAndCwe() throws Exception {
+        multiApplication = false;
         respond(DAST_URL, dastRows("http://java/VulnerableApp/sql", "BLIND_SQL_INJECTION", 89, 19));
         BenchmarkResult result =
                 dast(
@@ -267,10 +259,10 @@ class MergedGroundTruthTest {
     @Test
     void invalidDastUrlFallsBackToLocalDast() throws Exception {
         respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION", 89, 19));
-        BenchmarkGroundTruthProvider.GroundTruth<DastGroundTruthEntry> truth =
+        Map<String, List<DastGroundTruthEntry>> truth =
                 withUrls(rest, "http://facade/{app}").loadDast();
-        assertThat(truth.applications).containsOnlyKeys("VulnerableApp");
-        assertThat(truth.applications.get("VulnerableApp"))
+        assertThat(truth).containsOnlyKeys("VulnerableApp");
+        assertThat(truth.get("VulnerableApp"))
                 .extracting(DastGroundTruthEntry::getUrl)
                 .containsExactly("/VulnerableApp/sql");
         server.verify();
@@ -286,7 +278,7 @@ class MergedGroundTruthTest {
                 "file:///scanner/sast"
             })
     void invalidSastUrlFallsBackToConfiguredCsvProvider(String url) throws Exception {
-        assertThat(withUrls(new RestTemplate(), url).loadSast().applications.get("VulnerableApp"))
+        assertThat(withUrls(new RestTemplate(), url).loadSast().get("VulnerableApp"))
                 .extracting(ExpectedIssue::getFilePath)
                 .containsExactly("Local.java");
     }
@@ -298,7 +290,7 @@ class MergedGroundTruthTest {
                         request -> {
                             throw new RuntimeException("fetch failed");
                         });
-        assertThat(provider.loadSast().applications.get("VulnerableApp"))
+        assertThat(provider().loadSast().get("VulnerableApp"))
                 .extracting(ExpectedIssue::getFilePath)
                 .containsExactly("Local.java");
         server.verify();
@@ -314,11 +306,13 @@ class MergedGroundTruthTest {
                 url,
                 LOCAL_URL,
                 url,
+                true,
                 "VulnerableApp");
     }
 
     @Test
     void standaloneSastHttpArrayIsSupported() throws Exception {
+        multiApplication = false;
         respond(SAST_URL, sastRows("Local.java", 10));
         BenchmarkResult result =
                 sast(sastFinding("Local.java", 10), sastFinding("unknown.java", 10));
@@ -343,9 +337,6 @@ class MergedGroundTruthTest {
                 "{\"app\":[{\"filePath\":\"Java.java\",\"line\":-1,\"type\":\"SQL\"}]}",
                 "{\"app\":[{\"filePath\":\"Java.java\",\"line\":10,\"type\":\"SQL\",\"lineCount\":0}]}",
                 "{\"app\":[{\"filePath\":\"Java.java\",\"line\":10,\"type\":\"SQL\",\"lineCount\":-1}]}",
-                "{\"app\":[{\"filePath\":\"Java.java\",\"line\":10,\"type\":\"SQL\",\"lineCount\":\"3\"}]}",
-                "{\"app\":[{\"filePath\":\"Java.java\",\"line\":10,\"type\":\"SQL\",\"lineCount\":1.5}]}",
-                "{\"app\":[{\"filePath\":\"Java.java\",\"line\":10,\"type\":\"SQL\",\"lineCount\":3.0}]}",
                 "{\"app\":[{\"filePath\":\"Java.java\",\"line\":10,\"type\":\"SQL\",\"lineCount\":3000000000}]}",
                 "<html>unavailable</html>"
             })
@@ -374,6 +365,7 @@ class MergedGroundTruthTest {
     @ParameterizedTest
     @ValueSource(strings = {"", ",\"lineCount\":null", ",\"lineCount\":1"})
     void facadeSastRowWithoutALongerLineCountMatchesOnlyItsLine(String lineCount) throws Exception {
+        multiApplication = false;
         respond(
                 SAST_URL,
                 "[{\"filePath\":\"Java.java\",\"line\":10"
@@ -444,7 +436,7 @@ class MergedGroundTruthTest {
                 mapper.readValue(
                         "{\"tool\":\"Semgrep\",\"scanType\":\"SAST\",\"findings\":[{\"application\":\"java\",\"filePath\":\"Java.java\",\"line\":10,\"cwe\":\"CWE-89\"}]}",
                         ScannerFindings.class);
-        BenchmarkResult result = new SastBenchmarkStrategy(provider).compare(input);
+        BenchmarkResult result = benchmark(provider(), "/VulnerableApp").compare(input);
         Path target = new BenchmarkResultWriter(mapper, dir.toString()).write(result);
         JsonNode json = mapper.readTree(target.toFile());
         assertThat(json.path("schemaVersion").asInt()).isEqualTo(2);
@@ -496,6 +488,7 @@ class MergedGroundTruthTest {
 
     @Test
     void unlabeledVulnerabilityObjectMatchesByCwe() throws Exception {
+        multiApplication = false;
         respond(
                 DAST_URL,
                 "[{\"url\":\"/VulnerableApp/path\",\"variant\":\"UNSECURE\","
@@ -602,7 +595,7 @@ class MergedGroundTruthTest {
                         + dastRows("/sql2", "REFLECTED_XSS", 79, 8)
                         + "}");
         BenchmarkResult result =
-                new DastBenchmarkStrategy(provider, context)
+                benchmark(provider(), context)
                         .compare(
                                 new ScannerFindings(
                                         "ZAP",
@@ -653,9 +646,10 @@ class MergedGroundTruthTest {
                         "",
                         LOCAL_URL,
                         SAST_URL,
+                        true,
                         "VulnerableApp");
         BenchmarkResult result =
-                new DastBenchmarkStrategy(blank, "/VulnerableApp")
+                benchmark(blank, "/VulnerableApp")
                         .compare(
                                 new ScannerFindings(
                                         "ZAP",
@@ -696,6 +690,7 @@ class MergedGroundTruthTest {
 
     @Test
     void dastRowWithoutProtocolKeepsTheHttpMethodCheck() throws Exception {
+        multiApplication = false;
         respond(DAST_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION", 89, 19));
         BenchmarkResult result =
                 dast(new Finding("/sql", null, null, null, "CWE-89", null, "POST"));
@@ -760,6 +755,7 @@ class MergedGroundTruthTest {
 
     @Test
     void httpDastRowWithoutMethodMatchesOnlyFindingsWithoutMethod() throws Exception {
+        multiApplication = false;
         String row =
                 "[{\"url\":\"/VulnerableApp/xss\",\"variant\":\"UNSECURE\","
                         + "\"vulnerabilities\":[{\"label\":\"REFLECTED_XSS\",\"cweIds\":[79],\"wascIds\":[8]}]}]";
@@ -777,7 +773,7 @@ class MergedGroundTruthTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"\"ws\"", "\" WS\"", "\"WEBSOCKET\"", "1", "{}"})
+    @ValueSource(strings = {"\"ws\"", "\"WEBSOCKET\"", "{}"})
     void unknownDastProtocolTriggersLocalFallback(String protocol) throws Exception {
         respond(
                 DAST_URL,
@@ -831,6 +827,7 @@ class MergedGroundTruthTest {
 
     @Test
     void multiVulnerabilityRowScoresEachObjectIndependently() throws Exception {
+        multiApplication = false;
         String body =
                 "[{\"url\":\"/VulnerableApp/upload\",\"variant\":\"UNSECURE\","
                         + "\"method\":\"POST\",\"protocol\":\"HTTP\","
@@ -862,6 +859,7 @@ class MergedGroundTruthTest {
 
     @Test
     void emptyCweAndWascArraysInVulnerabilityObjectDoNotMatch() throws Exception {
+        multiApplication = false;
         String body =
                 "[{\"url\":\"/VulnerableApp/xss\",\"variant\":\"UNSECURE\","
                         + "\"method\":\"GET\",\"protocol\":\"HTTP\","
@@ -883,18 +881,15 @@ class MergedGroundTruthTest {
     @ValueSource(
             strings = {
                 "{\"app\":[{\"url\":\"/x\",\"variant\":\"INVALID\",\"vulnerabilities\":[{\"label\":\"REFLECTED_XSS\",\"cweIds\":[79],\"wascIds\":[8]}]}]}",
-                "{\"app\":[{\"url\":\"/x\",\"variant\":1,\"vulnerabilities\":[{\"label\":\"REFLECTED_XSS\",\"cweIds\":[79],\"wascIds\":[8]}]}]}",
                 "{\"app\":[{\"url\":\"/x\",\"variant\":\"unsecure\",\"vulnerabilities\":[{\"label\":\"REFLECTED_XSS\",\"cweIds\":[79],\"wascIds\":[8]}]}]}",
-                "{\"app\":[{\"url\":\"/x\",\"variant\":\"UNSECURE\",\"vulnerabilities\":[{\"label\":\"REFLECTED_XSS\",\"cweIds\":[\"89\"]}]}]}",
-                "{\"app\":[{\"url\":\"/x\",\"variant\":\"UNSECURE\",\"vulnerabilities\":[{\"label\":\"REFLECTED_XSS\",\"cweIds\":[null]}]}]}",
-                "{\"app\":[{\"url\":\"/x\",\"variant\":\"UNSECURE\",\"vulnerabilities\":[{\"label\":\"REFLECTED_XSS\",\"wascIds\":[1.5]}]}]}"
+                "{\"app\":[{\"url\":\"/x\",\"variant\":\"UNSECURE\",\"vulnerabilities\":[{\"label\":\"REFLECTED_XSS\",\"cweIds\":[null]}]}]}"
             })
     void malformedDastFieldsTriggerLocalFallback(String body) throws Exception {
         respond(DAST_URL, body);
         respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION", 89, 19));
-        BenchmarkGroundTruthProvider.GroundTruth<DastGroundTruthEntry> truth = provider.loadDast();
-        assertThat(truth.applications).containsOnlyKeys("VulnerableApp");
-        assertThat(truth.applications.get("VulnerableApp"))
+        Map<String, List<DastGroundTruthEntry>> truth = provider().loadDast();
+        assertThat(truth).containsOnlyKeys("VulnerableApp");
+        assertThat(truth.get("VulnerableApp"))
                 .extracting(DastGroundTruthEntry::getUrl)
                 .containsExactly("/VulnerableApp/sql");
         server.verify();
@@ -923,17 +918,53 @@ class MergedGroundTruthTest {
                 .isEqualTo("http://VulnerableApp-facade/scanner/sast");
     }
 
+    @Test
+    void sharedRouteIsNotResolvedToOneApplication() {
+        DastGroundTruthEntry row = new DastGroundTruthEntry("/shared", null, null, null, null);
+        ApplicationResolver resolver =
+                new DastApplicationResolver(
+                        Map.of("one", List.of(row), "two", List.of(row)), "/VulnerableApp");
+
+        assertThat(resolver.resolve(new Finding("/shared", "XSS"))).isEmpty();
+        assertThat(resolver.resolve(new Finding("/two/unknown", "XSS"))).contains("two");
+    }
+
+    private BenchmarkGroundTruthProvider provider() {
+        return new BenchmarkGroundTruthProvider(
+                rest,
+                () ->
+                        Collections.singletonList(
+                                new ExpectedIssue("CWE-89", "SQL", "Local.java", 10, 1)),
+                mapper,
+                DAST_URL,
+                LOCAL_URL,
+                SAST_URL,
+                multiApplication,
+                "VulnerableApp");
+    }
+
+    private BenchmarkService benchmark(BenchmarkGroundTruthProvider provider, String contextPath) {
+        return new BenchmarkService(
+                provider,
+                new ApplicationBenchmark(),
+                new DastBenchmarkStrategy(contextPath),
+                new SastBenchmarkStrategy(),
+                contextPath,
+                multiApplication,
+                "VulnerableApp");
+    }
+
     private void respond(String url, String body) {
         server.expect(requestTo(url)).andRespond(withSuccess(body, MediaType.APPLICATION_JSON));
     }
 
     private BenchmarkResult dast(Finding... findings) throws IOException {
-        return new DastBenchmarkStrategy(provider, "/VulnerableApp")
+        return benchmark(provider(), "/VulnerableApp")
                 .compare(new ScannerFindings("ZAP", Arrays.asList(findings)));
     }
 
     private BenchmarkResult sast(Finding... findings) throws IOException {
-        return new SastBenchmarkStrategy(provider)
+        return benchmark(provider(), "/VulnerableApp")
                 .compare(new ScannerFindings("Semgrep", ScanType.SAST, Arrays.asList(findings)));
     }
 

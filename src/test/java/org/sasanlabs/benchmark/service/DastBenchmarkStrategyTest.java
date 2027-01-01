@@ -41,14 +41,14 @@ class DastBenchmarkStrategyTest {
     private RestTemplate restTemplate;
     private MockRestServiceServer server;
 
-    private DastBenchmarkStrategy strategy;
+    private BenchmarkService benchmark;
 
     @BeforeEach
     void setUp() {
         restTemplate = new RestTemplate();
         server = MockRestServiceServer.bindTo(restTemplate).build();
-        strategy =
-                new DastBenchmarkStrategy(
+        benchmark =
+                new BenchmarkService(
                         new BenchmarkGroundTruthProvider(
                                 restTemplate,
                                 () -> Collections.emptyList(),
@@ -56,8 +56,14 @@ class DastBenchmarkStrategyTest {
                                 GROUND_TRUTH_URL,
                                 GROUND_TRUTH_URL,
                                 "",
+                                false,
                                 "VulnerableApp"),
-                        CONTEXT_PATH);
+                        new ApplicationBenchmark(),
+                        new DastBenchmarkStrategy(CONTEXT_PATH),
+                        new SastBenchmarkStrategy(),
+                        CONTEXT_PATH,
+                        false,
+                        "VulnerableApp");
     }
 
     private void stubGroundTruth(ScannerResponseBean... beans) throws Exception {
@@ -79,7 +85,7 @@ class DastBenchmarkStrategyTest {
                         VulnerabilityType.REFLECTED_XSS));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 new Finding("/SQLInjection/LEVEL_1", null, null, null, "CWE-89"),
@@ -104,7 +110,7 @@ class DastBenchmarkStrategyTest {
                         "http://localhost:9090/VulnerableApp/XSS/LEVEL_1",
                         VulnerabilityType.REFLECTED_XSS));
 
-        BenchmarkResult result = strategy.compare(input("ZAP"));
+        BenchmarkResult result = benchmark.compare(input("ZAP"));
 
         assertThat(result.getCoverage()).isEqualTo(0.0);
         assertThat(result.getTotalExpected()).isEqualTo(2);
@@ -132,7 +138,7 @@ class DastBenchmarkStrategyTest {
                         VulnerabilityType.COMMAND_INJECTION));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 new Finding("/SQLInjection/LEVEL_1", null, null, null, "CWE-89"),
@@ -166,7 +172,7 @@ class DastBenchmarkStrategyTest {
                         VulnerabilityType.BLIND_SQL_INJECTION));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 new Finding("/SQLInjection/LEVEL_2", null, null, null, "CWE-89")));
@@ -188,7 +194,7 @@ class DastBenchmarkStrategyTest {
                         VulnerabilityType.BLIND_SQL_INJECTION));
 
         BenchmarkResult result =
-                strategy.compare(new ScannerFindings("ZAP", Collections.emptyList()));
+                benchmark.compare(new ScannerFindings("ZAP", Collections.emptyList()));
 
         assertThat(result.getTotalExpected()).isEqualTo(1);
         assertThat(result.getDetected()).isZero();
@@ -202,7 +208,7 @@ class DastBenchmarkStrategyTest {
         stubGroundTruth();
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 new Finding("/SQLInjection/LEVEL_1", null, null, null, "CWE-89")));
@@ -215,19 +221,19 @@ class DastBenchmarkStrategyTest {
     }
 
     @Test
-    void typeOnlyFindingWithoutIds_isUnmatched() throws Exception {
+    void labelOnlyFinding_isDetected() throws Exception {
         stubGroundTruth(
                 unsecure(
                         "http://localhost:9090/VulnerableApp/SQLInjection/LEVEL_1",
                         VulnerabilityType.BLIND_SQL_INJECTION));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input("ZAP", new Finding("/SQLInjection/LEVEL_1", "BLIND_SQL_INJECTION")));
 
-        assertThat(result.getDetected()).isZero();
-        assertThat(result.getMissed()).isEqualTo(1);
-        assertThat(result.getUnmatched()).isEqualTo(1);
+        assertThat(result.getDetected()).isEqualTo(1);
+        assertThat(result.getMissed()).isZero();
+        assertThat(result.getUnmatched()).isZero();
     }
 
     @Test
@@ -245,7 +251,7 @@ class DastBenchmarkStrategyTest {
                         null,
                         "CWE-89");
 
-        BenchmarkResult result = strategy.compare(input("ZAP", scannerFinding));
+        BenchmarkResult result = benchmark.compare(input("ZAP", scannerFinding));
 
         assertThat(result.getDetected()).isEqualTo(1);
         assertThat(result.getMissed()).isZero();
@@ -261,7 +267,7 @@ class DastBenchmarkStrategyTest {
 
         Finding scannerFinding = new Finding("/XSS/LEVEL_1", null, null, null, "79");
 
-        BenchmarkResult result = strategy.compare(input("ZAP", scannerFinding));
+        BenchmarkResult result = benchmark.compare(input("ZAP", scannerFinding));
 
         assertThat(result.getDetected()).isEqualTo(1);
         assertThat(result.getUnmatched()).isZero();
@@ -277,7 +283,7 @@ class DastBenchmarkStrategyTest {
         Finding scannerFinding =
                 new Finding("/PathTraversal/LEVEL_1", null, null, null, null, "33");
 
-        BenchmarkResult result = strategy.compare(input("ZAP", scannerFinding));
+        BenchmarkResult result = benchmark.compare(input("ZAP", scannerFinding));
 
         assertThat(result.getDetected()).isEqualTo(1);
         assertThat(result.getUnmatched()).isZero();
@@ -285,7 +291,7 @@ class DastBenchmarkStrategyTest {
 
     @ParameterizedTest
     @EnumSource(Protocol.class)
-    void nonPositiveGroundTruthIds_doNotMatchFindings(Protocol protocol) throws Exception {
+    void vulnerabilityWithoutPositiveIds_matchesOnlyByLabel(Protocol protocol) throws Exception {
         stubGroundTruth(
                 new ScannerResponseBean(
                         "/sample",
@@ -295,37 +301,32 @@ class DastBenchmarkStrategyTest {
                         List.of(VulnerabilityType.SAMPLE_VULNERABILITY)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 new Finding("/sample", null, null, null, "CWE-1"),
-                                new Finding("/sample", null, null, null, null, "1")));
+                                new Finding("/sample", null, null, null, null, "1"),
+                                new Finding("/sample", "sample_vulnerability")));
 
-        assertThat(result.getTotalExpected()).isZero();
-        assertThat(result.getDetected()).isZero();
-        assertThat(result.getMissed()).isZero();
+        assertThat(result.getTotalExpected()).isEqualTo(1);
+        assertThat(result.getDetected()).isEqualTo(1);
         assertThat(result.getUnmatched()).isEqualTo(2);
     }
 
     @ParameterizedTest
-    @EnumSource(Protocol.class)
-    void typeNameAloneDoesNotMatchWhenGroundTruthIdsAreNonPositive(Protocol protocol)
+    @ValueSource(strings = {"PERSISTENT_XSS", "REFLECTED_XSS"})
+    void labelDecidesWhichOfTwoVulnerabilitiesWithTheSameIdsIsCredited(String label)
             throws Exception {
         stubGroundTruth(
-                new ScannerResponseBean(
-                        "/sample",
-                        "UNSECURE",
-                        RequestMethod.GET,
-                        protocol,
-                        List.of(VulnerabilityType.SAMPLE_VULNERABILITY)));
+                unsecure(
+                        "/xss", VulnerabilityType.PERSISTENT_XSS, VulnerabilityType.REFLECTED_XSS));
 
         BenchmarkResult result =
-                strategy.compare(input("ZAP", new Finding("/sample", "SAMPLE_VULNERABILITY")));
+                benchmark.compare(
+                        input("ZAP", new Finding("/xss", label, null, null, "CWE-79", "8")));
 
-        assertThat(result.getTotalExpected()).isZero();
-        assertThat(result.getDetected()).isZero();
-        assertThat(result.getMissed()).isZero();
-        assertThat(result.getUnmatched()).isEqualTo(1);
+        assertThat(result.getDetectedItems()).extracting(Finding::getType).containsExactly(label);
+        assertThat(result.getMissed()).isEqualTo(1);
     }
 
     @Test
@@ -338,7 +339,7 @@ class DastBenchmarkStrategyTest {
         Finding scannerFinding =
                 new Finding("/SomeOtherEndpoint/LEVEL_1", null, null, null, "CWE-89");
 
-        BenchmarkResult result = strategy.compare(input("ZAP", scannerFinding));
+        BenchmarkResult result = benchmark.compare(input("ZAP", scannerFinding));
 
         assertThat(result.getDetected()).isZero();
         assertThat(result.getUnmatched()).isEqualTo(1);
@@ -354,7 +355,7 @@ class DastBenchmarkStrategyTest {
         Finding scannerFinding =
                 new Finding("/SQLInjection/LEVEL_1", "BLIND_SQL_INJECTION", null, null, "CWE-89");
 
-        BenchmarkResult result = strategy.compare(input("ZAP", scannerFinding));
+        BenchmarkResult result = benchmark.compare(input("ZAP", scannerFinding));
 
         assertThat(result.getTotalExpected()).isEqualTo(1);
         assertThat(result.getDetected()).isEqualTo(1);
@@ -369,7 +370,7 @@ class DastBenchmarkStrategyTest {
                         VulnerabilityType.REFLECTED_XSS));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 new Finding("/XSS/LEVEL_1", null, null, null, "CWE-79"),
@@ -391,7 +392,7 @@ class DastBenchmarkStrategyTest {
                         VulnerabilityType.REFLECTED_XSS));
 
         BenchmarkResult single =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 finding(
@@ -417,7 +418,7 @@ class DastBenchmarkStrategyTest {
                         VulnerabilityType.REFLECTED_XSS));
 
         Finding xss = finding("/UnrestrictedFileUpload/LEVEL_2", null, "CWE-79", "8", "POST");
-        BenchmarkResult result = strategy.compare(input("ZAP", xss, xss));
+        BenchmarkResult result = benchmark.compare(input("ZAP", xss, xss));
 
         assertThat(result.getTotalExpected()).isEqualTo(2);
         assertThat(result.getDetected()).isEqualTo(1);
@@ -435,7 +436,7 @@ class DastBenchmarkStrategyTest {
                         VulnerabilityType.REFLECTED_XSS));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 finding(
@@ -467,7 +468,7 @@ class DastBenchmarkStrategyTest {
                         VulnerabilityType.REFLECTED_XSS));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 finding(
@@ -502,7 +503,7 @@ class DastBenchmarkStrategyTest {
         Finding cwe400 = finding("/UnrestrictedFileUpload/LEVEL_9", null, "CWE-400", null, "POST");
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         wascFirst
                                 ? input("ZAP", wascOnly, cwe400)
                                 : input("ZAP", cwe400, wascOnly));
@@ -526,7 +527,7 @@ class DastBenchmarkStrategyTest {
         String url = "/UnrestrictedFileUpload/LEVEL_1";
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 finding(url, null, "CWE-434", "33", "POST"),
@@ -561,7 +562,7 @@ class DastBenchmarkStrategyTest {
         Finding scannerFinding =
                 new Finding("/SQLInjection/LEVEL_1", null, null, null, "CWE-89", null, "GET");
 
-        BenchmarkResult result = strategy.compare(input("ZAP", scannerFinding));
+        BenchmarkResult result = benchmark.compare(input("ZAP", scannerFinding));
 
         assertThat(result.getDetected()).isEqualTo(1);
         assertThat(result.getUnmatched()).isZero();
@@ -578,7 +579,7 @@ class DastBenchmarkStrategyTest {
         Finding scannerFinding =
                 new Finding("/SQLInjection/LEVEL_1", null, null, null, "CWE-89", null, "POST");
 
-        BenchmarkResult result = strategy.compare(input("ZAP", scannerFinding));
+        BenchmarkResult result = benchmark.compare(input("ZAP", scannerFinding));
 
         assertThat(result.getDetected()).isZero();
         assertThat(result.getUnmatched()).isEqualTo(1);
@@ -596,7 +597,7 @@ class DastBenchmarkStrategyTest {
                         VulnerabilityType.BLIND_SQL_INJECTION));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 new Finding("/SQLInjection/LEVEL_1", null, null, null, "CWE-89")));
@@ -611,7 +612,7 @@ class DastBenchmarkStrategyTest {
 
         org.assertj.core.api.Assertions.assertThatThrownBy(
                         () ->
-                                strategy.compare(
+                                benchmark.compare(
                                         input(
                                                 "ZAP",
                                                 new Finding(
@@ -700,7 +701,7 @@ class DastBenchmarkStrategyTest {
         stubGroundTruth(webSocket(WS_URL, RequestMethod.GET, VulnerabilityType.REFLECTED_XSS));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input("ZAP", finding("/ws/XSS/LEVEL_1", null, "CWE-79", null, method)));
 
         assertThat(result.getCoverage()).isEqualTo(100.0);
@@ -714,10 +715,10 @@ class DastBenchmarkStrategyTest {
         stubGroundTruth(webSocket(WS_URL, RequestMethod.GET, VulnerabilityType.PATH_TRAVERSAL));
 
         BenchmarkResult byCwe =
-                strategy.compare(
+                benchmark.compare(
                         input("ZAP", finding("/ws/XSS/LEVEL_1", null, "CWE-22", null, "GET")));
         BenchmarkResult byWasc =
-                strategy.compare(input("ZAP", finding("/ws/XSS/LEVEL_1", null, null, "33", null)));
+                benchmark.compare(input("ZAP", finding("/ws/XSS/LEVEL_1", null, null, "33", null)));
 
         assertThat(byCwe.getDetected()).isEqualTo(1);
         assertThat(byWasc.getDetected()).isEqualTo(1);
@@ -727,7 +728,7 @@ class DastBenchmarkStrategyTest {
     void webSocketEntryIsReportedWithoutItsHandshakeMethod() throws Exception {
         stubGroundTruth(webSocket(WS_URL, RequestMethod.GET, VulnerabilityType.REFLECTED_XSS));
 
-        BenchmarkResult result = strategy.compare(input("ZAP"));
+        BenchmarkResult result = benchmark.compare(input("ZAP"));
 
         assertThat(result.getMissedItems())
                 .extracting(Finding::getUrl, Finding::getType, Finding::getMethod)
@@ -740,7 +741,7 @@ class DastBenchmarkStrategyTest {
                 webSocket(WS_URL, RequestMethod.GET, VulnerabilityType.REFLECTED_XSS),
                 webSocket(WS_URL, RequestMethod.POST, VulnerabilityType.REFLECTED_XSS));
 
-        BenchmarkResult result = strategy.compare(input("ZAP"));
+        BenchmarkResult result = benchmark.compare(input("ZAP"));
 
         assertThat(result.getTotalExpected()).isEqualTo(1);
     }
@@ -754,7 +755,7 @@ class DastBenchmarkStrategyTest {
                 webSocket(WS_URL, RequestMethod.GET, VulnerabilityType.REFLECTED_XSS));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input("ZAP", new Finding("/XSS/LEVEL_1", null, null, null, "CWE-79")));
 
         assertThat(result.getTotalExpected()).isEqualTo(2);
@@ -775,7 +776,7 @@ class DastBenchmarkStrategyTest {
                 webSocket(WS_URL, RequestMethod.GET, VulnerabilityType.REFLECTED_XSS));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input("ZAP", finding("/XSS/LEVEL_1", null, "CWE-79", null, "POST")));
 
         assertThat(result.getDetected()).isZero();
@@ -795,10 +796,10 @@ class DastBenchmarkStrategyTest {
         stubGroundTruth(withoutProtocol);
 
         BenchmarkResult wrongMethod =
-                strategy.compare(
+                benchmark.compare(
                         input("ZAP", finding("/XSS/LEVEL_1", null, "CWE-79", null, "POST")));
         BenchmarkResult rightMethod =
-                strategy.compare(
+                benchmark.compare(
                         input("ZAP", finding("/XSS/LEVEL_1", null, "CWE-79", null, "GET")));
 
         assertThat(wrongMethod.getDetected()).isZero();
@@ -817,7 +818,7 @@ class DastBenchmarkStrategyTest {
                         Arrays.asList(VulnerabilityType.REFLECTED_XSS)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input("ZAP", new Finding("/ws/XSS/LEVEL_1", null, null, null, "CWE-79")));
 
         assertThat(result.getTotalExpected()).isZero();
@@ -829,7 +830,7 @@ class DastBenchmarkStrategyTest {
         stubGroundTruth(webSocket(WS_URL, RequestMethod.GET, VulnerabilityType.REFLECTED_XSS));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         input(
                                 "ZAP",
                                 new Finding(

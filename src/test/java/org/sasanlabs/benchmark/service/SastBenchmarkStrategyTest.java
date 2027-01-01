@@ -37,12 +37,12 @@ class SastBenchmarkStrategyTest {
 
     @Mock private IExpectedIssuesProvider provider;
 
-    private SastBenchmarkStrategy strategy;
+    private BenchmarkService benchmark;
 
     @BeforeEach
     void setUp() {
-        strategy =
-                new SastBenchmarkStrategy(
+        benchmark =
+                new BenchmarkService(
                         new BenchmarkGroundTruthProvider(
                                 new RestTemplate(),
                                 provider,
@@ -50,7 +50,14 @@ class SastBenchmarkStrategyTest {
                                 "http://local/scanner/dast",
                                 "http://local/scanner/dast",
                                 "",
-                                "VulnerableApp"));
+                                false,
+                                "VulnerableApp"),
+                        new ApplicationBenchmark(),
+                        new DastBenchmarkStrategy(""),
+                        new SastBenchmarkStrategy(),
+                        "",
+                        false,
+                        "VulnerableApp");
     }
 
     @Test
@@ -62,7 +69,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-79", "Reflected XSS", XSS_FILE, 45)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep",
                                 sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection"),
@@ -84,7 +91,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-79", "Reflected XSS", XSS_FILE, 45)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep",
                                 sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection"),
@@ -113,7 +120,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-89", "SQL Injection", SQLI_FILE, 56)));
 
         BenchmarkResult result =
-                strategy.compare(sastInput("Semgrep", sastFinding(SQLI_FILE, 56, "CWE-89", null)));
+                benchmark.compare(sastInput("Semgrep", sastFinding(SQLI_FILE, 56, "CWE-89", null)));
 
         assertThat(result.getDetected()).isEqualTo(1);
         assertThat(result.getUnmatched()).isZero();
@@ -127,7 +134,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-89", "SQL Injection", SQLI_FILE, 56)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput("Semgrep", sastFinding(SQLI_FILE, 56, null, "sql injection")));
 
         assertThat(result.getDetected()).isEqualTo(1);
@@ -142,7 +149,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-89", "SQL Injection", SQLI_FILE, 56)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput("Semgrep", sastFinding(SQLI_FILE, 56, "  ", "SQL Injection")));
 
         assertThat(result.getDetected()).isEqualTo(1);
@@ -156,7 +163,7 @@ class SastBenchmarkStrategyTest {
                         Collections.singletonList(expected("", "SQL Injection", SQLI_FILE, 56)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep", sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection")));
 
@@ -172,8 +179,8 @@ class SastBenchmarkStrategyTest {
         Finding otherType = sastFinding(SQLI_FILE, 56, "CWE-89", "sqli-rule");
         Finding rowType = sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection");
 
-        BenchmarkResult rowTypeLast = strategy.compare(sastInput("Semgrep", otherType, rowType));
-        BenchmarkResult rowTypeFirst = strategy.compare(sastInput("Semgrep", rowType, otherType));
+        BenchmarkResult rowTypeLast = benchmark.compare(sastInput("Semgrep", otherType, rowType));
+        BenchmarkResult rowTypeFirst = benchmark.compare(sastInput("Semgrep", rowType, otherType));
 
         for (BenchmarkResult result : Arrays.asList(rowTypeLast, rowTypeFirst)) {
             assertThat(result.getDetected()).isEqualTo(1);
@@ -186,7 +193,7 @@ class SastBenchmarkStrategyTest {
         when(provider.getExpectedIssues()).thenReturn(Collections.emptyList());
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep",
                                 sastFinding(SQLI_FILE, 56, "CWE-89", "sqli-rule"),
@@ -207,7 +214,7 @@ class SastBenchmarkStrategyTest {
         String windowsishPath = "./" + SQLI_FILE.replace('/', '\\');
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep",
                                 sastFinding(windowsishPath, 56, "CWE-89", "SQL Injection")));
@@ -224,7 +231,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-89", "SQL Injection", SQLI_FILE, 56)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep",
                                 sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection"),
@@ -241,7 +248,7 @@ class SastBenchmarkStrategyTest {
 
         // The same instance listed twice is one expected issue.
         when(provider.getExpectedIssues()).thenReturn(Arrays.asList(sqli, sqli));
-        BenchmarkResult sameInstance = strategy.compare(sastInput("Semgrep", finding));
+        BenchmarkResult sameInstance = benchmark.compare(sastInput("Semgrep", finding));
 
         assertThat(sameInstance.getDetected()).isEqualTo(1);
         assertThat(sameInstance.getDetectedItems()).hasSize(sameInstance.getDetected());
@@ -250,7 +257,7 @@ class SastBenchmarkStrategyTest {
         when(provider.getExpectedIssues())
                 .thenReturn(
                         Arrays.asList(sqli, expected("CWE-89", "SQL Injection", SQLI_FILE, 56)));
-        BenchmarkResult identicalRows = strategy.compare(sastInput("Semgrep", finding));
+        BenchmarkResult identicalRows = benchmark.compare(sastInput("Semgrep", finding));
 
         assertThat(identicalRows.getDetected()).isEqualTo(2);
         assertThat(identicalRows.getDetectedItems()).hasSize(identicalRows.getDetected());
@@ -261,7 +268,7 @@ class SastBenchmarkStrategyTest {
         when(provider.getExpectedIssues()).thenReturn(Collections.emptyList());
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep",
                                 sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection"),
@@ -277,7 +284,7 @@ class SastBenchmarkStrategyTest {
         when(provider.getExpectedIssues()).thenReturn(Collections.emptyList());
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep",
                                 sastFinding(SQLI_FILE, 56, null, "SQL Injection"),
@@ -295,7 +302,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-79", "Reflected XSS", XSS_FILE, 45)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep",
                                 sastFinding(XSS_FILE, 45, "CWE-89", "generic-rule"),
@@ -312,7 +319,7 @@ class SastBenchmarkStrategyTest {
         when(provider.getExpectedIssues()).thenReturn(Collections.emptyList());
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep",
                                 sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection"),
@@ -330,8 +337,8 @@ class SastBenchmarkStrategyTest {
         Finding withCwe = sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection");
         Finding withoutCwe = sastFinding(SQLI_FILE, 56, null, "SQL Injection");
 
-        BenchmarkResult cweFirst = strategy.compare(sastInput("Semgrep", withCwe, withoutCwe));
-        BenchmarkResult cweLast = strategy.compare(sastInput("Semgrep", withoutCwe, withCwe));
+        BenchmarkResult cweFirst = benchmark.compare(sastInput("Semgrep", withCwe, withoutCwe));
+        BenchmarkResult cweLast = benchmark.compare(sastInput("Semgrep", withoutCwe, withCwe));
 
         for (BenchmarkResult result : Arrays.asList(cweFirst, cweLast)) {
             assertThat(result.getDetected()).isEqualTo(1);
@@ -347,7 +354,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-77", "Command Injection", SQLI_FILE, 53)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep",
                                 sastFinding(SQLI_FILE, 53, "CWE-78", "Command Injection")));
@@ -365,8 +372,8 @@ class SastBenchmarkStrategyTest {
         Finding withCwe = sastFinding(SQLI_FILE, 53, "CWE-78", "Command Injection");
         Finding withoutCwe = sastFinding(SQLI_FILE, 53, null, "Command Injection");
 
-        BenchmarkResult cweFirst = strategy.compare(sastInput("Semgrep", withCwe, withoutCwe));
-        BenchmarkResult cweLast = strategy.compare(sastInput("Semgrep", withoutCwe, withCwe));
+        BenchmarkResult cweFirst = benchmark.compare(sastInput("Semgrep", withCwe, withoutCwe));
+        BenchmarkResult cweLast = benchmark.compare(sastInput("Semgrep", withoutCwe, withCwe));
 
         for (BenchmarkResult result : Arrays.asList(cweFirst, cweLast)) {
             assertThat(result.getDetected()).isZero();
@@ -379,7 +386,7 @@ class SastBenchmarkStrategyTest {
         when(provider.getExpectedIssues()).thenReturn(Collections.emptyList());
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "Semgrep", sastFinding(SQLI_FILE, 56, "CWE-89", "SQL Injection")));
 
@@ -399,7 +406,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-79", "Reflected XSS", XSS_FILE, 45)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         new ScannerFindings("Semgrep", ScanType.SAST, Collections.emptyList()));
 
         assertThat(result.getTotalExpected()).isEqualTo(2);
@@ -420,7 +427,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-89", "SQL Injection", SQLI_FILE, 56, 1)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "SpotBugs",
                                 sastFinding(SQLI_FILE, 55, "CWE-89", "SQL Injection"),
@@ -440,7 +447,7 @@ class SastBenchmarkStrategyTest {
                                     expected("CWE-89", "SQL Injection", SQLI_FILE, 84, 3)));
 
             BenchmarkResult result =
-                    strategy.compare(
+                    benchmark.compare(
                             sastInput(
                                     "SpotBugs",
                                     sastFinding(SQLI_FILE, line, "CWE-89", "SQL Injection")));
@@ -458,7 +465,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-89", "SQL Injection", SQLI_FILE, 84, 3)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "SpotBugs",
                                 sastFinding(SQLI_FILE, 83, "CWE-89", "SQL Injection"),
@@ -477,7 +484,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-89", "SQL Injection", SQLI_FILE, 84, 3)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "SpotBugs",
                                 sastFinding(SQLI_FILE, 85, "CWE-79", "Reflected XSS"),
@@ -496,7 +503,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-89", "SQL Injection", SQLI_FILE, 84, 3)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "SpotBugs",
                                 sastFinding(SQLI_FILE, 84, "CWE-89", "SQL Injection"),
@@ -517,7 +524,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-89", "SQL Injection", SQLI_FILE, 86, 2)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "SpotBugs", sastFinding(SQLI_FILE, 86, "CWE-89", "SQL Injection")));
 
@@ -534,7 +541,7 @@ class SastBenchmarkStrategyTest {
                                 expected("CWE-89", "SQL Injection", SQLI_FILE, 84, 3)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         new ScannerFindings("SpotBugs", ScanType.SAST, Collections.emptyList()));
 
         assertThat(result.getMissedItems())
@@ -555,7 +562,7 @@ class SastBenchmarkStrategyTest {
                                         Integer.MAX_VALUE)));
 
         BenchmarkResult result =
-                strategy.compare(
+                benchmark.compare(
                         sastInput(
                                 "SpotBugs",
                                 sastFinding(SQLI_FILE, 83, "CWE-89", "SQL Injection"),

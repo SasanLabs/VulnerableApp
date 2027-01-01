@@ -5,7 +5,6 @@
 
 package org.sasanlabs.benchmark.service;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -25,9 +24,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * Compares scanner findings against SAST ground truth and produces coverage / missed / unmatched
- * metrics. The rows come from the {@link IExpectedIssuesProvider} (backed by {@code
- * scanner/sast/expectedIssues.csv} by default), or from {@code benchmark.sast.ground-truth.url}
- * when it is set, and each application's findings are scored against that application's rows.
+ * metrics for one application.
  *
  * <p>Each ground-truth row is indexed under up to two keys: its file with its CWE, and its file
  * with its vulnerability-type label. A scanner finding matches a row if it shares the {@code
@@ -38,7 +35,7 @@ import org.springframework.stereotype.Service;
  * backslashes and leading {@code ./} are normalised.
  */
 @Service
-public class SastBenchmarkStrategy implements BenchmarkStrategy {
+public class SastBenchmarkStrategy implements BenchmarkStrategy<ExpectedIssue> {
 
     private static final Logger LOGGER = LogManager.getLogger(SastBenchmarkStrategy.class);
 
@@ -46,19 +43,8 @@ public class SastBenchmarkStrategy implements BenchmarkStrategy {
     private static final String CWE_TAG = "CWE";
     private static final String TYPE_TAG = "TYPE";
 
-    private final BenchmarkGroundTruthProvider groundTruthProvider;
-
-    public SastBenchmarkStrategy(BenchmarkGroundTruthProvider groundTruthProvider) {
-        this.groundTruthProvider = groundTruthProvider;
-    }
-
     @Override
-    public BenchmarkResult compare(ScannerFindings input) throws IOException {
-        return ApplicationBenchmark.compare(
-                input, groundTruthProvider.loadSast(), "", ExpectedIssue::getFilePath, this::score);
-    }
-
-    private BenchmarkResult score(ScannerFindings input, List<ExpectedIssue> expected) {
+    public BenchmarkResult compare(ScannerFindings input, List<ExpectedIssue> expected) {
         Map<String, List<ExpectedIssue>> expectedByKey = new HashMap<>();
         for (ExpectedIssue ei : expected) {
             for (String key : buildKeys(ei.getFilePath(), ei.getCwe(), ei.getVulnerabilityType())) {
