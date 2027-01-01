@@ -10,10 +10,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
- * A single scanner finding. DAST findings populate {@code url} + {@code cwe} and/or {@code wascId}
- * (and optionally {@code method}); {@code type} is not used for DAST matching. SAST findings
- * populate {@code filePath} + {@code line} + {@code type} (and optionally {@code cwe}). Unused
- * fields are omitted from the serialized output.
+ * A single scanner finding. DAST findings populate {@code url} + any of {@code cwe}, {@code wascId}
+ * and {@code type} (and optionally {@code method}). SAST findings populate {@code filePath} +
+ * {@code line} + {@code type} (and optionally {@code cwe}). Unused fields are omitted from the
+ * serialized output.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Finding {
