@@ -70,4 +70,4 @@ if ! sudo docker compose --env-file .env -f ../../docker-compose.prod.yml pull; 
     log "Pull failed. Trying to start with locally available images."
 fi
 
-sudo docker compose --env-file .env -f ../../docker-compose.prod.yml up -d
+sudo docker compose --env-file .env -f ../../docker-compose.prod.yml up -d --force-recreate
