@@ -4,14 +4,14 @@ test_convert_w3af_to_benchmark.py
 Unit tests for the w3af → benchmark conversion script.
 
 Run:
-    python3 -m pytest benchmarks/w3af/scripts/test_convert_w3af_to_benchmark.py -v
+    python3 -m pytest benchmarks/w3af/tests/test_convert_w3af_to_benchmark.py -v
     # or from repo root:
-    python3 -m pytest benchmarks/w3af/scripts/ -v
+    python3 -m pytest benchmarks/w3af/tests/ -v
 """
 
 import sys
 import os
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 
 from convert_w3af_to_benchmark import convert, _all_ids, _cwe_tag, _path_only
 
