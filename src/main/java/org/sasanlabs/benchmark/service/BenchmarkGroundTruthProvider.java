@@ -70,7 +70,7 @@ public class BenchmarkGroundTruthProvider {
                         DastGroundTruthEntry.class,
                         BenchmarkGroundTruthProvider::validateDastRows);
             } catch (IOException failure) {
-                if (dastUrl.equals(localDastUrl)) {
+                if (!multiApplication && dastUrl.equals(localDastUrl)) {
                     throw failure;
                 }
                 logFallback(ScanType.DAST, dastUrl, failure);

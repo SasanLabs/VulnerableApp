@@ -919,6 +919,26 @@ class MergedGroundTruthTest {
     }
 
     @Test
+    void multiApplicationModeWithTheLocalDastUrlReadsItsArray() throws Exception {
+        String rows = dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION", 89, 19);
+        respond(LOCAL_URL, rows);
+        respond(LOCAL_URL, rows);
+
+        assertThat(withUrls(rest, LOCAL_URL).loadDast()).containsOnlyKeys("VulnerableApp");
+        server.verify();
+    }
+
+    @Test
+    void facadeResponseInSingleApplicationModeFallsBackToTheLocalGroundTruth() throws Exception {
+        multiApplication = false;
+        respond(DAST_URL, "{\"VulnerableApp-php\":" + dastRows("/php", "XSS", 79, 8) + "}");
+        respond(LOCAL_URL, dastRows("/VulnerableApp/sql", "BLIND_SQL_INJECTION", 89, 19));
+
+        assertThat(provider().loadDast()).containsOnlyKeys("VulnerableApp");
+        server.verify();
+    }
+
+    @Test
     void sharedRouteIsNotResolvedToOneApplication() {
         DastGroundTruthEntry row = new DastGroundTruthEntry("/shared", null, null, null, null);
         ApplicationResolver resolver =
