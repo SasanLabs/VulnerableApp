@@ -142,19 +142,19 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 126,
+      "line": 133,
       "cwe": "CWE-918",
       "type": "Server-Side Request Forgery (SSRF)"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 295,
+      "line": 344,
       "cwe": "CWE-918",
       "type": "Server-Side Request Forgery (SSRF)"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 323,
+      "line": 372,
       "cwe": "CWE-918",
       "type": "Server-Side Request Forgery (SSRF)"
     },
