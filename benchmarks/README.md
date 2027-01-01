@@ -3,7 +3,7 @@
 This framework grades a security scanner against the ground truth that
 VulnerableApp already ships. It supports two scan modes today:
 
-- **DAST** — graded against the live `/scanner/dast` endpoint (URL + HTTP method + CWE or WASC ID).
+- **DAST** — graded against the live `/scanner/dast` endpoint (URL + HTTP method + CWE ID, WASC ID or label).
 - **SAST** — graded against the expected-issues ground truth served by `/scanner/sast`
   (file path + line + CWE / vulnerability type).
 

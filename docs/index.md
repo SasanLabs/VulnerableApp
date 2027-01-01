@@ -166,7 +166,7 @@ report. Both DAST and SAST scanners are supported via the same endpoint:
 
 - Endpoint: `POST http://<baseurl>/VulnerableApp/scanner/benchmark`
 - Request body — pick the shape that matches your scanner:
-  - DAST: `{ tool, scanType: "DAST", findings: [ { url, method, cwe, wascId } ] }` (`scanType` is optional and defaults to `DAST`; a finding matches on its URL plus `cwe` or `wascId`, and `method` is optional)
+  - DAST: `{ tool, scanType: "DAST", findings: [ { url, type, cwe, wascId } ] }` (`scanType` is optional and defaults to `DAST`; `type`/`cwe`/`wascId` are individually optional — any one axis matching is enough)
   - SAST: `{ tool, scanType: "SAST", findings: [ { filePath, line, cwe, type } ] }`
 - Response body and `benchmarks/<tool>-results.json` on disk: coverage report
 
