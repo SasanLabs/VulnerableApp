@@ -117,25 +117,25 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/beans/ScannerResponseBean.java",
-      "line": 112,
+      "line": 114,
       "cwe": "CWE-374",
       "type": "May expose internal representation by returning reference to mutable object"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/beans/ScannerResponseBean.java",
-      "line": 108,
+      "line": 110,
       "cwe": "CWE-374",
       "type": "May expose internal representation by returning reference to mutable object"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/beans/ScannerResponseBean.java",
-      "line": 116,
+      "line": 118,
       "cwe": "CWE-374",
       "type": "May expose internal representation by returning reference to mutable object"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/beans/ScannerResponseBean.java",
-      "line": 59,
+      "line": 61,
       "cwe": "CWE-374",
       "type": "May expose internal representation by incorporating reference to mutable object"
     },
@@ -1062,69 +1062,69 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 145,
+      "line": 141,
       "type": "Consider using Locale parameterized version of invoked method"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 181,
+      "line": 177,
       "type": "Consider using Locale parameterized version of invoked method"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 216,
+      "line": 212,
       "type": "Consider using Locale parameterized version of invoked method"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 255,
+      "line": 251,
       "type": "Consider using Locale parameterized version of invoked method"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 145,
+      "line": 141,
       "cwe": "CWE-176",
       "type": "Improper handling of Unicode transformations"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 181,
+      "line": 177,
       "cwe": "CWE-176",
       "type": "Improper handling of Unicode transformations"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 216,
+      "line": 212,
       "cwe": "CWE-176",
       "type": "Improper handling of Unicode transformations"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 255,
+      "line": 251,
       "cwe": "CWE-176",
       "type": "Improper handling of Unicode transformations"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 88,
+      "line": 84,
       "cwe": "CWE-476",
       "type": "Possible null pointer dereference due to return value of called method"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 294,
+      "line": 290,
       "cwe": "CWE-476",
       "type": "Possible null pointer dereference due to return value of called method"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 327,
+      "line": 323,
       "cwe": "CWE-476",
       "type": "Possible null pointer dereference due to return value of called method"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
-      "line": 78,
+      "line": 74,
       "type": "An overridable method is called from a constructor"
     },
     {
@@ -1425,29 +1425,29 @@
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 146,
+      "line": 176,
       "cwe": "CWE-173",
       "type": "Reliance on default encoding"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 341,
+      "line": 390,
       "cwe": "CWE-176",
       "type": "Improper handling of Unicode transformations"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 441,
+      "line": 490,
       "type": "Found Spring endpoint"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 465,
+      "line": 514,
       "type": "Found Spring endpoint"
     },
     {
       "filePath": "src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
-      "line": 144,
+      "line": 165,
       "cwe": "CWE-918",
       "type": "URLConnection Server-Side Request Forgery (SSRF) and File Disclosure"
     },

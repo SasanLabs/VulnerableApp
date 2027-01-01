@@ -65,26 +65,28 @@ New to the project? Watch this OWASP Spotlight session for a high-level overview
 > VulnerableApp is deliberately vulnerable. Run it only on your own machine, in a VM, or in a Docker container, and never expose it to the internet. See the [Security Policy](.github/SECURITY.md) for what to report, what not to report, and how to run it safely.
 
 There are 2 ways to run the project:
-1. The simplest way to run the project is using Docker containers which will run the full-fleged VulnerableApplication with all the components. For running as Docker application, follow following steps:
-    1. Download and Install [Docker Compose](https://docs.docker.com/compose/install/) 
+1. The simplest way to run the project is using Docker containers which will run the full-fledged VulnerableApplication with all the components. For running as Docker application, follow following steps:
+    1. Download and Install [Docker](https://docs.docker.com/compose/install/) with the Compose plugin, and verify it with `docker compose version`
     2. Clone this Github repository
     3. Open the terminal and Navigate to the Project root directory
-    4. Run the command ```docker-compose pull && docker-compose up```
+    4. Run the command ```docker compose pull && docker compose up```
     5. Navigate to browser and visit `http://localhost` and this will give the User Interface for VulnerableApp.
     6. Mailpit is also available at `http://localhost/mailpit/` for viewing emails captured by the local SMTP server.
     
-    **Note**: The above steps will run the latest unreleased VulnerableApp version. If you want to run the latest released version, please use docker **latest** tag.
-2. Another way to run the VulnerableApp is as standalone Vulnerable Application is:
-    1. Navigate to [Releases Section](https://github.com/SasanLabs/VulnerableApp/releases) in github and download the Jar for the latest released version
+    **Note**: [`docker-compose.yml`](docker-compose.yml) pins the published `latest` images, which [the Docker workflow](.github/workflows/docker.yml) rebuilds from `master` on every push, so they can be newer than the latest GitHub release. To run your own local build instead, follow [Testing with Modern UI](#testing-with-modern-ui).
+2. Another way to run the VulnerableApp is as standalone Vulnerable Application. This needs JDK 17 or newer installed and available on the `PATH` as `java`:
+    1. Navigate to [Releases Section](https://github.com/SasanLabs/VulnerableApp/releases) in github and download the Jar for the latest released version. Use the versioned jar, for example `VulnerableApp-2.3.0.jar`; `VulnerableApp-plain.jar` is not runnable.
     2. Move the downloaded JAR into the project root directory, then open the terminal in that directory
-    3. Run the command ```java -jar VulnerableApp-*```
+    3. Run the command ```java -jar VulnerableApp-<version>.jar```, replacing `<version>` with the version you downloaded
     4. Navigate to browser and visit `http://localhost:9090/VulnerableApp`. This will give the Legacy User Interface for the VulnerableApp.
 
 ## Building the project
+Building needs JDK 17 and, for the Gradle format checks, Node.js with npm. On Windows, run the Gradle commands as `.\gradlew.bat <task>` instead of `./gradlew <task>`.
+
 There are 2 ways in which this project can be built and used:
 1. As a Docker application which will help in running the full-fledged VulnerableApplication. For running as Docker application, follow following steps:
     1. Build the docker image by running `./gradlew jibDockerBuild`
-    2. Download [Docker-Compose](https://github.com/SasanLabs/VulnerableApp-facade/blob/main/docker-compose.yml) and run in the same directory `docker-compose up`
+    2. Download [Docker-Compose](https://github.com/SasanLabs/VulnerableApp-facade/blob/main/docker-compose.yml) and run in the same directory `docker compose up`
     3. Navigate to browser and visit `http://localhost` and this will give the User Interface for VulnerableApp.
 2. As a SpringBoot application which will run with the Legacy UI or Rest API but gives the benefit of debugging and solving issues. This is the simple way, 
     1. Import the project into your favorite IDE and run it
@@ -94,7 +96,7 @@ There are 2 ways in which this project can be built and used:
 
 There are multiple ways in which you can contribute to the project (see [CONTRIBUTING.md](.github/CONTRIBUTING.md) for the full contributing guidelines):
 1. If you are a developer and trying to start on to the project, then the suggestion is to go through the list of [issues](https://github.com/SasanLabs/VulnerableApp/issues) which contains `good first issue` which can be a good starter.
-2. If you are a developer or a security professional looking to add new Vulnerability type then you can Generate the Sample Vulnerability by running `./gradlew GenerateSampleVulnerability`. It will generate the Sample Vulnerability template which has placeholders and comments. Modified files can be seen in the logs of the command or in the github history. You can navigate to those files, fill in the placeholders and then build the project to see the effect of the changes.
+2. If you are a developer or a security professional looking to add new Vulnerability type then you can Generate the Sample Vulnerability by running `./gradlew GenerateSampleVulnerability` (`.\gradlew.bat GenerateSampleVulnerability` on Windows). It will generate the Sample Vulnerability template which has placeholders and comments. Modified files can be seen in the logs of the command or in the github history. You can navigate to those files, fill in the placeholders and then build the project to see the effect of the changes.
 3. In case you are looking to contribute to the project by publicising it or working on the growth of the project, please feel free to add your thoughts to discussions section or issues and we can discuss over them.
 
 ## Testing with Modern UI

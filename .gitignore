@@ -37,6 +37,9 @@ build/
 .vscode/
 .DS_Store
 
+# Generated credentials
+.env
+
 # Python cache
 __pycache__/
 *.pyc
