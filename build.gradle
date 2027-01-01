@@ -1,6 +1,6 @@
 //Community Plugins
 plugins {
-    id 'org.springframework.boot' version '4.0.10'
+    id 'org.springframework.boot' version '4.2.1'
     id 'io.spring.dependency-management' version '1.1.7'
     id 'java'
     id 'eclipse'
@@ -141,7 +141,7 @@ tasks.register('GenerateSampleVulnerability') {
 }
 
 dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-websocket'
     // Boot 4 moved RestTemplateBuilder into its own module.
     implementation 'org.springframework.boot:spring-boot-starter-restclient'
@@ -154,30 +154,34 @@ dependencies {
     // https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-test
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation "org.springframework.boot:spring-boot-starter-mail-test"
+    testImplementation "org.springframework.boot:spring-boot-starter-restclient-test"
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation "org.springframework.boot:spring-boot-starter-websocket-test"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 
     // https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-data-jpa
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 
-    implementation 'javax.xml.bind:jaxb-api:2.3.1'
-    implementation 'org.glassfish.jaxb:jaxb-runtime:2.3.1'
+    implementation 'jakarta.xml.bind:jakarta.xml.bind-api'
+    runtimeOnly 'org.glassfish.jaxb:jaxb-runtime'
 
     runtimeOnly 'com.h2database:h2'
 
     // https://mvnrepository.com/artifact/org.apache.commons/commons-lang3
-    implementation 'org.apache.commons:commons-text:1.8'
+    implementation 'org.apache.commons:commons-text:1.10.0'
 
     // Log4j Dependencies
     implementation 'org.springframework.boot:spring-boot-starter-log4j2'
 
     // https://mvnrepository.com/artifact/org.json/json
-    implementation 'org.json:json:20190722'
+    implementation 'org.json:json:20260719'
 
     // https://mvnrepository.com/artifact/com.nimbusds/nimbus-jose-jwt
-    implementation 'com.nimbusds:nimbus-jose-jwt:9.31'
+    implementation 'com.nimbusds:nimbus-jose-jwt:9.37.4'
 
     // https://mvnrepository.com/artifact/commons-io/commons-io
-    implementation 'commons-io:commons-io:2.7'
+    implementation 'commons-io:commons-io:2.14.0'
 
     // https://mvnrepository.com/artifact/org.apache.commons/commons-csv
     implementation 'org.apache.commons:commons-csv:1.10.0'
@@ -191,7 +195,7 @@ dependencies {
     implementation 'org.springframework.security:spring-security-crypto'
 
     // https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk18on
-    implementation 'org.bouncycastle:bcprov-jdk18on:1.84'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.87'
 }
 
 test {
