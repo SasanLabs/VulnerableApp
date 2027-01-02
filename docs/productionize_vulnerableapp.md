@@ -59,7 +59,9 @@ Each time the startup script runs it:
 
 1. Generates a fresh random username and password for both database users
 2. Writes them to a `.env` file (never committed to source control)
-3. Starts Docker Compose using those credentials
+3. Starts Docker Compose using those credentials. On Linux / Mac it downloads the latest
+   images first. If the download fails, it prints a message and tries to start with the
+   images already on the machine. Other Docker containers and images are left alone
 
 Credentials are different on every run. The H2 database is in-memory so there is no data
 to migrate between restarts.

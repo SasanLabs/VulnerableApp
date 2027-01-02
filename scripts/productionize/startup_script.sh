@@ -32,33 +32,6 @@ if ! sudo systemctl is-active --quiet docker; then
     sudo systemctl start docker
 fi
  
-# --- 1b. Clean slate: stop & remove ALL containers and images ------------
-log "Cleaning Docker environment for a fresh start..."
- 
-RUNNING_CONTAINERS=$(sudo docker ps -aq)
-if [ -n "$RUNNING_CONTAINERS" ]; then
-    log "Stopping all containers..."
-    sudo docker stop $RUNNING_CONTAINERS || true
-    log "Removing all containers..."
-    sudo docker rm -f $RUNNING_CONTAINERS || true
-else
-    log "No containers to remove."
-fi
- 
-ALL_IMAGES=$(sudo docker images -aq)
-if [ -n "$ALL_IMAGES" ]; then
-    log "Removing all images..."
-    sudo docker rmi -f $ALL_IMAGES || true
-else
-    log "No images to remove."
-fi
- 
-# Also clear volumes, networks, and build cache for a truly clean slate
-log "Pruning unused volumes, networks, and build cache..."
-sudo docker system prune -af --volumes || true
- 
-log "Docker environment cleaned."
-
 # --- 2. Generate .env with random credentials and start containers ----------- 
 
 generate_password() {
@@ -93,4 +66,8 @@ else
     log "Docker Compose already installed."
 fi
 
-sudo docker compose --env-file .env -f ../../docker-compose.prod.yml up -d
+if ! sudo docker compose --env-file .env -f ../../docker-compose.prod.yml pull; then
+    log "Pull failed. Trying to start with locally available images."
+fi
+
+sudo docker compose --env-file .env -f ../../docker-compose.prod.yml up -d --force-recreate
