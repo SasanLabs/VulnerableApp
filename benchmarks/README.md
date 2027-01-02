@@ -19,8 +19,8 @@ reported that don't line up with any ground-truth row), and writes a JSON report
 ## Directory layout
 
 Every scanner integration lives in `benchmarks/<Tool>/`, named after the
-scanner as its vendor writes it (`CodeQL`, `Semgrep`, `SpotBugs`, `sqlmap`,
-`w3af`, `Wapiti`, `ZAP`), and keeps the same layout:
+scanner as its vendor writes it (`CodeQL`, `Dalfox`, `Semgrep`, `SpotBugs`,
+`sqlmap`, `w3af`, `Wapiti`, `ZAP`), and keeps the same layout:
 
 | Path | Contents |
 |------|----------|
@@ -28,7 +28,11 @@ scanner as its vendor writes it (`CodeQL`, `Semgrep`, `SpotBugs`, `sqlmap`,
 | `tests/` | Automated tests for those scripts. Test files are named `test_*.py`. |
 | `tests/fixtures/` | Sample inputs, JSONL files and other data the tests read. |
 | `findings/` | Converted scanner output submitted to `/scanner/benchmark`. |
-| `<tool>-results.json` | The benchmark response for the committed run. Raw scanner reports usually sit beside it, but w3af writes its live report to `benchmarks/w3af/.scan/` (the checked-in `benchmarks/w3af/w3af-raw.json` is a trimmed sample) and sqlmap writes run artifacts to `benchmarks/sqlmap/artifacts/`. |
+| `<tool>-results.json` | The benchmark response for the committed run. Raw scanner reports usually sit beside it, but w3af writes its live report to `benchmarks/w3af/.scan/` (the checked-in `benchmarks/w3af/w3af-raw.json` is a trimmed sample) and sqlmap and Dalfox write run artifacts to `benchmarks/<Tool>/artifacts/`. |
+
+Scripts that several integrations use live in `benchmarks/common/`, with the same
+`scripts/` and `tests/` directories. `sitemap_to_targets.py` writes the URLs of a
+sitemap to a text file, one per line, for scanners that take a URL list.
 
 Workflows, tests and READMEs refer to these paths, so update every reference
 when a file moves. The `*-sast-sample.json` files at this level are
@@ -248,6 +252,22 @@ CWE reference produces a finding so that the benchmark matcher can evaluate all 
 CWE definitions.
 
 See [`benchmarks/Wapiti/README.md`](Wapiti/README.md) for local scan and reproduction instructions.
+
+## Dalfox
+
+Dalfox is benchmarked in **DAST** mode with its latest release against every URL
+in the facade sitemap of the modern UI Docker stack. Dalfox discovers the
+parameters itself and reports only the XSS it verified (`--only-poc v`). See
+[`benchmarks/Dalfox/README.md`](Dalfox/README.md) for the scan setup, the
+conversion script, and local reproduction.
+
+### Latest results
+
+| Scanner | Results file                                                          |
+|---------|-----------------------------------------------------------------------|
+| Dalfox  | [`benchmarks/Dalfox/dalfox-results.json`](Dalfox/dalfox-results.json) |
+
+Results are auto-updated on `master` every week and on every manual workflow run.
 
 ---
 

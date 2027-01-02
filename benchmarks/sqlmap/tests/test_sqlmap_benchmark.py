@@ -218,36 +218,5 @@ class ConverterTest(unittest.TestCase):
             self.assertEqual(json.loads(output.read_text(encoding='utf-8'))['findings'], [])
 
 
-class SitemapTest(unittest.TestCase):
-    def test_sitemap_urls_keep_origins_paths_and_existing_queries_with_a_generic_seed(self):
-        with tempfile.TemporaryDirectory() as directory:
-            source, output = Path(directory) / 'sitemap.xml', Path(directory) / 'targets.txt'
-            source.write_text('''<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-              <url><loc>
-                http://127.0.0.1:80/VulnerableApp/lab/LEVEL_1
-              </loc></url>
-              <url><loc>http://127.0.0.1/VulnerableApp-php/lab/LEVEL_2?search=two&amp;other=3</loc></url>
-              <url><loc>https://lab.example:8443/native-name#part</loc></url>
-            </urlset>''')
-            result = subprocess.run([sys.executable, str(SCRIPTS / 'sitemap_to_targets.py'),
-                                     '--sitemap', str(source), '--output', str(output)], capture_output=True)
-            self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(output.read_text().splitlines(), [
-                'http://127.0.0.1:80/VulnerableApp/lab/LEVEL_1?id=1',
-                'http://127.0.0.1/VulnerableApp-php/lab/LEVEL_2?search=two&other=3',
-                'https://lab.example:8443/native-name?id=1'])
-
-    def test_invalid_or_empty_sitemap_cannot_become_a_clean_scan(self):
-        for content in ['<html>failed</html>', '<urlset/>', 'not XML']:
-            with self.subTest(content=content), tempfile.TemporaryDirectory() as directory:
-                source, output = Path(directory) / 'sitemap.xml', Path(directory) / 'targets.txt'
-                source.write_text(content)
-                result = subprocess.run([sys.executable, str(SCRIPTS / 'sitemap_to_targets.py'),
-                                         '--sitemap', str(source), '--output', str(output)],
-                                        capture_output=True)
-                self.assertNotEqual(result.returncode, 0)
-                self.assertFalse(output.exists())
-
-
 if __name__ == '__main__':
     unittest.main()
