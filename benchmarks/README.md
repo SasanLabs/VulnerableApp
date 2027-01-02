@@ -213,6 +213,25 @@ For local execution instructions, CLI options, and conversion script details, se
 
 ---
 
+## SonarQube Community Build
+
+SonarQube Community Build, the free self-hosted edition, is benchmarked in SAST
+mode against the VulnerableApp source tree. It has no taint analysis, which is a
+commercial feature, so it only covers part of the ground truth.
+
+| Tool                      | Results file                                                                      |
+|---------------------------|-----------------------------------------------------------------------------------|
+| SonarQube Community Build | [`benchmarks/SonarQube/sonarqube-results.json`](SonarQube/sonarqube-results.json) |
+
+Results are auto-updated on `master` every day and on every manual workflow run,
+with the latest Community Build; each run records the versions it used.
+
+See [`benchmarks/SonarQube/README.md`](SonarQube/README.md) for workflow
+instructions, local execution, versions, conversion details, how to read
+the results, and the unscored PHP feasibility check.
+
+---
+
 ## w3af
 
 w3af is benchmarked in **DAST** mode. See
