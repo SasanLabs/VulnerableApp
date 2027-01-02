@@ -2,29 +2,35 @@
 """
 convert_commix_to_benchmark.py
 ==============================
-Converts Commix's text log (logs.txt) into the JSON input format expected by
-VulnerableApp's POST /VulnerableApp/scanner/benchmark endpoint.
+Converts Commix's JSON reports (--report-json) into the JSON input format expected
+by VulnerableApp's POST /VulnerableApp/scanner/benchmark endpoint.
 
 Usage
 -----
     python3 convert_commix_to_benchmark.py \
-        --input  benchmarks/commix/artifacts/commix-output \
+        --input  benchmarks/commix/artifacts/commix-reports \
         --output benchmarks/commix/findings/commix-findings.json
 
-``--input`` is either a single ``logs.txt`` or the Commix ``--output-dir``, in
-which case every ``logs.txt`` below it is read.
+``--input`` is either a single report or a directory of ``*.json`` reports, one
+per scanned target.
 
-Input format (Commix logs.txt)
-------------------------------
-Commix appends one block per scanned target. A target with a confirmed
-injection lists the injection point right after the tested URL:
+Input format (Commix --report-json, trimmed)
+--------------------------------------------
+    {
+      "target": "http://localhost/VulnerableApp/CommandInjection/LEVEL_1?ipaddress=127.0.0.1",
+      "status": "completed",
+      "findings": [
+        {
+          "parameter": "ipaddress",
+          "http_method": "GET",
+          "technique": "Results-based",
+          "type": "Classic command injection"
+        }
+      ]
+    }
 
-    [info] Tested URL : http://localhost/VulnerableApp/CommandInjection/LEVEL_1?ipaddress=127.0.0.1
-    [info] Type: Results-Based Os Command Injection
-    [info] Technique: Classic Command Injection Technique
-    [info] Parameter: (GET) ipaddress
-
-A target without an injection only has the ``Tested URL`` line.
+A target without an injection has no ``findings``. A scan that did not finish has
+a ``status`` other than ``completed``.
 
 Output format (VulnerableApp benchmark input)
 ----------------------------------------------
@@ -51,16 +57,11 @@ Notes
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 VULNERABILITY_TYPE = "COMMAND_INJECTION"
-
-_TESTED_URL = re.compile(r"^\[info\]\s*Tested URL\s*:\s*(\S+)\s*$")
-_INJECTION_TYPE = re.compile(r"^\[info\]\s*Type\s*:\s*.+$")
-_PARAMETER = re.compile(r"^\[info\]\s*Parameter\s*:\s*\((?P<method>[A-Z]+)\)\s+\S.*$")
 
 
 def clean_url(url):
@@ -68,49 +69,37 @@ def clean_url(url):
     return urlunsplit((parts.scheme, parts.netloc, parts.path.rstrip("/") or "/", "", ""))
 
 
-def convert_log(text):
-    """Return the benchmark findings for the contents of one Commix logs.txt."""
-    findings = []
-    url = None
-    in_injection = False
-    for line in text.splitlines():
-        line = line.rstrip()
-        match = _TESTED_URL.match(line)
-        if match:
-            url = clean_url(match.group(1))
-            in_injection = False
-        elif _INJECTION_TYPE.match(line):
-            in_injection = True
-        elif in_injection and url:
-            match = _PARAMETER.match(line)
-            if match:
-                findings.append(
-                    {"url": url, "method": match.group("method"), "type": VULNERABILITY_TYPE}
-                )
-                in_injection = False
-    return findings
+def convert_report(report):
+    """Return the benchmark findings for one Commix JSON report."""
+    if report.get("status") != "completed":
+        raise ValueError(
+            "Commix did not finish scanning %s (status: %s)" % (report.get("target"), report.get("status"))
+        )
+    url = clean_url(report["target"])
+    return [
+        {"url": url, "method": finding["http_method"], "type": VULNERABILITY_TYPE}
+        for finding in report.get("findings", [])
+    ]
 
 
-def convert(logs):
-    if not any(_TESTED_URL.match(line.rstrip()) for log in logs for line in log.splitlines()):
-        raise ValueError("No scanned target found in the Commix logs, the scan did not run")
-    return {"tool": "Commix", "scanType": "DAST", "findings": [f for log in logs for f in convert_log(log)]}
+def convert(reports):
+    return {"tool": "Commix", "scanType": "DAST", "findings": [f for report in reports for f in convert_report(report)]}
 
 
-def read_logs(path):
-    files = [path] if path.is_file() else sorted(path.rglob("logs.txt"))
+def read_reports(path):
+    files = [path] if path.is_file() else sorted(path.glob("*.json"))
     if not files:
-        raise FileNotFoundError("No Commix logs.txt found in " + str(path))
-    return [file.read_text(errors="replace") for file in files]
+        raise FileNotFoundError("No Commix JSON report found in " + str(path))
+    return [json.loads(file.read_text(encoding="utf-8")) for file in files]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--input", required=True, type=Path, help="logs.txt or the Commix output directory")
+    parser.add_argument("--input", required=True, type=Path, help="JSON report or the directory holding the reports")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     try:
-        result = convert(read_logs(args.input))
+        result = convert(read_reports(args.input))
     except (OSError, ValueError) as error:
         sys.exit(str(error))
     args.output.parent.mkdir(parents=True, exist_ok=True)

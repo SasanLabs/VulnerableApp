@@ -9,14 +9,14 @@ upstream and not bundled here.
 
 The workflow runs weekly, manually, and on PRs changing this integration. It
 starts the application with `docker-compose.without_llm.yml`, scans, converts the
-Commix logs, submits them to `/VulnerableApp/scanner/benchmark` and uploads the
-raw logs and results as artifacts. It does not push results or need repository
-write permissions.
+Commix reports, submits them to `/VulnerableApp/scanner/benchmark` and uploads the
+raw reports, logs and results as artifacts. It does not push results or need
+repository write permissions.
 
 ## Flow
 
 ```
-GitHub Actions -> Commix CLI -> logs.txt -> convert_commix_to_benchmark.py -> /scanner/benchmark
+GitHub Actions -> Commix CLI -> JSON reports -> convert_commix_to_benchmark.py -> /scanner/benchmark
 ```
 
 ## Target discovery
@@ -33,15 +33,18 @@ also rewrites it to `http://localhost`, the address the runner can reach.
 
 Each URL is scanned with `--technique=c` (classic results-based command
 injection), `--batch`, `--timeout=10` and `--retries=0`. `--answers` keeps Commix
-from opening a pseudo-terminal shell or waiting on a prompt.
+from opening a pseudo-terminal shell or waiting on a prompt. Commix exits with `0`
+when it found an injection and `2` when it finished without finding one; any other
+exit code fails the run.
 
 ## Conversion
 
-Commix has no stable JSON report, so the converter reads its `logs.txt` files
-(a fixed `[info] <field>: <value>` format) and emits a `COMMAND_INJECTION`
-finding (CWE-77, WASC-31) for every injection point, with the query string
-removed. Matching, de-duplication and method checks are left to the benchmark
-endpoint.
+The converter reads the report Commix writes for each target with `--report-json`
+(available since v4.2) and emits a `COMMAND_INJECTION` finding (CWE-77, WASC-31)
+for every injection point, with the query string removed. It fails when there are
+no reports or a report's `status` is not `completed`, so an unfinished scan is
+never submitted as a clean result. Matching, de-duplication and method checks are
+left to the benchmark endpoint.
 
 ## Local run
 
@@ -49,26 +52,34 @@ Use only an instance you control.
 
 ```bash
 docker compose -f docker-compose.without_llm.yml up -d
-git clone --depth 1 https://github.com/commixproject/commix.git /tmp/commix
+git clone https://github.com/commixproject/commix.git /tmp/commix
+mkdir -p benchmarks/commix/artifacts/commix-reports
 ```
 
 Check out the newest version-numbered tag (`git -C /tmp/commix tag`), then for each
-`CommandInjection` URL from `http://localhost/VulnerableApp/sitemap.xml`:
+`CommandInjection` URL from `http://localhost/VulnerableApp/sitemap.xml`, with the
+level as the report name:
 
 ```bash
 python3 /tmp/commix/commix.py --url "<url>?ipaddress=127.0.0.1" -p ipaddress \
   --technique=c --batch --ignore-stdin --disable-coloring --timeout=10 --retries=0 \
   --answers='shell=n,recognize=u,continue=N,skip=Y' \
-  --output-dir=benchmarks/commix/artifacts/commix-output
+  --output-dir=benchmarks/commix/artifacts/commix-output \
+  --report-json=benchmarks/commix/artifacts/commix-reports/<level>.json
+```
+
+Then convert the reports and submit the findings:
+
+```bash
 python3 benchmarks/commix/scripts/convert_commix_to_benchmark.py \
-  --input benchmarks/commix/artifacts/commix-output \
+  --input benchmarks/commix/artifacts/commix-reports \
   --output benchmarks/commix/findings/commix-findings.json
 curl --fail-with-body -X POST http://localhost/VulnerableApp/scanner/benchmark \
   -H 'Content-Type: application/json' \
   -d @benchmarks/commix/findings/commix-findings.json
 ```
 
-Run the converter tests with `python3 -m unittest discover -s benchmarks/commix/scripts`.
+Run the converter tests with `python3 -m unittest discover -s benchmarks/commix/tests`.
 
 ## Reading coverage
 

@@ -33,7 +33,7 @@ jobs:
           rm -f benchmarks/commix/findings/commix-findings.json benchmarks/commix/commix-results.json
 
       - name: Run Converter Unit Tests
-        run: python3 -m unittest discover -s benchmarks/commix/scripts -v
+        run: python3 -m unittest discover -s benchmarks/commix/tests -v
 
       - name: Install latest Commix release
         run: |
@@ -80,20 +80,29 @@ jobs:
             echo 'No command-injection URLs found in the sitemap'
             exit 1
           fi
+          mkdir -p benchmarks/commix/artifacts/commix-reports
           while read -r url; do
             echo "Scanning $url"
+            level=$(basename "${url%%\?*}")
+            status=0
             python3 "$RUNNER_TEMP/commix/commix.py" \
               --url "$url" -p ipaddress --technique=c \
               --batch --ignore-stdin --disable-coloring --timeout=10 --retries=0 \
               --answers='shell=n,recognize=u,continue=N,skip=Y' \
               --output-dir=benchmarks/commix/artifacts/commix-output \
-              < /dev/null
+              --report-json="benchmarks/commix/artifacts/commix-reports/$level.json" \
+              < /dev/null || status=$?
+            # Commix exits with 2 when it finished the scan without finding an injection.
+            if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then
+              echo "Commix failed on $url with exit code $status"
+              exit 1
+            fi
           done < benchmarks/commix/artifacts/commix-targets.txt
 
-      - name: Convert Commix Logs
+      - name: Convert Commix Reports
         run: |
           python3 benchmarks/commix/scripts/convert_commix_to_benchmark.py \
-            --input  benchmarks/commix/artifacts/commix-output \
+            --input  benchmarks/commix/artifacts/commix-reports \
             --output benchmarks/commix/findings/commix-findings.json
 
       - name: Submit to Benchmark Endpoint
