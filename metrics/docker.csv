@@ -943,3 +943,6 @@ llmforge,2026-12-31T07:31:33Z,sasanlabs/llmforge,20001,2026-12-27T23:36:44.84275
 owasp-vulnerableapp,2027-01-01T07:45:16Z,sasanlabs/owasp-vulnerableapp,162055,2026-12-31T21:48:12.954551Z,3,0,false,false
 owasp-vulnerableapp-facade,2027-01-01T07:45:16Z,sasanlabs/owasp-vulnerableapp-facade,68859,2026-12-27T23:41:33.890457Z,1,0,false,false
 llmforge,2027-01-01T07:45:16Z,sasanlabs/llmforge,20144,2027-01-01T04:14:21.111388Z,1,0,false,false
+owasp-vulnerableapp,2027-01-02T07:20:14Z,sasanlabs/owasp-vulnerableapp,162546,2027-01-01T16:13:04.618418Z,3,0,false,false
+owasp-vulnerableapp-facade,2027-01-02T07:20:14Z,sasanlabs/owasp-vulnerableapp-facade,68960,2026-12-27T23:41:33.890457Z,1,0,false,false
+llmforge,2027-01-02T07:20:14Z,sasanlabs/llmforge,20152,2027-01-01T04:14:21.111388Z,1,0,false,false
