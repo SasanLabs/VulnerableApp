@@ -4,7 +4,7 @@
     "https://checkstyle.org/dtds/suppressions_1_2.dtd">
 <suppressions>
     <!-- Tests: method names commonly use underscores (e.g. testFeature_scenario_expected) -->
-    <suppress checks="MethodName" files="[/\\]src[/\\]test[/\\]java[/\\].*"/>
+    <suppress checks="MethodName" files="[/\\]src[/\\](test|integrationTest)[/\\]java[/\\].*"/>
 
     <!-- Legacy constants interface -->
     <suppress checks="InterfaceIsType" files="FrameworkConstants\.java"/>

@@ -43,6 +43,7 @@ The project needs JDK 17. Formatting and the build also need Node.js with npm (S
 | `./gradlew clean build` | Compiles and runs the tests, Spotless check and Checkstyle | [CI](workflows/gradle.yml) |
 | `./gradlew bootJar` | Builds the runnable jar in `build/libs/` (the one whose name does not end in `-plain.jar`) | [PR startup gate](workflows/pr-startup-gate.yml) |
 | `./gradlew jibDockerBuild` | Builds the local image `sasanlabs/owasp-vulnerableapp:unreleased` | [PR startup gate](workflows/pr-startup-gate.yml) |
+| `./scripts/runIntegrationTests.sh` | Builds the local image, starts it with the published facade, JSP and PHP apps, and runs the tests in `src/integrationTest` through the facade. Needs port 80. Removes the stack afterwards | [Integration tests](workflows/integration-tests.yml) |
 | `./scripts/testWithModernUI.sh` (`.bat` on Windows) | Builds the local image and starts it with the modern UI at `http://localhost`. Runs `docker compose` in the foreground until stopped | [README](../README.md#testing-with-modern-ui) |
 
 ## After you change something

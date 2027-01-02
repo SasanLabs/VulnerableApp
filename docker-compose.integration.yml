@@ -1,0 +1,17 @@
+# Changes docker-compose.without_llm.yml for the integration tests. Start it with
+# scripts/runIntegrationTests.sh.
+services:
+    VulnerableApp-base:
+      image: sasanlabs/owasp-vulnerableapp:unreleased
+      # Fail if the local build is missing. Do not test the published image instead.
+      pull_policy: never
+
+    mongodb:
+      ports: !reset []
+
+    mailpit:
+      ports: !reset []
+
+    VulnerableApp-facade:
+      ports: !override
+       - "127.0.0.1:80:80"
