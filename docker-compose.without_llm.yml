@@ -1,17 +1,26 @@
 version: "3.9"
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
 services:
     VulnerableApp-base:
+      logging: *default-logging
       image: sasanlabs/owasp-vulnerableapp:latest
       
     VulnerableApp-jsp:
+      logging: *default-logging
       image: sasanlabs/owasp-vulnerableapp-jsp:latest
  
     VulnerableApp-php:
+      logging: *default-logging
       image: sasanlabs/owasp-vulnerableapp-php:latest
       depends_on:
         - mongodb
 
     mongodb:
+      logging: *default-logging
       image: mongo:8.0.12
       ports:
         - "27017:27017"
@@ -19,6 +28,7 @@ services:
         - mongodb_data:/data/db
 
     mailpit:
+      logging: *default-logging
       image: axllent/mailpit:v1.30.1
       restart: unless-stopped
       expose:
@@ -35,6 +45,7 @@ services:
         - mailpit_data:/data
     
     VulnerableApp-facade:
+      logging: *default-logging
       depends_on:
         - VulnerableApp-base
         - VulnerableApp-jsp

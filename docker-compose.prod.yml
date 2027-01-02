@@ -1,7 +1,14 @@
 version: "3.9"
 
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   VulnerableApp-base:
+    logging: *default-logging
     image: sasanlabs/owasp-vulnerableapp:unreleased
     networks:
       - internal
@@ -20,6 +27,7 @@ services:
       # - LOGGING_LEVEL_ORG_HIBERNATE=WARN
 
   VulnerableApp-facade:
+    logging: *default-logging
     depends_on:
       - VulnerableApp-base
     image: sasanlabs/owasp-vulnerableapp-facade:latest
