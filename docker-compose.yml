@@ -20,7 +20,7 @@ services:
     mongodb:
       image: mongo:8.0.12
       ports:
-       - "27017:27017"
+       - "127.0.0.1:27017:27017"
       volumes:
        - mongodb_data:/data/db
       networks:
@@ -31,7 +31,7 @@ services:
     ollama:
       image: ollama/ollama:latest
       ports:
-       - "11434:11434"
+       - "127.0.0.1:11434:11434"
       volumes:
        - ollama_data:/root/.ollama
       healthcheck:
@@ -75,7 +75,7 @@ services:
         ollama-model-init:
           condition: service_completed_successfully
       ports:
-       - "8000:8000"
+       - "127.0.0.1:8000:8000"
       environment:
        - OLLAMA_URL=http://ollama:11434
        - OLLAMA_MODEL=${OLLAMA_MODEL:-phi3:mini}
@@ -92,7 +92,7 @@ services:
       expose:
         - "1025"
       ports:
-        - "8025:8025"
+        - "127.0.0.1:8025:8025"
       environment:
         - MP_MAX_MESSAGES=5000
         - MP_DATABASE=/data/mailpit.db

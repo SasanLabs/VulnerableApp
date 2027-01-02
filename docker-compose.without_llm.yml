@@ -14,7 +14,7 @@ services:
     mongodb:
       image: mongo:8.0.12
       ports:
-        - "27017:27017"
+        - "127.0.0.1:27017:27017"
       volumes:
         - mongodb_data:/data/db
 
@@ -24,7 +24,7 @@ services:
       expose:
         - "1025"
       ports:
-        - "8025:8025"
+        - "127.0.0.1:8025:8025"
       environment:
         - MP_MAX_MESSAGES=5000
         - MP_DATABASE=/data/mailpit.db
