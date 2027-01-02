@@ -25,8 +25,8 @@ benchmark, commit results) is automated via GitHub Actions:
    On other branches, nothing is committed; download the
    `sonarqube-benchmark-artifacts` artifact of the run instead. It holds the raw
    API responses (issues, hotspots, active rules, profiles, analyzer versions),
-   the scanner, server and application logs, the image digests, and a copy of
-   the ground truth.
+   the scanner, server and application logs, `tool-versions.txt` (see below),
+   and a copy of the ground truth.
 
 See [`.github/workflows/sonarqube-benchmark.yml`](../../.github/workflows/sonarqube-benchmark.yml)
 for the full workflow definition. No SonarQube account or repository secret is
@@ -49,7 +49,7 @@ To run it locally, from the repository root:
    ```bash
    docker network create sonarqube
    docker run -d --name sonarqube --network sonarqube -p 127.0.0.1:9000:9000 \
-       -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true sonarqube:26.12.0.136340-community
+       -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true sonarqube:community
    ```
 
 3. Log in as `admin` / `admin`, change the password, create a local project with
@@ -89,24 +89,40 @@ To run it locally, from the repository root:
    docker network rm sonarqube
    ```
 
-## Pinned versions and limits
+## Versions and limits
+
+Each run pulls the latest SonarQube Community Build (`sonarqube:community`, the
+tag the official image documentation uses for that edition), so no update of
+this repository is needed when Sonar releases a new version. The analyzers and
+their rules come with the server image. Each run saves what it used in
+`tool-versions.txt`, in the artifact: the VulnerableApp commit, the server
+version and image digest, the scanner version and the analyzer versions.
+`plugins.json` and `rules-N.json` hold the full lists.
+
+Because the image changes, two runs on the same commit can give different
+results. A new version can add, remove or reclassify rules, change the CWEs they
+declare, or remove a Web API endpoint such as `api/hotspots/search`, which is
+deprecated. An endpoint that is gone makes the export fail visibly instead of
+producing a partial benchmark. Compare `tool-versions.txt` of two runs before
+comparing their results.
+
+The scanner stays pinned. It downloads the analysis engine from the server, so
+it rarely needs to follow server versions.
 
 | Item                    | Value                                                                                                   |
 |-------------------------|---------------------------------------------------------------------------------------------------------|
-| Server                  | `sonarqube:26.12.0.136340-community`                                                                    |
+| Server                  | `sonarqube:community`, the latest Community Build                                                       |
 | Scanner                 | `sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0`                                                       |
-| Analyzers and rules     | Bundled in the server image: Java `9.0.0.60184`, PHP `4.3.0.27406`                                      |
-| Quality profile         | `Sonar way core`, the default Java profile: 263 active rules, 59 of them of type Vulnerability          |
+| Analyzers and rules     | Bundled in the server image; in the first run, Java `9.0.0.60184` and PHP `4.3.0.27406`                 |
+| Quality profile         | `Sonar way core`, the default Java profile; 263 active rules in the first run, 59 of type Vulnerability |
 | Scanned sources         | `src/main/java`, with the compiled classes and the dependency jars                                      |
 | Source and ground truth | The same checkout: the image served by the app is built from it                                         |
 | Bounds                  | 4 GB each for server and scanner, about 5 minutes to start, 20 to scan, about 10 to process, 60 per job |
 
-The workflow also pins both images by digest. To update, change the two
-references (tag and digest) at the top of the workflow and the tags in this file.
-
-The image holds 63 Java rules of type Vulnerability. `Sonar way core`,
-`Sonar way extended` and `Sonar way comprehensive` activate the same 59, so a
-larger one of these profiles would not add any scored finding.
+In the first run (server `26.12.0.136340`), the image held 63 Java rules of type
+Vulnerability. `Sonar way core`, `Sonar way extended` and
+`Sonar way comprehensive` activated the same 59, so a larger one of these
+profiles would not have added any scored finding.
 
 ## Scripts
 
@@ -133,7 +149,7 @@ type Vulnerability: the path, the line SonarQube reports, and the CWE.
   skipped with a warning, because the SAST matcher cannot score it.
 - **Security hotspots** are written to a separate file, uploaded with the
   artifacts, and never sent to the benchmark. See below for why that file is
-  empty with the pinned version.
+  empty with the version of the first run.
 
 ## Rules and benchmark categories
 
@@ -169,9 +185,9 @@ missing login rate limiting (CWE-307), web cache poisoning (CWE-349), file uploa
 
 ## Reading the results
 
-The figures below come from a local run of the workflow steps on 2026-12-20 (UTC),
-on the sources of commit `de31446`. The results file is newer once the workflow
-has run.
+The figures below come from a local run of the workflow steps on 2026-12-20
+(UTC), on the sources of commit `de31446`, with SonarQube Community Build
+`26.12.0.136340`. The results file is newer once the workflow has run.
 
 - **No taint analysis.** Community Build does not include injection vulnerability
   detection, which follows user input through the code, nor the OWASP/CWE
@@ -182,11 +198,11 @@ has run.
 - **Former hotspots count as vulnerabilities.** SonarQube deprecated security
   hotspots in 2026.4, and the rules that raised them
   [now raise vulnerabilities](https://docs.sonarsource.com/sonarqube-server/server-update-and-maintenance/release-notes).
-  The pinned version has no Java or PHP hotspot rule left. The converter follows
+  That version has no Java or PHP hotspot rule left. The converter follows
   the type that SonarQube reports today. In this run, 26 of the 31 issues came
   from rules with the tag `former-hotspot`, including all 9 detected rows:
   `java:S2077` flags SQL queries that are built dynamically, without checking that
-  user input reaches them. The API reference of the pinned server also marks
+  user input reaches them. The API reference of that server also marks
   `api/hotspots/search` as deprecated since 2026.4. The export still calls it, so
   any hotspot of another version would be kept apart.
 - **Supported rules versus the whole benchmark.** `coverage` is over all the

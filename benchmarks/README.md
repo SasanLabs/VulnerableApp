@@ -205,10 +205,11 @@ commercial feature, so it only covers part of the ground truth.
 |---------------------------|-----------------------------------------------------------------------------------|
 | SonarQube Community Build | [`benchmarks/SonarQube/sonarqube-results.json`](SonarQube/sonarqube-results.json) |
 
-Results are auto-updated on `master` every day and on every manual workflow run.
+Results are auto-updated on `master` every day and on every manual workflow run,
+with the latest Community Build; each run records the versions it used.
 
 See [`benchmarks/SonarQube/README.md`](SonarQube/README.md) for workflow
-instructions, local execution, pinned versions, conversion details, how to read
+instructions, local execution, versions, conversion details, how to read
 the results, and the unscored PHP feasibility check.
 
 ---
