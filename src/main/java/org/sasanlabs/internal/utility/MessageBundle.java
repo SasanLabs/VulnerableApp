@@ -1,3 +1,8 @@
+/*
+ * Copyright 2026 SasanLabs
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package org.sasanlabs.internal.utility;
 
 import org.springframework.context.MessageSource;
@@ -10,7 +15,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class MessageBundle {
 
-    private MessageSource messageSource;
+    private final MessageSource messageSource;
 
     public MessageBundle(MessageSource messageSource) {
         this.messageSource = messageSource;

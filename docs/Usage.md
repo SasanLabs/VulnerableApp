@@ -6,6 +6,7 @@ This page collects public links showing how OWASP VulnerableApp is used, evaluat
 
 - [SCAnME: Scanner Comparative Analysis and Metrics for Evaluation (2025) — International Journal of Information Security](https://link.springer.com/article/10.1007/s10207-025-01054-8)
 - [Comparative Analysis of Open-Source Tools for Conducting Static Code Analysis (2023) — Sensors](https://pmc.ncbi.nlm.nih.gov/articles/PMC10535982/)
+- [Mistral 5 Nano Preview vs. Qwen3.8 Flash Next as a Pentest Agent: Same Hour, Better Evidence](https://blog.nickleghorn.com/2026/12/19/mistral-5-nano-preview-vs-qwen3-8-flash-next-as-a-pentest-agent-same-hour-better-evidence/?utm_source=chatgpt.com)
 
 ## Public Scanner Benchmarks
 

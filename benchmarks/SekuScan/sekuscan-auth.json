@@ -1,0 +1,62 @@
+{
+  "username": "session_user",
+  "password": "password123",
+  "login_url": "http://127.0.0.1/VulnerableApp/SessionManagementVulnerability/LEVEL_1?action=login",
+  "login_body": "{\"username\":\"{username}\",\"password\":\"{password}\"}",
+  "additional_logins": [
+    {
+      "url": "http://127.0.0.1/VulnerableApp/SessionManagementVulnerability/LEVEL_2?action=login",
+      "username": "session_user",
+      "password": "password123",
+      "body": "{\"username\":\"{username}\",\"password\":\"{password}\"}"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/SessionManagementVulnerability/LEVEL_3?action=login",
+      "username": "session_user",
+      "password": "password123",
+      "body": "{\"username\":\"{username}\",\"password\":\"{password}\"}"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/SessionManagementVulnerability/LEVEL_4?action=login",
+      "username": "session_user",
+      "password": "password123",
+      "body": "{\"username\":\"{username}\",\"password\":\"{password}\"}"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/SessionManagementVulnerability/LEVEL_5?action=login",
+      "username": "session_user",
+      "password": "password123",
+      "body": "{\"username\":\"{username}\",\"password\":\"{password}\"}"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/SessionManagementVulnerability/LEVEL_6?action=login",
+      "username": "session_user",
+      "password": "password123",
+      "body": "{\"username\":\"{username}\",\"password\":\"{password}\"}"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/IDORVulnerability/LEVEL_1",
+      "username": "Alice",
+      "password": "P@ssw0rd!2026",
+      "fields": "{\"username\":\"{username}\",\"password\":\"{password}\"}"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/IDORVulnerability/LEVEL_2",
+      "username": "Alice",
+      "password": "P@ssw0rd!2026",
+      "fields": "{\"username\":\"{username}\",\"password\":\"{password}\"}"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/IDORVulnerability/LEVEL_3",
+      "username": "Alice",
+      "password": "P@ssw0rd!2026",
+      "fields": "{\"username\":\"{username}\",\"password\":\"{password}\"}"
+    },
+    {
+      "url": "http://127.0.0.1/VulnerableApp/IDORVulnerability/LEVEL_4",
+      "username": "Alice",
+      "password": "P@ssw0rd!2026",
+      "fields": "{\"username\":\"{username}\",\"password\":\"{password}\"}"
+    }
+  ]
+}

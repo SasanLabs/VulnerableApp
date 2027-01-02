@@ -1,0 +1,2456 @@
+{
+  "tool": "sekuscan",
+  "scanType": "DAST",
+  "findings": [
+    {
+      "url": "/VulnerableApp/ws/WebSocketVulnerability/LEVEL_1",
+      "cwe": "CWE-306",
+      "method": "GET",
+      "wascId": "2",
+      "type": "INSECURE_DIRECT_OBJECT_REFERENCE"
+    },
+    {
+      "url": "/VulnerableApp/CommandInjection/LEVEL_1",
+      "cwe": "CWE-78",
+      "method": "GET",
+      "wascId": "31",
+      "type": "COMMAND_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/CommandInjection/LEVEL_2",
+      "cwe": "CWE-78",
+      "method": "GET",
+      "wascId": "31",
+      "type": "COMMAND_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/CommandInjection/LEVEL_3",
+      "cwe": "CWE-78",
+      "method": "GET",
+      "wascId": "31",
+      "type": "COMMAND_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/CommandInjection/LEVEL_4",
+      "cwe": "CWE-78",
+      "method": "GET",
+      "wascId": "31",
+      "type": "COMMAND_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/CommandInjection/LEVEL_5",
+      "cwe": "CWE-78",
+      "method": "GET",
+      "wascId": "31",
+      "type": "COMMAND_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/LDAPInjectionVulnerability/LEVEL_1",
+      "cwe": "CWE-90",
+      "method": "GET",
+      "wascId": "29",
+      "type": "LDAP_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/LDAPInjectionVulnerability/LEVEL_2",
+      "cwe": "CWE-90",
+      "method": "GET",
+      "wascId": "29",
+      "type": "LDAP_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/LDAPInjectionVulnerability/LEVEL_3",
+      "cwe": "CWE-90",
+      "method": "GET",
+      "wascId": "29",
+      "type": "LDAP_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_1",
+      "cwe": "CWE-89",
+      "method": "GET",
+      "wascId": "19",
+      "type": "BLIND_SQL_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_2",
+      "cwe": "CWE-89",
+      "method": "GET",
+      "wascId": "19",
+      "type": "BLIND_SQL_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_1",
+      "cwe": "CWE-89",
+      "method": "GET",
+      "wascId": "19",
+      "type": "ERROR_BASED_SQL_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_2",
+      "cwe": "CWE-89",
+      "method": "GET",
+      "wascId": "19",
+      "type": "ERROR_BASED_SQL_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_3",
+      "cwe": "CWE-89",
+      "method": "GET",
+      "wascId": "19",
+      "type": "ERROR_BASED_SQL_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_4",
+      "cwe": "CWE-89",
+      "method": "GET",
+      "wascId": "19",
+      "type": "ERROR_BASED_SQL_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_1",
+      "cwe": "CWE-89",
+      "method": "GET",
+      "wascId": "19",
+      "type": "UNION_BASED_SQL_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_2",
+      "cwe": "CWE-89",
+      "method": "GET",
+      "wascId": "19",
+      "type": "UNION_BASED_SQL_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/AuthenticationVulnerability/LEVEL_1",
+      "cwe": "CWE-89",
+      "method": "GET",
+      "wascId": "19",
+      "type": "ERROR_BASED_SQL_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_10",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_10",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "SERVER_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_13",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "HEADER_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_13",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "SERVER_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_15",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "SERVER_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_5",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_5",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "SERVER_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_6",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "SERVER_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_8",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "SERVER_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_9",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "HEADER_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_9",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "SERVER_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/WebSocketVulnerability/login",
+      "cwe": "CWE-285",
+      "method": "POST",
+      "wascId": "2",
+      "type": "INSECURE_DIRECT_OBJECT_REFERENCE"
+    },
+    {
+      "url": "/VulnerableApp/ws/WebSocketVulnerability/LEVEL_2",
+      "cwe": "CWE-285",
+      "method": "GET",
+      "wascId": "2",
+      "type": "INSECURE_DIRECT_OBJECT_REFERENCE"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_1",
+      "cwe": "CWE-285",
+      "method": "GET",
+      "wascId": "2",
+      "type": "INSECURE_DIRECT_OBJECT_REFERENCE"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_8",
+      "cwe": "CWE-285",
+      "method": "POST",
+      "wascId": "2",
+      "type": "INSECURE_DIRECT_OBJECT_REFERENCE"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_8",
+      "cwe": "CWE-285",
+      "method": "PUT",
+      "wascId": "2",
+      "type": "INSECURE_DIRECT_OBJECT_REFERENCE"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_6",
+      "cwe": "CWE-285",
+      "method": "POST",
+      "wascId": "2",
+      "type": "INSECURE_DIRECT_OBJECT_REFERENCE"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_6",
+      "cwe": "CWE-285",
+      "method": "GET",
+      "wascId": "2",
+      "type": "INSECURE_DIRECT_OBJECT_REFERENCE"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_9",
+      "cwe": "CWE-285",
+      "method": "POST",
+      "wascId": "2",
+      "type": "INSECURE_DIRECT_OBJECT_REFERENCE"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_9",
+      "cwe": "CWE-285",
+      "method": "PUT",
+      "wascId": "2",
+      "type": "INSECURE_DIRECT_OBJECT_REFERENCE"
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_1",
+      "cwe": "CWE-256",
+      "method": "GET",
+      "wascId": null,
+      "type": "PLAINTEXT_PASSWORD_STORAGE"
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_1",
+      "cwe": "CWE-256",
+      "method": "GET",
+      "wascId": null,
+      "type": "INSECURE_CRYPTOGRAPHIC_STORAGE"
+    },
+    {
+      "url": "/VulnerableApp/AuthenticationVulnerability/LEVEL_1",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "PLAINTEXT_PASSWORD_STORAGE"
+    },
+    {
+      "url": "/VulnerableApp/AuthenticationVulnerability/LEVEL_10",
+      "cwe": "CWE-1391",
+      "method": "POST",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/AuthenticationVulnerability/LEVEL_2",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "PLAINTEXT_PASSWORD_STORAGE"
+    },
+    {
+      "url": "/VulnerableApp/AuthenticationVulnerability/LEVEL_3",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "PLAINTEXT_PASSWORD_STORAGE"
+    },
+    {
+      "url": "/VulnerableApp/AuthenticationVulnerability/LEVEL_8",
+      "cwe": "CWE-1391",
+      "method": "POST",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_2",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "INSECURE_CRYPTOGRAPHIC_STORAGE"
+    },
+    {
+      "url": "/VulnerableApp/AuthenticationVulnerability/LEVEL_10",
+      "cwe": "CWE-916",
+      "method": "POST",
+      "wascId": "13",
+      "type": "WEAK_PASSWORD_HASHING"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_1",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_2",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_3",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_4",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_5",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/WebSocketVulnerability/login",
+      "cwe": "CWE-79",
+      "method": "POST",
+      "wascId": "8",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/ws/WebSocketVulnerability/LEVEL_3",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/h2",
+      "cwe": "CWE-548",
+      "method": "GET",
+      "wascId": "16"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_1",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_1",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_1",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/upload/sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/upload/sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/upload/sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/upload/sekuscan-probe.html",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/upload/sekuscan-probe.html",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/upload/sekuscan-probe.html",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_2",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_2",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/upload/581248866_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/upload/581248866_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/upload/-386179493_sekuscan-probe.html",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/upload/-386179493_sekuscan-probe.html",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_3",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_3",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/upload/-1018318160_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/upload/-1018318160_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_4",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_4",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/upload/1234577011_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/upload/1234577011_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_5",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_5",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/upload/-1054258115_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/upload/-1054258115_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_6",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_7",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_1",
+      "cwe": "CWE-79",
+      "method": "POST",
+      "wascId": "42",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_2",
+      "cwe": "CWE-79",
+      "method": "POST",
+      "wascId": "42",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_3",
+      "cwe": "CWE-79",
+      "method": "POST",
+      "wascId": "42",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_4",
+      "cwe": "CWE-79",
+      "method": "POST",
+      "wascId": "42",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_5",
+      "cwe": "CWE-79",
+      "method": "POST",
+      "wascId": "42",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_6",
+      "cwe": "CWE-79",
+      "method": "POST",
+      "wascId": "42",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_7",
+      "cwe": "CWE-79",
+      "method": "POST",
+      "wascId": "42",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_8",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_8",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_9",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_9",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/UnrestrictedFileUpload/LEVEL_9",
+      "cwe": "CWE-434",
+      "method": "POST",
+      "wascId": "42",
+      "type": "UNCONTROLLED_RESOURCE_CONSUMPTION"
+    },
+    {
+      "url": "/VulnerableApp/upload/873363861_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/upload/873363861_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/upload/873363861_sekuscan-probe.svg",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNCONTROLLED_RESOURCE_CONSUMPTION"
+    },
+    {
+      "url": "/VulnerableApp/upload/-1132116345_sekuscan-probe.html",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNRESTRICTED_FILE_UPLOAD"
+    },
+    {
+      "url": "/VulnerableApp/upload/-1132116345_sekuscan-probe.html",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "PERSISTENT_XSS"
+    },
+    {
+      "url": "/VulnerableApp/upload/-1132116345_sekuscan-probe.html",
+      "cwe": "CWE-434",
+      "method": "GET",
+      "wascId": "42",
+      "type": "UNCONTROLLED_RESOURCE_CONSUMPTION"
+    },
+    {
+      "url": "/VulnerableApp/InsecureDeserialization/LEVEL_2",
+      "cwe": "CWE-330",
+      "method": "GET",
+      "wascId": "11",
+      "type": "OBSCURED_PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/InsecureDeserialization/LEVEL_3",
+      "cwe": "CWE-330",
+      "method": "GET",
+      "wascId": "11",
+      "type": "OBSCURED_PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_1",
+      "cwe": "CWE-330",
+      "method": "POST",
+      "wascId": "11",
+      "type": "PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_1",
+      "cwe": "CWE-330",
+      "method": "GET",
+      "wascId": "11",
+      "type": "PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_1/profile",
+      "cwe": "CWE-330",
+      "method": "GET",
+      "wascId": "11",
+      "type": "PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_2",
+      "cwe": "CWE-330",
+      "method": "POST",
+      "wascId": "11",
+      "type": "PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_2",
+      "cwe": "CWE-330",
+      "method": "GET",
+      "wascId": "11",
+      "type": "PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_2/profile",
+      "cwe": "CWE-330",
+      "method": "GET",
+      "wascId": "11",
+      "type": "PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_3",
+      "cwe": "CWE-330",
+      "method": "POST",
+      "wascId": "11",
+      "type": "OBSCURED_PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_3",
+      "cwe": "CWE-330",
+      "method": "GET",
+      "wascId": "11",
+      "type": "OBSCURED_PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_3/profile",
+      "cwe": "CWE-330",
+      "method": "GET",
+      "wascId": "11",
+      "type": "OBSCURED_PREDICTABLE_SESSION_ID"
+    },
+    {
+      "url": "/VulnerableApp/InsecureDeserialization/LEVEL_4",
+      "cwe": "CWE-502",
+      "method": "GET",
+      "wascId": null,
+      "type": "INSECURE_DESERIALIZATION"
+    },
+    {
+      "url": "/VulnerableApp/InsecureDeserialization/LEVEL_2",
+      "cwe": "CWE-502",
+      "method": "GET",
+      "wascId": null,
+      "type": "INSECURE_DESERIALIZATION"
+    },
+    {
+      "url": "/VulnerableApp/InsecureDeserialization/LEVEL_2",
+      "cwe": "CWE-502",
+      "method": "GET",
+      "wascId": null,
+      "type": "IMPROPER_AUTHORIZATION"
+    },
+    {
+      "url": "/VulnerableApp/LDAPInjectionVulnerability/LEVEL_5",
+      "cwe": "CWE-90",
+      "method": "GET",
+      "wascId": "29",
+      "type": "LDAP_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_1",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_10",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_11",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_12",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_14",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_15",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_2",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_3",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_4",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_5",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_6",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_7",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_8",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/PathTraversal/LEVEL_9",
+      "cwe": "CWE-22",
+      "method": "GET",
+      "wascId": "33",
+      "type": "PATH_TRAVERSAL"
+    },
+    {
+      "url": "/VulnerableApp/SSRFVulnerability/LEVEL_1",
+      "cwe": "CWE-918",
+      "method": "GET",
+      "wascId": null,
+      "type": "SIMPLE_SSRF"
+    },
+    {
+      "url": "/VulnerableApp/SSRFVulnerability/LEVEL_2",
+      "cwe": "CWE-918",
+      "method": "GET",
+      "wascId": null,
+      "type": "SIMPLE_SSRF"
+    },
+    {
+      "url": "/VulnerableApp/SSRFVulnerability/LEVEL_3",
+      "cwe": "CWE-918",
+      "method": "GET",
+      "wascId": null,
+      "type": "SIMPLE_SSRF"
+    },
+    {
+      "url": "/VulnerableApp/SSRFVulnerability/LEVEL_4",
+      "cwe": "CWE-918",
+      "method": "GET",
+      "wascId": null,
+      "type": "SIMPLE_SSRF"
+    },
+    {
+      "url": "/VulnerableApp/SSRFVulnerability/LEVEL_6",
+      "cwe": "CWE-918",
+      "method": "GET",
+      "wascId": null,
+      "type": "SIMPLE_SSRF"
+    },
+    {
+      "url": "/VulnerableApp/SSRFVulnerability/LEVEL_7",
+      "cwe": "CWE-918",
+      "method": "GET",
+      "wascId": null,
+      "type": "SIMPLE_SSRF"
+    },
+    {
+      "url": "/VulnerableApp/SSRFVulnerability/LEVEL_8",
+      "cwe": "CWE-918",
+      "method": "GET",
+      "wascId": null,
+      "type": "SIMPLE_SSRF"
+    },
+    {
+      "url": "/VulnerableApp/WebSocketVulnerability/login",
+      "cwe": "CWE-1385",
+      "method": "POST",
+      "wascId": "37"
+    },
+    {
+      "url": "/VulnerableApp/ws/WebSocketVulnerability/LEVEL_4",
+      "cwe": "CWE-1385",
+      "method": "GET",
+      "wascId": "37"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_2",
+      "cwe": "CWE-337",
+      "method": "POST",
+      "wascId": "1",
+      "type": "WEAK_RANDOM_NUMBER_GENERATION"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_1",
+      "cwe": "CWE-640",
+      "method": "POST",
+      "wascId": "1",
+      "type": "REUSABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_1/validate",
+      "cwe": "CWE-640",
+      "method": "POST",
+      "wascId": "1",
+      "type": "REUSABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_2",
+      "cwe": "CWE-640",
+      "method": "POST",
+      "wascId": "1",
+      "type": "REUSABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_2/validate",
+      "cwe": "CWE-640",
+      "method": "POST",
+      "wascId": "1",
+      "type": "REUSABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_3",
+      "cwe": "CWE-640",
+      "method": "POST",
+      "wascId": "1",
+      "type": "REUSABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_3/validate",
+      "cwe": "CWE-640",
+      "method": "POST",
+      "wascId": "1",
+      "type": "REUSABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_4",
+      "cwe": "CWE-640",
+      "method": "POST",
+      "wascId": "1",
+      "type": "REUSABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_4/validate",
+      "cwe": "CWE-640",
+      "method": "POST",
+      "wascId": "1",
+      "type": "REUSABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_2",
+      "cwe": "CWE-613",
+      "method": "POST",
+      "wascId": "1",
+      "type": "PASSWORD_RESET_TOKEN_WITHOUT_EXPIRY"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_2",
+      "cwe": "CWE-613",
+      "method": "GET",
+      "wascId": "1",
+      "type": "PASSWORD_RESET_TOKEN_WITHOUT_EXPIRY"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_3",
+      "cwe": "CWE-613",
+      "method": "POST",
+      "wascId": "1",
+      "type": "PASSWORD_RESET_TOKEN_WITHOUT_EXPIRY"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_3",
+      "cwe": "CWE-613",
+      "method": "GET",
+      "wascId": "1",
+      "type": "PASSWORD_RESET_TOKEN_WITHOUT_EXPIRY"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_2",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_2",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "PREDICTABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_3",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_3",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "PREDICTABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_1",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_1",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "PREDICTABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_4",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_4",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "PREDICTABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_5",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_5",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "PREDICTABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/password-reset/reset.html",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/password-reset/reset.html",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "PASSWORD_RESET_TOKEN_EXPOSED_VIA_REFERRER"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_7",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_7",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "PASSWORD_RESET_TOKEN_EXPOSED_VIA_REFERRER"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_8",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_8",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "PREDICTABLE_PASSWORD_RESET_TOKEN"
+    },
+    {
+      "url": "/VulnerableApp/XXEVulnerability/LEVEL_1",
+      "cwe": "CWE-611",
+      "method": "POST",
+      "wascId": "43",
+      "type": "XXE"
+    },
+    {
+      "url": "/VulnerableApp/XXEVulnerability/LEVEL_6",
+      "cwe": "CWE-611",
+      "method": "POST",
+      "wascId": "43",
+      "type": "XXE"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_1",
+      "cwe": "CWE-352",
+      "method": "GET",
+      "wascId": "9"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_2",
+      "cwe": "CWE-200",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_2",
+      "cwe": "CWE-200",
+      "method": "POST",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_3",
+      "cwe": "CWE-200",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_3",
+      "cwe": "CWE-200",
+      "method": "POST",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_4",
+      "cwe": "CWE-200",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_4",
+      "cwe": "CWE-200",
+      "method": "POST",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_1",
+      "cwe": "CWE-200",
+      "method": "POST",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_1",
+      "cwe": "CWE-200",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_2",
+      "cwe": "CWE-200",
+      "method": "POST",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_2",
+      "cwe": "CWE-200",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_3",
+      "cwe": "CWE-200",
+      "method": "POST",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_3",
+      "cwe": "CWE-200",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_4",
+      "cwe": "CWE-200",
+      "method": "POST",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_4",
+      "cwe": "CWE-200",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_5",
+      "cwe": "CWE-200",
+      "method": "POST",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_5",
+      "cwe": "CWE-200",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_6",
+      "cwe": "CWE-200",
+      "method": "POST",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_6",
+      "cwe": "CWE-200",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_10",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "USE_OF_BROKEN_CRYPTOGRAPHIC_ALGORITHM"
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_3",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "USE_OF_BROKEN_CRYPTOGRAPHIC_ALGORITHM"
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_4",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "USE_OF_BROKEN_CRYPTOGRAPHIC_ALGORITHM"
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_5",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "WEAK_CRYPTOGRAPHIC_HASH"
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_6",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "WEAK_CRYPTOGRAPHIC_HASH"
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_7",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "WEAK_CRYPTOGRAPHIC_HASH"
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_8",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "WEAK_CRYPTOGRAPHIC_HASH"
+    },
+    {
+      "url": "/VulnerableApp/CryptographicFailures/LEVEL_9",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null,
+      "type": "WEAK_CRYPTOGRAPHIC_HASH"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_1",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_2",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_6",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/XSSInImgTagAttribute/LEVEL_1",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/XSSInImgTagAttribute/LEVEL_2",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/XSSInImgTagAttribute/LEVEL_3",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/XSSInImgTagAttribute/LEVEL_4",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/XSSInImgTagAttribute/LEVEL_5",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/XSSWithHtmlTagInjection/LEVEL_1",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/XSSWithHtmlTagInjection/LEVEL_2",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/XSSWithHtmlTagInjection/LEVEL_3",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8",
+      "type": "REFLECTED_XSS"
+    },
+    {
+      "url": "/VulnerableApp/InsecureDeserialization/LEVEL_1",
+      "cwe": "CWE-502",
+      "method": "GET",
+      "wascId": null,
+      "type": "INSECURE_DESERIALIZATION"
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_10",
+      "cwe": "CWE-307",
+      "method": "POST",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_8",
+      "cwe": "CWE-307",
+      "method": "POST",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/IDORVulnerability/LEVEL_9",
+      "cwe": "CWE-307",
+      "method": "POST",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_10",
+      "cwe": "CWE-307",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_8",
+      "cwe": "CWE-307",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_9",
+      "cwe": "CWE-307",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_5",
+      "cwe": "CWE-307",
+      "method": "POST",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_6",
+      "cwe": "CWE-307",
+      "method": "POST",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_7",
+      "cwe": "CWE-601",
+      "method": "GET",
+      "wascId": "38",
+      "type": "OPEN_REDIRECT_3XX_STATUS_CODE"
+    },
+    {
+      "url": "/VulnerableApp/",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/AuthenticationVulnerability/LEVEL_1/Auth.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/ClickjackingVulnerability/LEVEL_1",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/ClickjackingVulnerability/LEVEL_2",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/ClickjackingVulnerability/LEVEL_3",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/ClickjackingVulnerability/LEVEL_6",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/ClickjackingVulnerability/LEVEL_7",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/allEndPointJson",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/password-reset/reset.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/BlindSQLInjectionVulnerability/LEVEL_1/SQLInjection_Level1.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/CachePoisoning/LEVEL_1/CachePoisoning.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/ClickjackingVulnerability/LEVEL_1/ClickjackingVulnerability.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/ClickjackingVulnerability/LEVEL_1/ClickjackingVulnerability.js",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/ClickjackingVulnerability/LEVEL_4/ClickjackingVulnerability.js",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/CommandInjection/LEVEL_1/CI_Level1.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/CryptographicFailures/LEVEL_1/CryptographicFailures.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/ErrorBasedSQLInjectionVulnerability/LEVEL_1/SQLInjection_Level1.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/IDORVulnerability/LEVEL_1/IDOR.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/InsecureDeserialization/LEVEL_1/InsecureDeserialization.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/JWTVulnerability/LEVEL_1/JWT_Level1.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/LDAPInjectionVulnerability/LEVEL_1/LDAP.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/OTPVulnerability/LEVEL_1/OTP.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/PasswordResetVulnerability/Common/PasswordReset.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/PathTraversal/LEVEL_1/PathTraversal.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/PersistentXSSInHTMLTagVulnerability/LEVEL_1/PersistentXSS.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/SessionManagementVulnerability/LEVEL_1/SessionManagement.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/UnrestrictedFileUpload/LEVEL_1/FileUpload.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/XSSInImgTagAttribute/LEVEL_1/XSS.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/XSSWithHtmlTagInjection/LEVEL_1/XSS.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/XXEVulnerability/LEVEL_1/XXE.html",
+      "cwe": "CWE-1021",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_14",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_16",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_2",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_3",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_4",
+      "cwe": "CWE-347",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_1",
+      "cwe": "CWE-384",
+      "method": "POST",
+      "wascId": "37",
+      "type": "MISSING_LOGOUT_INVALIDATION"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_1/profile",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "MISSING_LOGOUT_INVALIDATION"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_2",
+      "cwe": "CWE-384",
+      "method": "POST",
+      "wascId": "37",
+      "type": "MISSING_LOGOUT_INVALIDATION"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_2/profile",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "MISSING_LOGOUT_INVALIDATION"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_3",
+      "cwe": "CWE-384",
+      "method": "POST",
+      "wascId": "37",
+      "type": "MISSING_LOGOUT_INVALIDATION"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_3/profile",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "MISSING_LOGOUT_INVALIDATION"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_4",
+      "cwe": "CWE-384",
+      "method": "POST",
+      "wascId": "37",
+      "type": "MISSING_LOGOUT_INVALIDATION"
+    },
+    {
+      "url": "/VulnerableApp/SessionManagementVulnerability/LEVEL_4/profile",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "MISSING_LOGOUT_INVALIDATION"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_2",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_1",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_1",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/AuthenticationVulnerability/LEVEL_4",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_2",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_7",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_3",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_4",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_5",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_6",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_8",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/PersistentXSSInHTMLTagVulnerability/LEVEL_9",
+      "cwe": "CWE-79",
+      "method": "GET",
+      "wascId": "8"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_4",
+      "cwe": "CWE-524",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_1",
+      "cwe": "CWE-334",
+      "method": "POST",
+      "wascId": "1",
+      "type": "WEAK_RANDOM_NUMBER_GENERATION"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_1",
+      "cwe": "CWE-613",
+      "method": "POST",
+      "wascId": "1",
+      "type": "PASSWORD_RESET_TOKEN_WITHOUT_EXPIRY"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_1/validate",
+      "cwe": "CWE-613",
+      "method": "POST",
+      "wascId": "1",
+      "type": "PASSWORD_RESET_TOKEN_WITHOUT_EXPIRY"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_2",
+      "cwe": "CWE-613",
+      "method": "POST",
+      "wascId": "1",
+      "type": "PASSWORD_RESET_TOKEN_WITHOUT_EXPIRY"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_2/validate",
+      "cwe": "CWE-613",
+      "method": "POST",
+      "wascId": "1",
+      "type": "PASSWORD_RESET_TOKEN_WITHOUT_EXPIRY"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_1",
+      "cwe": "CWE-799",
+      "method": "POST",
+      "wascId": "1",
+      "type": "NO_LOGIN_RATE_LIMITING"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_2",
+      "cwe": "CWE-799",
+      "method": "POST",
+      "wascId": "1",
+      "type": "NO_LOGIN_RATE_LIMITING"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_3",
+      "cwe": "CWE-799",
+      "method": "POST",
+      "wascId": "1",
+      "type": "NO_LOGIN_RATE_LIMITING"
+    },
+    {
+      "url": "/VulnerableApp/OTPVulnerability/LEVEL_4",
+      "cwe": "CWE-799",
+      "method": "POST",
+      "wascId": "1",
+      "type": "NO_LOGIN_RATE_LIMITING"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_10",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_6",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_9",
+      "cwe": "CWE-640",
+      "method": "GET",
+      "wascId": "1",
+      "type": "INSECURE_PASSWORD_RESET_LINK"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_1",
+      "cwe": "CWE-441",
+      "method": "GET",
+      "wascId": null,
+      "type": "WEB_CACHE_POISONING"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_1",
+      "cwe": "CWE-441",
+      "method": "GET",
+      "wascId": null,
+      "type": "HEADER_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_2",
+      "cwe": "CWE-441",
+      "method": "GET",
+      "wascId": null,
+      "type": "WEB_CACHE_POISONING"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_2",
+      "cwe": "CWE-441",
+      "method": "GET",
+      "wascId": null,
+      "type": "HEADER_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_3",
+      "cwe": "CWE-441",
+      "method": "GET",
+      "wascId": null,
+      "type": "WEB_CACHE_POISONING"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_3",
+      "cwe": "CWE-441",
+      "method": "GET",
+      "wascId": null,
+      "type": "HEADER_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_4",
+      "cwe": "CWE-441",
+      "method": "GET",
+      "wascId": null,
+      "type": "WEB_CACHE_POISONING"
+    },
+    {
+      "url": "/VulnerableApp/CachePoisoning/LEVEL_4",
+      "cwe": "CWE-441",
+      "method": "GET",
+      "wascId": null,
+      "type": "HEADER_INJECTION"
+    },
+    {
+      "url": "/VulnerableApp/XXEVulnerability/LEVEL_2",
+      "cwe": "CWE-611",
+      "method": "POST",
+      "wascId": "43",
+      "type": "XXE"
+    },
+    {
+      "url": "/VulnerableApp/XXEVulnerability/LEVEL_3",
+      "cwe": "CWE-611",
+      "method": "POST",
+      "wascId": "43",
+      "type": "XXE"
+    },
+    {
+      "url": "/VulnerableApp/XXEVulnerability/LEVEL_7",
+      "cwe": "CWE-611",
+      "method": "POST",
+      "wascId": "43",
+      "type": "XXE"
+    },
+    {
+      "url": "/VulnerableApp/XXEVulnerability/LEVEL_9",
+      "cwe": "CWE-611",
+      "method": "POST",
+      "wascId": "43",
+      "type": "XXE"
+    },
+    {
+      "url": "/VulnerableApp/",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/templates/SessionManagementVulnerability/LEVEL_1/SessionManagement.js",
+      "cwe": "CWE-540",
+      "method": "GET",
+      "wascId": null
+    },
+    {
+      "url": "/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_2",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_4",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_5",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_3",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/ErrorBasedSQLInjectionVulnerability/LEVEL_4",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_7",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_2",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_3",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_5",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_6",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_7",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_8",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_9",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/AuthenticationVulnerability/LEVEL_7",
+      "cwe": "CWE-204",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/PasswordResetVulnerability/LEVEL_4",
+      "cwe": "CWE-204",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_1",
+      "cwe": "CWE-601",
+      "method": "GET",
+      "wascId": "38",
+      "type": "OPEN_REDIRECT_3XX_STATUS_CODE"
+    },
+    {
+      "url": "/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_10",
+      "cwe": "CWE-601",
+      "method": "GET",
+      "wascId": "38",
+      "type": "OPEN_REDIRECT_3XX_STATUS_CODE"
+    },
+    {
+      "url": "/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_2",
+      "cwe": "CWE-601",
+      "method": "GET",
+      "wascId": "38",
+      "type": "OPEN_REDIRECT_3XX_STATUS_CODE"
+    },
+    {
+      "url": "/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_3",
+      "cwe": "CWE-601",
+      "method": "GET",
+      "wascId": "38",
+      "type": "OPEN_REDIRECT_3XX_STATUS_CODE"
+    },
+    {
+      "url": "/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_4",
+      "cwe": "CWE-601",
+      "method": "GET",
+      "wascId": "38",
+      "type": "OPEN_REDIRECT_3XX_STATUS_CODE"
+    },
+    {
+      "url": "/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_5",
+      "cwe": "CWE-601",
+      "method": "GET",
+      "wascId": "38",
+      "type": "OPEN_REDIRECT_3XX_STATUS_CODE"
+    },
+    {
+      "url": "/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_6",
+      "cwe": "CWE-601",
+      "method": "GET",
+      "wascId": "38",
+      "type": "OPEN_REDIRECT_3XX_STATUS_CODE"
+    },
+    {
+      "url": "/VulnerableApp/Http3xxStatusCodeBasedInjection/LEVEL_9",
+      "cwe": "CWE-601",
+      "method": "GET",
+      "wascId": "38",
+      "type": "OPEN_REDIRECT_3XX_STATUS_CODE"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_10",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_10",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_13",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_13",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_14",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_14",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_15",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_15",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_16",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_16",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_2",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_2",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_3",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_3",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_4",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_4",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_5",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_5",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_6",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_6",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_8",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_8",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_9",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_9",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_2",
+      "cwe": "CWE-1004",
+      "method": "GET",
+      "wascId": "37"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_1",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_1",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_17",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_17",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_18",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_18",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_19",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_19",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_7",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "CLIENT_SIDE_VULNERABLE_JWT"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_7",
+      "cwe": "CWE-384",
+      "method": "GET",
+      "wascId": "37",
+      "type": "INSECURE_CONFIGURATION_JWT"
+    },
+    {
+      "url": "/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_1",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/BlindSQLInjectionVulnerability/LEVEL_3",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/JWTVulnerability/LEVEL_1",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_1",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    },
+    {
+      "url": "/VulnerableApp/UnionBasedSQLInjectionVulnerability/LEVEL_4",
+      "cwe": "CWE-209",
+      "method": "GET",
+      "wascId": "13"
+    }
+  ]
+}

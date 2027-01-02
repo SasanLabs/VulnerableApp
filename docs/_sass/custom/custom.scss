@@ -1,0 +1,21 @@
+.previous-next-navigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.previous-next-navigation__next {
+  text-align: right;
+}
+
+.previous-next-navigation a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .previous-next-navigation {
+    gap: 1rem;
+  }
+}

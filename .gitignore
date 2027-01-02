@@ -37,6 +37,9 @@ build/
 .vscode/
 .DS_Store
 
+# Generated credentials
+.env
+
 # Python cache
 __pycache__/
 *.pyc
@@ -56,4 +59,4 @@ __pycache__/
 !/benchmarks/sqlmap/sqlmap-results.json
 /benchmarks/Wapiti/wapiti-raw-report.json
 !/benchmarks/Dalfox/dalfox-results.json
-
+!/benchmarks/SekuScan/sekuscan-results.json
