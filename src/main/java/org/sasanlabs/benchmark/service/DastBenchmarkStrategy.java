@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.sasanlabs.beans.ScannerResponseBean;
@@ -39,9 +40,10 @@ import org.springframework.web.client.RestTemplate;
  * surface.
  *
  * <p>Matching is set-based and tolerant to scanner-specific vocabularies: a scanner finding matches
- * a ground-truth row when the URL agrees AND <em>any one of</em> the type-name, CWE, or WASC axes
- * agrees. Scanners that don't speak {@link VulnerabilityType} names (most of them) can therefore
- * still be graded by emitting a CWE or WASC ID alongside their finding.
+ * a ground-truth row when the URL agrees AND either the type name or the ID agrees. The ID is the
+ * finding's CWE, or its WASC ID when it has no usable CWE, because one WASC class can cover many
+ * unrelated types. Scanners that don't speak {@link VulnerabilityType} names (most of them) can
+ * therefore still be graded by emitting a CWE or WASC ID alongside their finding.
  *
  * <p>The ground truth says whether each entry is HTTP or WebSocket. HTTP entries are keyed by URL
  * and request method; WebSocket entries are keyed by URL alone, because a WebSocket level is always
@@ -62,6 +64,8 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
     private static final String AXIS_CWE = "CWE";
     private static final String AXIS_WASC = "WASC";
     private static final String METHOD_ANY = "ANY";
+    private static final String NO_CWE = "0";
+    private static final Pattern NEGATIVE_ID = Pattern.compile("(^|[^A-Za-z])-\\d");
 
     private final RestTemplate restTemplate;
     private final String groundTruthUrl;
@@ -106,7 +110,9 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
             if (keys.isEmpty()) {
                 continue;
             }
-            String signature = String.join("|", keys);
+            // The WASC ID may not be a key, but findings that differ in it are still separate.
+            String signature =
+                    String.join("|", keys) + "|" + normalizeNumericId(finding.getWascId());
             if (!seenFindingSignatures.add(signature)) {
                 continue;
             }
@@ -237,28 +243,38 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
 
     /**
      * Builds the finding's keys with its method, for HTTP entries, and with its URL alone, for
-     * WebSocket entries. A finding does not say which protocol it tested, so both are tried.
+     * WebSocket entries. A finding does not say which protocol it tested, so both are tried. The
+     * WASC ID gets a key only when the finding has no usable CWE.
      */
     private static List<String> keysForFinding(String url, Finding finding) {
         String method =
                 (finding.getMethod() != null && !finding.getMethod().trim().isEmpty())
                         ? finding.getMethod().trim().toUpperCase(Locale.ROOT)
                         : METHOD_ANY;
+        String cwe = normalizeCwe(finding.getCwe());
+        boolean usableCwe = !cwe.isEmpty() && !NO_CWE.equals(cwe);
+        String wasc = usableCwe ? "" : normalizeNumericId(finding.getWascId());
         List<String> keys = new ArrayList<>(6);
         for (String keyMethod : Arrays.asList(method, null)) {
             if (finding.getType() != null && !finding.getType().trim().isEmpty()) {
                 keys.add(typeKey(url, keyMethod, finding.getType()));
             }
-            String cwe = normalizeNumericId(finding.getCwe());
             if (!cwe.isEmpty()) {
                 keys.add(cweKey(url, keyMethod, cwe));
             }
-            String wasc = normalizeNumericId(finding.getWascId());
             if (!wasc.isEmpty()) {
                 keys.add(wascKey(url, keyMethod, wasc));
             }
         }
         return keys;
+    }
+
+    /**
+     * Scanners use 0 or -1 when they have no CWE, and normalizing drops the minus sign. Both become
+     * 0, which no ground-truth row has, so the finding cannot match on it but is still reported.
+     */
+    private static String normalizeCwe(String raw) {
+        return (raw != null && NEGATIVE_ID.matcher(raw).find()) ? NO_CWE : normalizeNumericId(raw);
     }
 
     private static void addKey(Map<String, Set<Integer>> map, String key, int rowIndex) {

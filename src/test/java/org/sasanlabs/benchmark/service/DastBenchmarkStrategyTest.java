@@ -261,6 +261,98 @@ class DastBenchmarkStrategyTest {
         assertThat(result.getUnmatched()).isZero();
     }
 
+    /** WASC-15 is shared by unrelated types, so a header alert must not detect password storage. */
+    @Test
+    void sharedWasc_doesNotMatchWhenCweDiffers() throws Exception {
+        stubGroundTruth(unsecure("/auth/LEVEL_2", VulnerabilityType.PLAINTEXT_PASSWORD_STORAGE));
+
+        BenchmarkResult result =
+                strategy.compare(
+                        input("ZAP", finding("/auth/LEVEL_2", null, "CWE-693", "15", "GET")));
+
+        assertThat(result.getDetected()).isZero();
+        assertThat(result.getMissed()).isEqualTo(1);
+        assertThat(result.getUnmatchedItems())
+                .extracting(Finding::getCwe, Finding::getWascId)
+                .containsExactly(tuple("CWE-693", "15"));
+    }
+
+    @Test
+    void findingsThatDifferOnlyInWasc_areEachReportedAsUnmatched() throws Exception {
+        stubGroundTruth(unsecure("/auth/LEVEL_2", VulnerabilityType.PLAINTEXT_PASSWORD_STORAGE));
+
+        BenchmarkResult result =
+                strategy.compare(
+                        input(
+                                "ZAP",
+                                finding("/auth/LEVEL_2", null, "CWE-693", "14", "GET"),
+                                finding("/auth/LEVEL_2", null, "CWE-693", "15", "GET")));
+
+        assertThat(result.getUnmatched()).isEqualTo(2);
+    }
+
+    @Test
+    void sharedWasc_matchesOnlyTheTypeWithTheFindingsCwe() throws Exception {
+        stubGroundTruth(
+                unsecure(
+                        "/auth/LEVEL_2",
+                        VulnerabilityType.PLAINTEXT_PASSWORD_STORAGE,
+                        VulnerabilityType.WEAK_PASSWORD_HASHING));
+
+        BenchmarkResult result =
+                strategy.compare(
+                        input("ZAP", finding("/auth/LEVEL_2", null, "CWE-256", "15", "GET")));
+
+        assertThat(result.getDetectedItems())
+                .extracting(Finding::getType)
+                .containsExactly("PLAINTEXT_PASSWORD_STORAGE");
+        assertThat(result.getMissed()).isEqualTo(1);
+    }
+
+    @Test
+    void typeStillMatchesWhenCweDiffers() throws Exception {
+        stubGroundTruth(unsecure("/cmd/LEVEL_1", VulnerabilityType.COMMAND_INJECTION));
+
+        BenchmarkResult result =
+                strategy.compare(
+                        input(
+                                "ZAP",
+                                finding(
+                                        "/cmd/LEVEL_1",
+                                        "COMMAND_INJECTION",
+                                        "CWE-78",
+                                        "31",
+                                        null)));
+
+        assertThat(result.getDetected()).isEqualTo(1);
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "0", "CWE-0", "-1", "CWE--1", "not-a-number"})
+    void wascMatches_whenCweIsMissingOrInvalid(String cwe) throws Exception {
+        stubGroundTruth(unsecure("/PathTraversal/LEVEL_1", VulnerabilityType.PATH_TRAVERSAL));
+
+        BenchmarkResult result =
+                strategy.compare(
+                        input("ZAP", finding("/PathTraversal/LEVEL_1", null, cwe, "33", "GET")));
+
+        assertThat(result.getDetected()).isEqualTo(1);
+        assertThat(result.getUnmatched()).isZero();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"-79", "CWE--79"})
+    void negativeCwe_isUnmatchedInsteadOfMatchingItsDigits(String cwe) throws Exception {
+        stubGroundTruth(unsecure("/xss/LEVEL_1", VulnerabilityType.REFLECTED_XSS));
+
+        BenchmarkResult result =
+                strategy.compare(input("ZAP", finding("/xss/LEVEL_1", null, cwe, null, "GET")));
+
+        assertThat(result.getDetected()).isZero();
+        assertThat(result.getUnmatched()).isEqualTo(1);
+    }
+
     @Test
     void nonPositiveGroundTruthIds_doNotMatchFindings() throws Exception {
         stubGroundTruth(unsecure("/sample", VulnerabilityType.SAMPLE_VULNERABILITY));
