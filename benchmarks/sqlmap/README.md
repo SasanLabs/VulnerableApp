@@ -18,11 +18,11 @@ LLMForge and its model downloads are outside this SQL benchmark.
 
 ## Discovery and targets
 
-Discovery starts with the facade's `/sitemap.xml`. The small
-`scripts/sitemap_to_targets.py` adapter keeps every listed URL as it is and adds
-`?id=1` only when a URL has no query. Since SasanLabs/VulnerableApp-facade#139 the
-facade passes the client's Host to the applications, so the sitemap lists the
-facade origin. An older facade image lists Docker-internal hosts that sqlmap cannot
+Discovery starts with the facade's `/sitemap.xml`. The shared
+[`sitemap_to_targets.py`](../common/scripts/sitemap_to_targets.py) script keeps
+every listed URL as it is, and `--default-query id=1` adds `?id=1` only when a URL
+has no query. Since SasanLabs/VulnerableApp-facade#139 the facade passes the
+client's Host to the applications, so the sitemap lists the facade origin. An older facade image lists Docker-internal hosts that sqlmap cannot
 reach, and the run then stops at conversion. sqlmap scans every resulting URL;
 nothing selects vulnerability families, levels, variants, or known-vulnerable
 endpoints. No ground-truth endpoint is read to choose targets. The workflow
@@ -105,13 +105,15 @@ for attempt in {1..40}; do
   curl --fail --silent --max-time 2 http://127.0.0.1/VulnerableApp/ > /dev/null && break
   sleep 2
 done
+python3 -m unittest discover -s benchmarks/common/tests -v
 python3 -m unittest discover -s benchmarks/sqlmap/tests -v
 
 mkdir -p benchmarks/sqlmap/artifacts
 curl --fail http://127.0.0.1/sitemap.xml -o benchmarks/sqlmap/artifacts/sitemap.xml
-python3 benchmarks/sqlmap/scripts/sitemap_to_targets.py \
+python3 benchmarks/common/scripts/sitemap_to_targets.py \
   --sitemap benchmarks/sqlmap/artifacts/sitemap.xml \
-  --output benchmarks/sqlmap/artifacts/targets.txt
+  --output benchmarks/sqlmap/artifacts/targets.txt \
+  --default-query id=1
 ```
 
 Check out the newest stable tag as the workflow does, then run its sqlmap CLI

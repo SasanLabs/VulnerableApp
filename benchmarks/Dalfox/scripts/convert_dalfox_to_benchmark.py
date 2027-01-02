@@ -49,11 +49,12 @@ Notes
 - Every finding in the report becomes a benchmark finding with Dalfox's own
   method and CWE. The workflow runs Dalfox with ``--only-poc v`` so the report
   only holds verified XSS. Matching against the ground truth, including the
-  method and de-duplication, is done by the benchmark endpoint.
+  method, is done by the benchmark endpoint.
 - URLs are cleaned to remove query parameters and fragments.
-- Findings are sorted by URL, method and CWE. Dalfox does not report them in a
-  stable order, so this way the committed findings and results only change when
-  the detections do.
+- Findings are sorted by URL, method and CWE, and identical ones are written once.
+  Dalfox reports every payload that worked, and neither their number nor their
+  order is stable, so this way the committed findings and results only change
+  when the detections do.
 """
 
 import argparse
@@ -79,8 +80,8 @@ def convert(report):
     findings = report.get("findings") if isinstance(report, dict) else None
     if not isinstance(findings, list):
         raise ValueError("Not a Dalfox JSON report, it has no findings list")
-    converted = sorted((convert_finding(f) for f in findings), key=lambda f: (f["url"], f["method"], f["cwe"]))
-    return {"tool": "Dalfox", "scanType": "DAST", "findings": converted}
+    converted = {(f["url"], f["method"], f["cwe"]): f for f in map(convert_finding, findings)}
+    return {"tool": "Dalfox", "scanType": "DAST", "findings": [converted[key] for key in sorted(converted)]}
 
 
 def main():

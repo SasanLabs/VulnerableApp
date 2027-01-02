@@ -5,10 +5,12 @@ import sys
 import tempfile
 import unittest
 
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
 from convert_dalfox_to_benchmark import convert
 
-FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
-SCRIPTS = Path(__file__).resolve().parent
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 BASE = "http://127.0.0.1:19090/VulnerableApp"
 
 
@@ -34,13 +36,26 @@ class ConvertTest(unittest.TestCase):
     def test_clean_report_has_no_findings(self):
         self.assertEqual(convert(report("negative"))["findings"], [])
 
-    def test_method_cwe_and_repeated_findings_are_left_to_the_benchmark(self):
+    def test_method_and_cwe_are_left_to_the_benchmark(self):
         raw = report("positive")
         raw["findings"][1].update(method="POST", cwe="CWE-83")
-        raw["findings"].append(raw["findings"][0])
         self.assertEqual(
             [(f["method"], f["cwe"]) for f in convert(raw)["findings"]],
-            [("POST", "CWE-83"), ("GET", "CWE-79"), ("GET", "CWE-79")],
+            [("POST", "CWE-83"), ("GET", "CWE-79")],
+        )
+
+    def test_payloads_that_give_the_same_finding_are_written_once(self):
+        raw = report("positive")
+        first = raw["findings"][0]
+        raw["findings"] += [
+            dict(first, data=first["data"] + "%20other"),
+            dict(first, method="POST"),
+            dict(first, cwe="CWE-83"),
+        ]
+        url = BASE + "/XSSWithHtmlTagInjection/LEVEL_1"
+        self.assertEqual(
+            [(f["method"], f["cwe"]) for f in convert(raw)["findings"] if f["url"] == url],
+            [("GET", "CWE-79"), ("GET", "CWE-83"), ("POST", "CWE-79")],
         )
 
     def test_findings_are_sorted_so_dalfox_order_does_not_change_the_output(self):

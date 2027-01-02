@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'benchmarks/Dalfox/**'
+      - 'benchmarks/common/**'
       - '.github/workflows/dalfox-benchmark.yml'
 
 # The results commit pushes with GH_TRAFFIC_TOKEN, so the job token only needs to read
@@ -29,8 +30,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Test report conversion
-        run: python3 -m unittest discover -s benchmarks/Dalfox/scripts -v
+      - name: Test report conversion and sitemap input
+        run: |
+          python3 -m unittest discover -s benchmarks/common/tests -v
+          python3 -m unittest discover -s benchmarks/Dalfox/tests -v
 
       - name: Install latest Dalfox release
         env:
@@ -66,17 +69,9 @@ jobs:
           curl --fail --show-error --silent --max-time 30 http://127.0.0.1/sitemap.xml \
             -o benchmarks/Dalfox/artifacts/sitemap.xml
           # Dalfox has no sitemap input, so the sitemap URLs are passed as a URL list.
-          python3 - <<'PY'
-          from pathlib import Path
-          import xml.etree.ElementTree as ET
-          artifacts = Path('benchmarks/Dalfox/artifacts')
-          sitemap = ET.parse(artifacts / 'sitemap.xml').getroot()
-          urls = [loc.text.strip() for loc in sitemap.findall('{*}url/{*}loc') if (loc.text or '').strip()]
-          if not urls:
-              raise SystemExit('Sitemap contains no target URLs')
-          (artifacts / 'targets.txt').write_text('\n'.join(urls) + '\n')
-          print(f'{len(urls)} target URLs')
-          PY
+          python3 benchmarks/common/scripts/sitemap_to_targets.py \
+            --sitemap benchmarks/Dalfox/artifacts/sitemap.xml \
+            --output benchmarks/Dalfox/artifacts/targets.txt
 
       - name: Run Dalfox CLI
         shell: bash
@@ -85,10 +80,13 @@ jobs:
           # The challenge pages render these responses as HTML, but Spring answers text/plain
           # unless the request accepts HTML. The */* fallback keeps levels that only answer
           # JSON from refusing every request with 406. Every URL is on the facade host, and
-          # Dalfox skips targets past 100 per host by default.
+          # Dalfox skips targets past 100 per host by default. Levels with a required parameter
+          # answer application/problem+json without it, and only --deep-scan keeps Dalfox from
+          # skipping those. It also tries every payload, so the payloads per parameter are capped.
           status=0
           dalfox scan -i file benchmarks/Dalfox/artifacts/targets.txt \
             -H 'Accept: text/html,*/*;q=0.8' --only-poc v \
+            --deep-scan --max-payloads-per-param 50 \
             --max-targets-per-host "$(grep -c . benchmarks/Dalfox/artifacts/targets.txt)" \
             --workers 10 --max-concurrent-targets 10 --no-color \
             -f json -o benchmarks/Dalfox/artifacts/dalfox-report.json \

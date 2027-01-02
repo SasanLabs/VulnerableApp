@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'benchmarks/sqlmap/**'
+      - 'benchmarks/common/**'
       - '.github/workflows/sqlmap-benchmark.yml'
 
 # The results commit pushes with GH_TRAFFIC_TOKEN, so the job token only needs to read
@@ -29,7 +30,9 @@ jobs:
           python-version: '3.12'
 
       - name: Test native-report conversion and sitemap input
-        run: python3 -m unittest discover -s benchmarks/sqlmap/tests -v
+        run: |
+          python3 -m unittest discover -s benchmarks/common/tests -v
+          python3 -m unittest discover -s benchmarks/sqlmap/tests -v
 
       - name: Verify pipeline exit status with a dummy process
         shell: bash
@@ -104,9 +107,10 @@ jobs:
           mkdir -p benchmarks/sqlmap/artifacts
           curl --fail --show-error --silent --max-time 30 http://127.0.0.1/sitemap.xml \
             -o benchmarks/sqlmap/artifacts/sitemap.xml
-          python3 benchmarks/sqlmap/scripts/sitemap_to_targets.py \
+          python3 benchmarks/common/scripts/sitemap_to_targets.py \
             --sitemap benchmarks/sqlmap/artifacts/sitemap.xml \
-            --output benchmarks/sqlmap/artifacts/targets.txt
+            --output benchmarks/sqlmap/artifacts/targets.txt \
+            --default-query id=1
 
       - name: Run sqlmap CLI
         shell: bash
