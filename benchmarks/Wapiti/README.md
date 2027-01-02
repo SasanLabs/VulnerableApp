@@ -71,5 +71,5 @@ curl -X POST http://localhost/VulnerableApp/scanner/benchmark \
 ### 6. Run Converter Tests
 
 ```bash
-pytest benchmarks/Wapiti/scripts/ -v
+pytest benchmarks/Wapiti/tests/ -v
 ```

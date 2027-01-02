@@ -1,3 +1,8 @@
+/*
+ * Copyright 2026 SasanLabs
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package org.sasanlabs.internal.utility.websocket;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -88,7 +93,7 @@ class VulnerableAppWebSocketHandlerTest {
                 .isInstanceOf(WebSocketHandlingException.class)
                 .hasMessageNotContaining("boom")
                 .hasCauseInstanceOf(IOException.class)
-                .getCause()
+                .cause()
                 .hasMessage("boom");
     }
 

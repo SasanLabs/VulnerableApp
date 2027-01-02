@@ -24,7 +24,6 @@ echo SMTP_PASSWORD=%SMTP_PASSWORD%
 echo APP_BASE_URL=%APP_BASE_URL%
 ) > .env
 
-echo .env generated:
-type .env
+echo .env generated with random credentials
 
 docker compose -f ../../docker-compose.prod.yml up -d

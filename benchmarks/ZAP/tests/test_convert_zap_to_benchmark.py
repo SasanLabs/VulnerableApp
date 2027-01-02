@@ -4,14 +4,14 @@ test_convert_zap_to_benchmark.py
 Unit tests for the ZAP → benchmark conversion script.
 
 Run:
-    python3 -m pytest benchmarks/ZAP/scripts/test_convert_zap_to_benchmark.py -v
+    python3 -m pytest benchmarks/ZAP/tests/test_convert_zap_to_benchmark.py -v
     # or from repo root:
-    python3 -m pytest benchmarks/ZAP/scripts/ -v
+    python3 -m pytest benchmarks/ZAP/tests/ -v
 """
 
 import sys
 import os
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 
 from convert_zap_to_benchmark import convert, _cwe_tag, _normalise_id
 

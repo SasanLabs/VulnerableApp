@@ -87,17 +87,28 @@ startup_script.bat
 
 ## Checking Credentials
 
+Run the commands in this section from the root of the repository. If you are still in
+`scripts/productionize`, run `cd ../..` first (`cd ..\..` on Windows).
+
 The generated credentials are written to `.env` in the `scripts/productionize/` directory:
 
 ```bash
 cat scripts/productionize/.env
 ```
 
-This file is regenerated on every run. Never commit it:
+This file is regenerated on every run. Git ignores it, because `.env` is in the `.gitignore` of
+this repository. Never commit or share it.
+
+The rule does not apply to a file that Git already tracks. If you added `.env` to Git earlier, stop
+tracking it:
 
 ```bash
-echo ".env" >> .gitignore
+git rm --cached -f scripts/productionize/.env
 ```
+
+This command removes the file from the Git index, also if you staged a new version of it. The file
+stays on your computer. `-f` is necessary only if the staged version is different from both the last
+commit and the file on your computer.
 
 ---
 
