@@ -172,8 +172,7 @@ report. Both DAST and SAST scanners are supported via the same endpoint:
 
 Running the scanner itself is out of scope — you supply the JSON. See
 [`benchmarks/README.md`](benchmarks/README.md) for the full input/output
-schemas, matching rules, canonical vulnerability-type vocabulary, and `curl`
-examples.
+schemas, matching rules, and `curl` examples.
 
 ## Contact
 In case you are stuck with any of the steps or understanding anything related to project and its goals, feel free to shoot a mail at karan.sasan@owasp.org or raise an [issue](https://github.com/SasanLabs/VulnerableApp/issues) and we will try our best to help you.

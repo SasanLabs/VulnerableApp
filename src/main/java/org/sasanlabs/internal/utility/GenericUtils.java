@@ -5,6 +5,8 @@
 
 package org.sasanlabs.internal.utility;
 
+import java.util.List;
+
 /**
  * Generic Internal Utility class.
  *
@@ -37,5 +39,10 @@ public final class GenericUtils {
         return ex.getCause() == null
                 ? ex.getMessage()
                 : ex.getMessage() + "; nested exception is " + ex.getCause();
+    }
+
+    /** Returns a read-only copy of the list, or an empty list when it is null. */
+    public static <T> List<T> immutableCopy(List<T> list) {
+        return list == null ? List.of() : List.copyOf(list);
     }
 }

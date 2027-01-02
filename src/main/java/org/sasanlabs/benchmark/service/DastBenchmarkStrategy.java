@@ -5,10 +5,10 @@
 
 package org.sasanlabs.benchmark.service;
 
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -16,110 +16,102 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Stream;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.sasanlabs.beans.ScannerResponseBean;
 import org.sasanlabs.benchmark.model.BenchmarkResult;
+import org.sasanlabs.benchmark.model.DastGroundTruthEntry;
+import org.sasanlabs.benchmark.model.DastVulnerability;
 import org.sasanlabs.benchmark.model.Finding;
 import org.sasanlabs.benchmark.model.ScannerFindings;
 import org.sasanlabs.internal.utility.Protocol;
-import org.sasanlabs.vulnerability.types.VulnerabilityType;
+import org.sasanlabs.internal.utility.Variant;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestClientException;
-import org.springframework.web.client.RestTemplate;
 
 /**
- * Compares scanner findings against VulnerableApp's DAST ground truth (fetched from the {@code
- * /scanner/dast} HTTP endpoint) and produces coverage / missed / unmatched metrics.
- *
- * <p>The ground-truth source is an HTTP URL rather than an in-process bean so the comparator works
- * unchanged when VulnerableApp is composed behind VulnerableApp-facade with other backing apps —
- * point the property at the facade's aggregated endpoint and coverage reflects the full attack
- * surface.
- *
- * <p>Matching is set-based and tolerant to scanner-specific vocabularies: a scanner finding matches
- * a ground-truth row when the URL agrees AND <em>any one of</em> the type-name, CWE, or WASC axes
- * agrees. Scanners that don't speak {@link VulnerabilityType} names (most of them) can therefore
- * still be graded by emitting a CWE or WASC ID alongside their finding.
+ * Scores one application's DAST findings. A finding is first looked up by endpoint, then matched
+ * against the {@link ExpectedFinding}s of that endpoint.
  *
  * <p>The ground truth says whether each entry is HTTP or WebSocket. HTTP entries are keyed by URL
  * and request method; WebSocket entries are keyed by URL alone, because a WebSocket level is always
  * opened with a GET handshake and that method says nothing about which frames were tested.
- *
- * <p>Only {@code UNSECURE} ground-truth entries count toward expected — a scanner finding against a
- * {@code SECURE} URL is treated as unmatched (out of scope rather than a true false positive, since
- * hardening / SSL-style alerts on a SECURE URL aren't modelled here as vulnerabilities).
  */
 @Service
-public class DastBenchmarkStrategy implements BenchmarkStrategy {
+public class DastBenchmarkStrategy implements BenchmarkStrategy<DastGroundTruthEntry> {
 
     private static final Logger LOGGER = LogManager.getLogger(DastBenchmarkStrategy.class);
 
-    private static final String UNSECURE_VARIANT = "UNSECURE";
-    private static final String KEY_SEPARATOR = "::";
-    private static final String AXIS_TYPE = "TYPE";
-    private static final String AXIS_CWE = "CWE";
-    private static final String AXIS_WASC = "WASC";
     private static final String METHOD_ANY = "ANY";
 
-    private final RestTemplate restTemplate;
-    private final String groundTruthUrl;
-
-    /**
-     * The context path this instance is served under, used to reduce scanner findings and
-     * ground-truth entries to a common key. Read from configuration rather than hardcoded: {@code
-     * benchmark.dast.ground-truth.url} already follows {@code server.servlet.context-path}, so a
-     * fixed value here would disagree with the very URLs it is comparing. Empty for a root
-     * deployment, which strips nothing.
-     */
     private final String contextPath;
 
-    public DastBenchmarkStrategy(
-            RestTemplate restTemplate,
-            @Value("${benchmark.dast.ground-truth.url}") String groundTruthUrl,
-            @Value("${server.servlet.context-path:}") String contextPath) {
-        this.restTemplate = restTemplate;
-        this.groundTruthUrl = groundTruthUrl;
+    public DastBenchmarkStrategy(@Value("${server.servlet.context-path:}") String contextPath) {
         this.contextPath = contextPath;
     }
 
     @Override
-    public BenchmarkResult compare(ScannerFindings input) throws IOException {
-        List<ScannerResponseBean> groundTruth = fetchGroundTruth();
+    public BenchmarkResult compare(ScannerFindings input, List<DastGroundTruthEntry> groundTruth) {
+        Map<ExpectedFinding, Finding> expectedItems = new LinkedHashMap<>();
+        Map<EndpointKey, List<ExpectedFinding>> expectedByEndpoint =
+                groupByEndpoint(groundTruth, expectedItems);
 
-        List<Finding> expectedRows = new ArrayList<>();
-        Map<String, Set<Integer>> keyToExpected = buildExpectedIndex(groundTruth, expectedRows);
-
-        Set<Integer> detectedIndices = new LinkedHashSet<>();
+        List<List<ExpectedFinding>> candidates = new ArrayList<>();
         List<Finding> unmatchedItems = new ArrayList<>();
-        Set<String> seenFindingSignatures = new HashSet<>();
+        for (Finding finding : uniqueFindings(input)) {
+            List<ExpectedFinding> matches = matchesOf(finding, expectedByEndpoint);
+            if (matches.isEmpty()) {
+                unmatchedItems.add(finding);
+            } else {
+                candidates.add(matches);
+            }
+        }
+        Set<ExpectedFinding> credited = creditOnePerFinding(candidates);
 
-        List<Finding> rawFindings =
-                (input.getFindings() != null) ? input.getFindings() : new ArrayList<>();
-        for (Finding finding : rawFindings) {
+        List<Finding> detectedItems = new ArrayList<>();
+        List<Finding> missedItems = new ArrayList<>();
+        expectedItems.forEach(
+                (expected, item) ->
+                        (credited.contains(expected) ? detectedItems : missedItems).add(item));
+
+        int totalExpected = expectedItems.size();
+        if (totalExpected == 0) {
+            LOGGER.warn(
+                    "Ground truth is empty; coverage cannot be computed and will be reported as"
+                            + " 0.0");
+        }
+        return new BenchmarkResult(
+                input.getTool(),
+                totalExpected == 0 ? 0.0 : detectedItems.size() * 100.0 / totalExpected,
+                totalExpected,
+                detectedItems.size(),
+                missedItems.size(),
+                unmatchedItems.size(),
+                detectedItems,
+                missedItems,
+                unmatchedItems);
+    }
+
+    /** The findings with a normalised URL, each listed once, without those that name no issue. */
+    private List<Finding> uniqueFindings(ScannerFindings input) {
+        List<Finding> unique = new ArrayList<>();
+        if (input.getFindings() == null) {
+            return unique;
+        }
+        Set<List<String>> seen = new HashSet<>();
+        for (Finding finding : input.getFindings()) {
             if (finding == null || finding.getUrl() == null) {
                 continue;
             }
             String url = normalizeUrl(finding.getUrl(), contextPath);
-            List<String> keys = keysForFinding(url, finding);
-            if (keys.isEmpty()) {
+            String cwe = normalizeNumericId(finding.getCwe());
+            String wasc = normalizeNumericId(finding.getWascId());
+            String type = upperCaseOr(finding.getType(), "");
+            if (cwe.isEmpty() && wasc.isEmpty() && type.isEmpty()) {
                 continue;
             }
-            String signature = String.join("|", keys);
-            if (!seenFindingSignatures.add(signature)) {
-                continue;
-            }
-
-            Set<Integer> hits = new LinkedHashSet<>();
-            for (String key : keys) {
-                Set<Integer> rows = keyToExpected.get(key);
-                if (rows != null) {
-                    hits.addAll(rows);
-                }
-            }
-            if (hits.isEmpty()) {
-                unmatchedItems.add(
+            if (seen.add(List.of(url, methodOf(finding.getMethod()), cwe, wasc, type))) {
+                unique.add(
                         new Finding(
                                 url,
                                 finding.getType(),
@@ -128,161 +120,126 @@ public class DastBenchmarkStrategy implements BenchmarkStrategy {
                                 finding.getCwe(),
                                 finding.getWascId(),
                                 finding.getMethod()));
-            } else {
-                detectedIndices.addAll(hits);
             }
         }
-
-        List<Finding> detectedItems = new ArrayList<>();
-        List<Finding> missedItems = new ArrayList<>();
-        for (int i = 0; i < expectedRows.size(); i++) {
-            if (detectedIndices.contains(i)) {
-                detectedItems.add(expectedRows.get(i));
-            } else {
-                missedItems.add(expectedRows.get(i));
-            }
-        }
-
-        int totalExpected = expectedRows.size();
-        int detected = detectedIndices.size();
-        double coverage;
-        if (totalExpected == 0) {
-            LOGGER.warn(
-                    "Ground truth is empty; coverage cannot be computed and will be reported as"
-                            + " 0.0");
-            coverage = 0.0;
-        } else {
-            coverage = detected * 100.0 / totalExpected;
-        }
-
-        return new BenchmarkResult(
-                input.getTool(),
-                coverage,
-                totalExpected,
-                detected,
-                missedItems.size(),
-                unmatchedItems.size(),
-                detectedItems,
-                missedItems,
-                unmatchedItems);
-    }
-
-    private List<ScannerResponseBean> fetchGroundTruth() throws IOException {
-        try {
-            ScannerResponseBean[] response =
-                    restTemplate.getForObject(groundTruthUrl, ScannerResponseBean[].class);
-            return (response == null) ? Collections.emptyList() : Arrays.asList(response);
-        } catch (RestClientException rce) {
-            throw new IOException("Failed to fetch DAST ground truth from " + groundTruthUrl, rce);
-        }
-    }
-
-    private Map<String, Set<Integer>> buildExpectedIndex(
-            List<ScannerResponseBean> groundTruth, List<Finding> rowsOut) {
-        Map<String, Set<Integer>> keyToRows = new LinkedHashMap<>();
-        Set<String> seenRowSignatures = new HashSet<>();
-        for (ScannerResponseBean entry : groundTruth) {
-            if (!UNSECURE_VARIANT.equalsIgnoreCase(entry.getVariant())) {
-                continue;
-            }
-            String url = normalizeUrl(entry.getUrl(), contextPath);
-            String method =
-                    Protocol.orDefault(entry.getProtocol())
-                            .getMethodIfApplicable(
-                                    (entry.getRequestMethod() != null)
-                                            ? entry.getRequestMethod().name()
-                                            : METHOD_ANY);
-            List<VulnerabilityType> types = entry.getVulnerabilityTypes();
-            if (types == null) {
-                continue;
-            }
-            for (VulnerabilityType type : types) {
-                String rowSignature = keyPrefix(url, method) + type.name();
-                if (!seenRowSignatures.add(rowSignature)) {
-                    continue;
-                }
-                int rowIndex = rowsOut.size();
-                rowsOut.add(buildExpectedFinding(url, type, method));
-                addAxisKeys(keyToRows, rowIndex, url, method, type);
-                if (method != null) {
-                    addAxisKeys(keyToRows, rowIndex, url, METHOD_ANY, type);
-                }
-            }
-        }
-        return keyToRows;
-    }
-
-    private static void addAxisKeys(
-            Map<String, Set<Integer>> keyToRows,
-            int rowIndex,
-            String url,
-            String method,
-            VulnerabilityType type) {
-        addKey(keyToRows, typeKey(url, method, type.name()), rowIndex);
-        Integer cweId = type.getCweID();
-        if (cweId != null && cweId > 0) {
-            addKey(keyToRows, cweKey(url, method, cweId.toString()), rowIndex);
-        }
-        Integer wascId = type.getWascID();
-        if (wascId != null && wascId > 0) {
-            addKey(keyToRows, wascKey(url, method, wascId.toString()), rowIndex);
-        }
-    }
-
-    private static Finding buildExpectedFinding(String url, VulnerabilityType type, String method) {
-        String cwe = (type.getCweID() != null) ? "CWE-" + type.getCweID() : null;
-        String wasc = (type.getWascID() != null) ? type.getWascID().toString() : null;
-        return new Finding(url, type.name(), null, null, cwe, wasc, method);
+        return unique;
     }
 
     /**
-     * Builds the finding's keys with its method, for HTTP entries, and with its URL alone, for
-     * WebSocket entries. A finding does not say which protocol it tested, so both are tried.
+     * The vulnerabilities a finding can be, closest first. A finding does not say which protocol it
+     * tested, so both the HTTP and the WebSocket endpoint at its URL are tried.
      */
-    private static List<String> keysForFinding(String url, Finding finding) {
-        String method =
-                (finding.getMethod() != null && !finding.getMethod().trim().isEmpty())
-                        ? finding.getMethod().trim().toUpperCase(Locale.ROOT)
-                        : METHOD_ANY;
-        List<String> keys = new ArrayList<>(6);
-        for (String keyMethod : Arrays.asList(method, null)) {
-            if (finding.getType() != null && !finding.getType().trim().isEmpty()) {
-                keys.add(typeKey(url, keyMethod, finding.getType()));
+    private static List<ExpectedFinding> matchesOf(
+            Finding finding, Map<EndpointKey, List<ExpectedFinding>> expectedByEndpoint) {
+        EndpointKey http = new EndpointKey(finding.getUrl(), methodOf(finding.getMethod()));
+        EndpointKey webSocket = new EndpointKey(finding.getUrl(), null);
+        return Stream.of(http, webSocket)
+                .flatMap(key -> expectedByEndpoint.getOrDefault(key, List.of()).stream())
+                .filter(expected -> expected.matches(finding))
+                .sorted(
+                        Comparator.comparingLong(
+                                        (ExpectedFinding expected) -> expected.matchCount(finding))
+                                .reversed())
+                .toList();
+    }
+
+    /**
+     * Credits each finding with at most one vulnerability, crediting as many as possible so the
+     * score does not depend on the order of the findings.
+     */
+    private static Set<ExpectedFinding> creditOnePerFinding(
+            List<List<ExpectedFinding>> candidates) {
+        Map<ExpectedFinding, Integer> findingByExpected = new HashMap<>();
+        for (int finding = 0; finding < candidates.size(); finding++) {
+            credit(finding, candidates, findingByExpected, new HashSet<>());
+        }
+        return findingByExpected.keySet();
+    }
+
+    /**
+     * Augmenting-path step: moves an earlier finding to another vulnerability if that frees one up.
+     */
+    private static boolean credit(
+            int finding,
+            List<List<ExpectedFinding>> candidates,
+            Map<ExpectedFinding, Integer> findingByExpected,
+            Set<ExpectedFinding> visited) {
+        for (ExpectedFinding expected : candidates.get(finding)) {
+            if (!visited.add(expected)) {
+                continue;
             }
-            String cwe = normalizeNumericId(finding.getCwe());
-            if (!cwe.isEmpty()) {
-                keys.add(cweKey(url, keyMethod, cwe));
-            }
-            String wasc = normalizeNumericId(finding.getWascId());
-            if (!wasc.isEmpty()) {
-                keys.add(wascKey(url, keyMethod, wasc));
+            Integer holder = findingByExpected.get(expected);
+            if (holder == null || credit(holder, candidates, findingByExpected, visited)) {
+                findingByExpected.put(expected, finding);
+                return true;
             }
         }
-        return keys;
+        return false;
     }
 
-    private static void addKey(Map<String, Set<Integer>> map, String key, int rowIndex) {
-        map.computeIfAbsent(key, k -> new LinkedHashSet<>()).add(rowIndex);
+    /**
+     * Groups the expected vulnerabilities by endpoint and adds each, in order, to {@code
+     * expectedItems} with the item it is reported as. HTTP vulnerabilities are also grouped under
+     * {@link #METHOD_ANY}, for findings without a method.
+     */
+    private Map<EndpointKey, List<ExpectedFinding>> groupByEndpoint(
+            List<DastGroundTruthEntry> groundTruth, Map<ExpectedFinding, Finding> expectedItems) {
+        Map<EndpointKey, List<ExpectedFinding>> byEndpoint = new HashMap<>();
+        Set<List<Object>> seen = new HashSet<>();
+        for (DastGroundTruthEntry entry : groundTruth) {
+            if (entry.getVariant() != Variant.UNSECURE || entry.getVulnerabilities() == null) {
+                continue;
+            }
+            String url = normalizeUrl(entry.getUrl(), contextPath);
+            // A null method marks a WebSocket row; HTTP rows without a method carry METHOD_ANY.
+            String method =
+                    Protocol.orDefault(entry.getProtocol())
+                            .getMethodIfApplicable(methodOf(entry.getMethod()));
+            EndpointKey endpoint = new EndpointKey(url, method);
+            for (DastVulnerability vulnerability : entry.getVulnerabilities()) {
+                List<Integer> cweIds = positiveIds(vulnerability.getCweIds());
+                List<Integer> wascIds = positiveIds(vulnerability.getWascIds());
+                String label = vulnerability.getLabel();
+                label = label == null || label.isBlank() ? null : label.trim();
+                ExpectedFinding expected = new ExpectedFinding(label, cweIds, wascIds);
+                if (!expected.isMatchable()
+                        || !seen.add(List.of(endpoint, upperCaseOr(label, ""), cweIds, wascIds))) {
+                    continue;
+                }
+                expectedItems.put(expected, expected.toFinding(endpoint));
+                byEndpoint.computeIfAbsent(endpoint, k -> new ArrayList<>()).add(expected);
+                if (method != null && !METHOD_ANY.equals(method)) {
+                    byEndpoint
+                            .computeIfAbsent(
+                                    new EndpointKey(url, METHOD_ANY), k -> new ArrayList<>())
+                            .add(expected);
+                }
+            }
+        }
+        return byEndpoint;
     }
 
-    /** Starts a key with the method when there is one, and with the URL alone otherwise. */
-    private static String keyPrefix(String url, String method) {
-        return (method != null ? method + KEY_SEPARATOR : "") + url + KEY_SEPARATOR;
+    private static String methodOf(String method) {
+        return upperCaseOr(method, METHOD_ANY);
     }
 
-    private static String typeKey(String url, String method, String typeName) {
-        return AXIS_TYPE
-                + KEY_SEPARATOR
-                + keyPrefix(url, method)
-                + typeName.trim().toUpperCase(Locale.ROOT);
+    private static String upperCaseOr(String value, String fallback) {
+        return value == null || value.isBlank() ? fallback : value.trim().toUpperCase(Locale.ROOT);
     }
 
-    private static String cweKey(String url, String method, String cweDigits) {
-        return AXIS_CWE + KEY_SEPARATOR + keyPrefix(url, method) + cweDigits;
-    }
-
-    private static String wascKey(String url, String method, String wascDigits) {
-        return AXIS_WASC + KEY_SEPARATOR + keyPrefix(url, method) + wascDigits;
+    private static List<Integer> positiveIds(List<Integer> ids) {
+        if (ids == null) {
+            return Collections.emptyList();
+        }
+        Set<Integer> filtered = new LinkedHashSet<>();
+        for (Integer id : ids) {
+            if (id != null && id > 0) {
+                filtered.add(id);
+            }
+        }
+        List<Integer> sorted = new ArrayList<>(filtered);
+        Collections.sort(sorted);
+        return sorted;
     }
 
     /**

@@ -173,7 +173,7 @@ Les scanners DAST et SAST sont pris en charge via le même point de terminaison 
 
 L'exécution du scanner lui-même est hors de portée — c'est à vous de fournir le JSON. Voir
 [`benchmarks/README.md`](https://github.com/SasanLabs/VulnerableApp/blob/master/benchmarks/README.md) pour les schémas complets d'entrée/sortie,
-les règles de correspondance, le vocabulaire canonique des types de vulnérabilités et des
+les règles de correspondance et des
 exemples `curl`.
 
 ## Contact

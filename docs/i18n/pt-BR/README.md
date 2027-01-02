@@ -159,8 +159,7 @@ Scanners DAST e SAST usam o mesmo endpoint:
 
 Rodar o scanner em si fica fora do escopo — você envia o JSON. Veja
 [`benchmarks/README.md`](https://github.com/SasanLabs/VulnerableApp/blob/master/benchmarks/README.md) para os schemas de
-entrada/saída, regras de matching, vocabulário canônico de tipos de
-vulnerabilidade e exemplos de `curl`.
+entrada/saída, regras de matching e exemplos de `curl`.
 
 ## Contato
 Se travar em algum passo ou na compreensão do projeto e dos objetivos, envie um e-mail para karan.sasan@owasp.org ou abra uma [issue](https://github.com/SasanLabs/VulnerableApp/issues) que tentaremos ajudar.
